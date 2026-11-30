@@ -1,6 +1,6 @@
 # Villefontaine 2027 : déploiement et état du chantier
 
-Mis à jour le 27/11/2026 (les 5 pages du document d'architecture recomposées : Budget, Grands rendez-vous, Jumelage, Services municipaux, Services publics ; Agenda 1.1.4 ; menu aligné sur le document « ARCHITECTURE SITE NEW » ; règle des images : WebP, 2 400 px de large au plus ; voile du grand visuel allégé ; plugin Sécurité 1.1.0. Socle 1.5.18, thème 1.0.18, Actualités 1.0.6, Agenda 1.1.4, Sécurité 1.1.0, Déploiement 1.3.4).
+Mis à jour le 30/11/2026 (les 5 pages du document d'architecture recomposées : Budget, Grands rendez-vous, Jumelage, Services municipaux, Services publics ; Agenda 1.1.4 ; menu aligné sur le document « ARCHITECTURE SITE NEW » ; règle des images : WebP, 2 400 px de large au plus ; voile du grand visuel allégé ; plugin Sécurité 1.1.0. Socle 1.5.19, thème 1.0.19, Actualités 1.0.6, Agenda 1.1.4, Sécurité 1.1.0, Déploiement 1.3.4).
 
 Ce document existe en deux exemplaires identiques : dans le projet Claude (`claude/deploiement-et-etat-du-chantier.md`) et dans le dépôt (`docs/etat-du-chantier.md`).
 
@@ -39,7 +39,7 @@ Ce document existe en deux exemplaires identiques : dans le projet Claude (`clau
 - Attention : relancer `pages` sans clé remplace le contenu de toutes les pages migrées. Avant chaque relance, vérifier qu'aucune page n'a été modifiée à la main ; à ne plus faire une fois que les agents ont commencé à modifier les pages.
 
 ## Versions
-- Installées sur la préprod (27/11) : Socle 1.5.18, thème 1.0.18, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.6, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.4.
+- Installées sur la préprod (30/11) : Socle 1.5.19, thème 1.0.19, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.6, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.4.
 - Migration relancée le 19/11 au soir (pages, finaliser, actualites, evenements) : 91 pages migrées, 167 événements sans doublon, 178 redirections.
 - Nom du site passé à « Ville de Villefontaine » sur la préprod (19/11).
 
@@ -47,7 +47,7 @@ Ce document existe en deux exemplaires identiques : dans le projet Claude (`clau
 Ce document fait foi pour le méga-menu. Le menu de la préprod suivait le plan d'octobre (mêmes 4 rubriques) mais s'en écartait sur trois points, corrigés le 25/11.
 - Pages sorties du menu mais gardées en ligne (décision de Ju) : Instances citoyennes, Maison du pouvoir d'achat, Chantier d'insertion, Risques majeurs, Logement social, Énergie : infos et conseils, Nuisibles et espèces invasives. Elles restent listées dans la page de leur rubrique (« Dans cette rubrique ») et trouvées par la recherche.
 - Les grands projets : plus de sous-menu ; la page affiche 3 cartes cliquables (Cœur de ville, La rénovation urbaine, Campus de la construction durable).
-- Intitulés du menu repris du document (le titre des pages n'a pas changé) : Portage de repas à domicile, Zones d'activités économiques, Commerce de proximité, The Village outlet, Les grands rendez-vous sportifs et culturels.
+- Intitulés du menu repris du document (le titre des pages n'a pas changé) : Portage de repas à domicile, Zones d'activités économiques, Commerce de proximité, The Village outlet. « Les grands rendez-vous sportifs et culturels » est redevenu « Les grands rendez-vous » le 30/11 (demande de Ju).
 - Lien ajouté : « Villefontaine recrute » sous Économie, emploi et insertion (la page reste rangée dans La mairie).
 - Six pages du plan sans contenu sur le site actuel, créées en brouillon et hors menu (décision de Ju) : Joindre les élus (page n° 1840), Plan canicule (1841), Handicap (1842), Relais emploi du CCAS (1843), Infos Enedis et Semidao (1844), La collecte (1845). Quand la mairie fournit le texte : le saisir, publier la page, puis l'ajouter au menu dans Apparence > Menus.
 - Où c'est écrit : options `hors_menu`, `menu_titre`, `liens_menu` et `statut: draft` + `attente` dans `outils/migration/plan.py` ; `python3 menu.py` régénère le menu et les brouillons dans `pages.json` sans avoir besoin de l'export de l'ancien site. Sur la préprod, le menu a été retouché élément par élément (68 éléments au lieu de 77), sans relancer `finaliser`.
@@ -92,6 +92,11 @@ Retour de la mairie transmis par Ju : « la même simplicité qu'epernay.fr : un
 - Où c'est écrit : `outils/migration/recompositions.py` (listes `VILLES_JUMELLES`, `SERVICES_MUNICIPAUX`, fonction `pages_services_publics`). Les 8 nouvelles sous-pages sont hors menu.
 - Contrôles : avant la mise à jour, texte des 10 pages comparé à la version attendue (aucune retouche manuelle) ; après, axe-core 0 erreur sur 9 pages en ordinateur et en téléphone, aucun débordement.
 - **Origine des contenus de Services publics (question de la mairie, qui les pense faux)** : le Pimms vient de la page du site actuel. France Travail, La Poste et les impôts n'ont aucun contenu sur le site actuel : textes de présentation rédigés par YRSA, coordonnées relevées le 26/11 sur francetravail.fr, sur le localisateur de La Poste, dans un annuaire non officiel pour l'adresse des impôts, plus le numéro national des impôts. À valider ou à remplacer par la mairie.
+
+## Titres de page (Socle 1.5.19, thème 1.0.19, 30/11, signalé par Ju)
+- Le titre « Les grands rendez-vous » s'affichait « Les grands ren- / dez-vous » : le navigateur coupait les mots automatiquement (réglage `hyphens: auto`, posé à l'origine pour éviter qu'un mot long déborde sur téléphone).
+- Correction : plus aucune coupure automatique dans les titres de page (`hyphens: manual`), lignes équilibrées (`text-wrap: balance`), et marges du bandeau réduites entre 761 et 1 024 px pour qu'un mot long tienne dans la colonne du titre. En dernier recours seulement, un mot plus large que l'écran passe à la ligne.
+- Vérifié en local sur les 112 titres du site, avec et sans photo, à 17 largeurs de 320 à 1 920 px : aucun mot coupé, aucun débordement. Outil gardé hors dépôt : `essais/titre/tous.py`. À relancer si un titre contient un mot de plus de 16 lettres.
 
 ## Images (règle décidée par Ju le 25/11)
 - Règle : toute photo envoyée dans la médiathèque est convertie en WebP (miniatures comprises) et ramenée à 2 400 px de large au plus. Le fichier d'origine (JPEG ou PNG) est conservé sur le serveur, jamais servi aux visiteurs, sauf s'il pèse plus de 2 Mo : il est alors supprimé.

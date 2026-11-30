@@ -124,7 +124,7 @@ RUBRIQUES = [
         ]}),
         ('sports', 'Sports et loisirs', 'sports-loisirs', ['equipements-sportifs', 'sport-nature', 'parcours-fitness-plein-air'], {'sections': ['Les équipements sportifs', 'Le sport nature', 'Le parcours fitness'], 'carte': 'Équipements sportifs'}),
         ('jardins', 'Jardins et espaces verts', 'jardins-espaces-verts', ['jardin-solidaire-vaugelas'], {}),
-        ('grands-rdv', 'Les grands rendez-vous', 'grands-rendez-vous', ['saison-culturelle'], {'menu_titre': 'Les grands rendez-vous sportifs et culturels', 'agenda': True}),
+        ('grands-rdv', 'Les grands rendez-vous', 'grands-rendez-vous', ['saison-culturelle'], {'agenda': True}),
         ('associations', 'Associations', 'associations', ['les-associations', 'demande-de-subvention', 'organiser-une-manifestation'], {'sections': ['Les associations villardes', 'Demander une subvention', 'Promouvoir votre événement']}),
     ]),
 ]

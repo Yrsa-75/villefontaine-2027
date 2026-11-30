@@ -311,7 +311,8 @@ main#contenu:focus { outline: none; }
 .contenu, .mise-en-page > * { min-width: 0; }
 .contenu :is(p, li, dd, td, th, summary, h2, h3, h4, figcaption) { overflow-wrap: break-word; }
 .contenu a { overflow-wrap: anywhere; }
-h1 { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+/* Titres de page : pas de coupure automatique des mots (« ren-dez-vous »), lignes équilibrées. */
+h1 { overflow-wrap: break-word; hyphens: manual; -webkit-hyphens: manual; text-wrap: balance; }
 
 /* Accordéons : resserrés entre eux, mais nettement séparés de ce qui les précède. */
 .contenu :not(.wp-block-details) + .wp-block-details { margin-top: 1.4em; }
