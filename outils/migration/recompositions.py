@@ -422,11 +422,12 @@ def page_le_phare():
         'le-phare', 'Le Phare', 'le-phare', 'seniors', 1,
         'Animations, services de proximité (téléalarme, portage de repas), accompagnement personnalisé dans les demandes d’aide (maintien à domicile, santé, retraite) : découvrez le PHARE, ouvert toute l’année pour les Villards de plus de 60 ans !',
         [
-            # La 1re photo du carrousel d'origine (l'entrée du Phare) est l'image du bandeau : les 3 autres sont ici.
+            # La 1re photo du carrousel d'origine (l'entrée du Phare) est l'image du bandeau ; les 2 autres photos sont ici.
+            # La 4e image, l'affiche du groupe Tournesol, est une image de texte : illisible en vignette, elle est placée en grand
+            # dans le volet « Groupe Tournesol ».
             b_galerie([
                 (DOCS + '2026/07/Sejour-Phare-2025.jpg', 'Les participants du séjour 2025 du Phare, en groupe devant leur autocar.'),
                 (DOCS + '2025/10/Phare-composition-florale-web.webp', 'Atelier de composition florale au Phare : des participantes réalisent des bouquets.'),
-                (DOCS + '2026/07/Carrousel-web-Tournesol-scaled.jpg', 'Groupe Tournesol, tourner le dos à la solitude. Tournesol est un groupe de bénévoles, piloté par le Phare, service du CCAS de Villefontaine. Chaque bénévole rend visite à une ou plusieurs personnes âgées isolées, directement à leur domicile. Bénéficier du service ou devenir bénévole ? Contactez-nous au 04 74 96 58 61 ou à phare@mairie-villefontaine.fr.'),
             ]),
             b_paragraphe('L’équipe pluridisciplinaire du Phare vous propose différents services et activités tout au long de l’année.'),
             b_documents([('Découvrez le programme du Phare de octobre à décembre 2026', DOCS + '2026/11/2026-PHARE-programme-octobre-decembre-2026-VF.pdf')]),
@@ -470,10 +471,12 @@ def page_le_phare():
             volet('Le Voltaire',
                   'C’est un lieu d’accueil en petit groupe permettant aux personnes isolées et en perte d’autonomie de créer et maintenir du lien social.',
                   'Un agent du Phare les réunit une à deux fois par semaine dans un lieu dédié autour de repas confectionnés sur place par les participants, avec réalisation d’activités collectives, organisation de sorties, des emplettes.'),
-            volet('Groupe Tournesol : tournez le dos à la solitude',
-                  'Ce groupe de bénévoles soutenu par le Phare visite régulièrement des personnes âgées isolées sortant peu ou pas de leur domicile.',
-                  'Objectif ? Créer du lien social, tenir compagnie à la personne et apporter un peu de joie et de chaleur dans le quotidien. Le service est gratuit.',
-                  '<strong>Vous souhaitez recevoir des visites ou devenir bénévoles ?</strong> Contactez le PHARE.'),
+            b_details('Groupe Tournesol : tournez le dos à la solitude', [
+                b_paragraphe('Ce groupe de bénévoles soutenu par le Phare visite régulièrement des personnes âgées isolées sortant peu ou pas de leur domicile.'),
+                b_paragraphe('Objectif ? Créer du lien social, tenir compagnie à la personne et apporter un peu de joie et de chaleur dans le quotidien. Le service est gratuit.'),
+                b_paragraphe('<strong>Vous souhaitez recevoir des visites ou devenir bénévoles ?</strong> Contactez le PHARE.'),
+                b_image(DOCS + '2026/07/Carrousel-web-Tournesol-scaled.jpg', 'Groupe Tournesol, tourner le dos à la solitude. Tournesol est un groupe de bénévoles, piloté par le Phare, service du CCAS de Villefontaine. Chaque bénévole rend visite à une ou plusieurs personnes âgées isolées, directement à leur domicile. Bénéficier du service ou devenir bénévole ? Contactez-nous au 04 74 96 58 61 ou à phare@mairie-villefontaine.fr.'),
+            ]),
             volet('Court métrage', 'Anciennement en partenariat avec le lycée Léonard de Vinci (BTS Audiovisuel) et le Phare. Les personnes âgées souhaitant participer à cette action, étaient acteurs d’un court métrage qui était présenté par les étudiants lors de leur examen final pour l’obtention de leur diplôme. Par la suite, une représentation publique est organisée, et chaque acteur se voit offrir le DVD du film en souvenir.'),
             # Sur la page d'origine : un titre « Cliquez sur l'icône Youtube pour ouvrir "la chaîne des papis" » et une icône. Un lien en clair le remplace.
             b_boutons([('Ouvrir « la chaîne des papis » sur YouTube', 'https://youtube.com/playlist?list=PLNhTXKCWWd6P-TPrPm5GM3vLYjvnIffyw')]),
