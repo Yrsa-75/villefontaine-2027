@@ -517,6 +517,8 @@ def page_le_phare():
 #   retirées), la phrase du bandeau reste courte, et le texte d'introduction de la page d'origine devient le premier
 #   paragraphe du contenu. Les photos restent décrites ici (textes alternatifs rédigés) : passer PHOTOS_DU_CARROUSEL
 #   à True suffit à les remettre.
+# - l'image mise en avant (bandeau) est la 1re photo du carrousel de la page d'origine. La conversion automatique
+#   prenait la vignette de l'ancienne page, souvent une autre photo.
 # Fonctionnement : chaque retouche repart du contenu converti d'origine, gardé dans bases.json (sinon une deuxième
 # exécution ajouterait tout en double). Si une page est reconvertie depuis l'export, supprimer sa clé de bases.json.
 import re as _re
@@ -688,11 +690,13 @@ def r_transports(p):
 
 
 def r_stationnement(p):
+    p['image'] = DOCS + '2026/08/Parking-site-web-stationnement.jpg'  # 1re photo du carrousel de la page d'origine
     p['_intro'] = 'Plusieurs parkings sont disponibles à travers la ville ainsi qu’un parc relais. 74 places de stationnement sont réservées pour les personnes à mobilité réduite.'
     p['contenu'] = titres_documents(p['contenu'])
 
 
 def r_ccas(p):
+    p['image'] = DOCS + '2019/05/CCAS_1.jpg'  # 1re photo du carrousel de la page d'origine
     p['_intro'] = 'Le Centre Communal d’Action Sociale (C.C.A.S.) est un établissement public administratif communal géré par un conseil d’administration. Distinct de la mairie, il est chargé de conduire la politique d’action sociale sur la commune.'
     c = p['contenu']
     c = en_tete(c, photos([
@@ -722,6 +726,7 @@ def r_maison_pouvoir_achat(p):
 
 
 def r_complementaire_sante(p):
+    p['image'] = DOCS + '2026/03/carousel-1140x450px-02260323.webp'  # 1re photo du carrousel de la page d'origine
     c = p['contenu']
     c = en_tete(c, photos([(DOCS + '2026/03/carousel-1140x450px-02260323.webp', 'La complémentaire santé des Villards. Découvrez la formule adaptée à vos besoins !')]))
     # Le titre « Téléchargez le dépliant » était un lien sur la page d'origine : le document avait disparu.
@@ -744,12 +749,14 @@ def r_recrutement(p):
 
 
 def r_structures_emploi(p):
+    p['image'] = DOCS + '2019/04/Benoit-Gillardeau-BIJ.jpg'  # 1re photo du carrousel de la page d'origine
     p['contenu'] = en_tete(p['contenu'],
                            photos([(DOCS + '2019/04/Benoit-Gillardeau-BIJ.jpg', 'L’accueil d’Info Jeunes et ses présentoirs de documentation.', 'Le BIJ - Copyright Benoît Gillardeau')]),
                            b_paragraphe('La commune de Villefontaine œuvre pour l’emploi au travers de différentes structures et actions en partenariat avec France Travail. À Villefontaine, différentes structures accompagnent les habitants vers l’emploi :'))
 
 
 def r_chantier_insertion(p):
+    p['image'] = DOCS + '2020/11/slider-CEI-3.jpg'  # 1re photo du carrousel de la page d'origine
     p['_intro'] = 'Piloté par le CCAS, le Chantier Environnement Insertion est une action d’insertion, proposée et soutenue par la Mairie de Villefontaine.'
     m = '© Mairie de Villefontaine'
     c = en_tete(p['contenu'], photos([
@@ -769,6 +776,7 @@ def r_chantier_insertion(p):
 
 
 def r_s_implanter(p):
+    p['image'] = DOCS + '2019/12/Les-girandieres-villefontaine.jpg'  # 1re photo du carrousel de la page d'origine
     p['_intro_sous'] = 'S’implanter à Villefontaine'
     p['_intro'] = 'Villefontaine, résolument attractive : accueille les porteurs de projets (artisans, commerçants, entreprises, professions libérales…). Et si vous ouvriez votre point de vente à Villefontaine ?'
     c = p['contenu']
@@ -795,6 +803,7 @@ def r_zones_activite(p):
 
 
 def r_commerce_proximite(p):
+    p['image'] = DOCS + '2025/01/20250115_094141-scaled.jpg'  # 1re photo du carrousel de la page d'origine
     c = p['contenu']
     c = apres_titre(c, 'Les marchés',
                     b_paragraphe('Le mercredi matin au centre-ville et le samedi matin aux Roches, profitez des marchés villards !'),
@@ -811,6 +820,7 @@ def r_commerce_proximite(p):
 
 
 def r_the_village(p):
+    p['image'] = DOCS + '2019/05/THEVILLAGE_1.jpg'  # 1re photo du carrousel de la page d'origine
     p['_intro'] = 'Situé entre la sortie d’autoroute et le cœur de Villefontaine, « The Village – French Outlet* » c’est plus de 110 enseignes de luxe, premium luxe et sport, ainsi que des restaurants qui accueillent des visiteurs de l’Isère, de la région et des touristes du monde entier !'
     p['contenu'] = en_tete(p['contenu'], photos([(DOCS + '2019/05/THEVILLAGE_1.jpg', 'Vue aérienne de The Village : des boutiques aux toits végétalisés autour d’un plan d’eau.')]))
 

@@ -130,6 +130,7 @@ Méthode : chaque page de la préprod est comparée à sa ou ses pages d'origine
 ### Règles fixées par Ju le 30/11
 - **Ne JAMAIS reprendre les blocs « À voir aussi » du site actuel.** Ils ont été retirés d'Info Jeunes et du Phare.
 - D'après ses retouches à la main sur Info Jeunes et Le Phare : pas de galerie avec les photos du carrousel (une seule photo, en bandeau), phrase du bandeau courte, texte d'introduction de la page d'origine en premier paragraphe du contenu, coordonnées dans une carte contact.
+- **Image mise en avant = 1re photo du carrousel de la page d'origine** (règle de Ju). La conversion prenait la vignette de l'ancienne page. Corrigé le 30/11 sur 8 pages du lot 1 : Stationnement, CCAS, Complémentaire santé, Mission locale, Chantier d'insertion, S'implanter, Commerce de proximité (1re photo du carrousel des marchés), The Village. À vérifier sur le lot 2 et sur les autres rubriques. Le Pimms (sous-page de Services publics) reste sans image : la mairie avait demandé de retirer sa photo de la page Services publics.
 - **Trois pages sont retouchées à la main par Ju sur la préprod : Info Jeunes (n° 310), Le Phare (n° 331), Transports en commun (n° 356).** Elles ne doivent plus être mises à jour depuis le lot. Attention : le lot du dépôt ne contient pas ses versions ; avant toute nouvelle migration complète, les récupérer depuis la préprod.
 
 ### Constat (identique sur presque toutes les pages converties automatiquement)
