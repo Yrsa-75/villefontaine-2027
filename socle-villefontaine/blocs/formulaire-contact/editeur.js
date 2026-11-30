@@ -8,7 +8,7 @@
       return el(vf.Fragment, null,
         el(wp.blockEditor.InspectorControls, null,
           el(c.PanelBody, { title: 'Type de formulaire' },
-            el(c.SelectControl, { label: 'Modèle', help: 'Signalement : la liste devient « Nature du signalement », un champ « Lieu concerné » s’ajoute et l’objet du message est rédigé automatiquement.', value: a.modele || 'contact', options: [{ value: 'contact', label: 'Contact (écrire à un service)' }, { value: 'signalement', label: 'Signalement (problème sur l’espace public)' }], onChange: function (v) { props.setAttributes({ modele: v }); }, __nextHasNoMarginBottom: true })
+            el(c.SelectControl, { label: 'Modèle', help: 'Signalement : la liste devient « Nature du signalement », un champ « Lieu concerné » s’ajoute et l’objet du message est rédigé automatiquement. Candidature : le visiteur joint son CV (obligatoire) et une lettre de motivation (facultative), en PDF, DOC, DOCX ou ODT, 5 Mo au plus par fichier.', value: a.modele || 'contact', options: [{ value: 'contact', label: 'Contact (écrire à un service)' }, { value: 'signalement', label: 'Signalement (problème sur l’espace public)' }, { value: 'candidature', label: 'Candidature (CV en pièce jointe)' }], onChange: function (v) { props.setAttributes({ modele: v }); }, __nextHasNoMarginBottom: true })
           ),
           el(c.PanelBody, { title: 'Textes' },
             el(c.TextControl, { label: 'Titre', value: a.titre, onChange: function (v) { props.setAttributes({ titre: v }); }, __nextHasNoMarginBottom: true }),

@@ -747,9 +747,18 @@ def r_indicateurs(p):
 
 
 def r_recrutement(p):
-    # Lien de la page « Je suis en recherche d'emploi » du site actuel. Le formulaire de candidature spontanée
-    # (avec CV en pièce jointe) n'est pas repris : décision attendue de Ju.
-    p['contenu'] = en_fin(p['contenu'], b_boutons([('Candidature à un stage ou contrat d’apprentissage', 'https://villefontaine-recrutement.simply-jobs.fr/cv/upload/vacancy/346')]))
+    # Candidature spontanée : le formulaire du site actuel (avec CV en pièce jointe) est repris par le modèle
+    # « candidature » du bloc Formulaire de contact (Socle 1.5.21, décision de Ju du 30/11). Le bloc porte son propre
+    # titre : le titre et la phrase orpheline laissés par la conversion sont retirés.
+    c = p['contenu']
+    i = _titre(c, 'Candidature spontanée').start()
+    formulaire = {'titre': 'Candidature spontanée', 'modele': 'candidature',
+                  'intro': 'Les candidatures spontanées (CV et lettre de motivation) sont à adresser à l’attention de Monsieur le Maire. Nous répondons à toutes les candidatures reçues.',
+                  # Adresse fictive en attendant celle du service des ressources humaines (à saisir dans le bloc).
+                  'destinataires': [{'libelle': 'Ressources humaines', 'courriel': 'recrutement@example.org'}]}
+    c = c[:i].rstrip('\n') + '\n\n<!-- wp:vf/formulaire-contact ' + j(formulaire) + ' /-->'
+    # Lien de la page « Je suis en recherche d'emploi » du site actuel.
+    p['contenu'] = en_fin(c, b_boutons([('Candidature à un stage ou contrat d’apprentissage', 'https://villefontaine-recrutement.simply-jobs.fr/cv/upload/vacancy/346')]))
 
 
 def r_structures_emploi(p):

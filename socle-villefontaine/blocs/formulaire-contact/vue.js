@@ -16,12 +16,33 @@
     lieu: 'Indiquez le lieu concerné : une adresse ou un repère proche.',
     message: 'Décrivez le problème constaté.'
   };
+  // Variantes du modèle « candidature » (CV et lettre de motivation en pièces jointes).
+  var CANDIDATURE = {
+    service: 'Choisissez le type de candidature.',
+    objet: 'Indiquez le poste ou le domaine qui vous intéresse.',
+    cv: 'Joignez votre CV.'
+  };
+  var EXTENSIONS = ['pdf', 'doc', 'docx', 'odt'];
+
+  // Fichier joint : format et poids vérifiés avant l'envoi (le serveur les revérifie).
+  function erreurFichier(champ) {
+    var f = champ.files && champ.files[0];
+    if (!f) return champ.required ? (CANDIDATURE[champ.name] || 'Joignez le fichier demandé.') : '';
+    var ext = f.name.split('.').pop().toLowerCase();
+    if (EXTENSIONS.indexOf(ext) === -1) return 'Ce format de fichier n’est pas accepté. Formats acceptés : PDF, DOC, DOCX ou ODT.';
+    var max = parseInt(champ.dataset.poidsMax, 10) || 5242880;
+    if (f.size > max) return 'Ce fichier est trop lourd (' + (f.size / 1048576).toFixed(1).replace('.', ',') + ' Mo). ' + Math.round(max / 1048576) + ' Mo au plus.';
+    if (f.size === 0) return 'Ce fichier est vide.';
+    return '';
+  }
 
 
   function erreurDe(champ) {
+    if (champ.type === 'file') return erreurFichier(champ);
     var v = champ.type === 'checkbox' ? champ.checked : champ.value.trim();
-    var sig = champ.form && champ.form.dataset.modele === 'signalement';
-    if (champ.required && !v) return (sig && SIGNALEMENT[champ.name]) || MESSAGES[champ.name];
+    var modele = champ.form ? champ.form.dataset.modele : '';
+    var variantes = modele === 'signalement' ? SIGNALEMENT : (modele === 'candidature' ? CANDIDATURE : {});
+    if (champ.required && !v) return variantes[champ.name] || MESSAGES[champ.name];
     if (champ.name === 'courriel' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return MESSAGES.courriel;
     if (champ.name === 'telephone' && v && !/^[+0-9 ().-]{6,20}$/.test(v)) return MESSAGES.telephone;
     return '';
@@ -103,8 +124,9 @@
           merci.setAttribute('tabindex', '-1');
           merci.innerHTML = '<p class="vf-form__merci-titre"></p><p></p>';
           var sig = form.dataset.modele === 'signalement';
-          merci.children[0].textContent = sig ? 'Votre signalement a bien été envoyé.' : 'Votre message a bien été envoyé.';
-          merci.children[1].textContent = sig ? 'Il a été transmis au service concerné. Merci de votre vigilance.' : 'Le service concerné vous répondra dans les meilleurs délais.';
+          var cand = form.dataset.modele === 'candidature';
+          merci.children[0].textContent = sig ? 'Votre signalement a bien été envoyé.' : (cand ? 'Votre candidature a bien été envoyée.' : 'Votre message a bien été envoyé.');
+          merci.children[1].textContent = sig ? 'Il a été transmis au service concerné. Merci de votre vigilance.' : (cand ? 'Elle a été transmise à la mairie, avec vos pièces jointes. Nous répondons à toutes les candidatures.' : 'Le service concerné vous répondra dans les meilleurs délais.');
           form.replaceWith(merci);
           merci.focus();
         })

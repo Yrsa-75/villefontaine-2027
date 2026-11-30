@@ -1,6 +1,6 @@
 # Villefontaine 2027 : déploiement et état du chantier
 
-Mis à jour le 30/11/2026 (contrôle de 45 pages avec le site actuel, 37 corrigées ; les 5 pages du document d'architecture recomposées : Budget, Grands rendez-vous, Jumelage, Services municipaux, Services publics ; Agenda 1.1.4 ; menu aligné sur le document « ARCHITECTURE SITE NEW » ; règle des images : WebP, 2 400 px de large au plus ; voile du grand visuel allégé ; plugin Sécurité 1.1.0. Socle 1.5.20, thème 1.0.21, Actualités 1.0.6, Agenda 1.1.4, Sécurité 1.1.0, Déploiement 1.3.4).
+Mis à jour le 30/11/2026 (contrôle de 45 pages avec le site actuel, 37 corrigées ; les 5 pages du document d'architecture recomposées : Budget, Grands rendez-vous, Jumelage, Services municipaux, Services publics ; Agenda 1.1.4 ; menu aligné sur le document « ARCHITECTURE SITE NEW » ; règle des images : WebP, 2 400 px de large au plus ; voile du grand visuel allégé ; plugin Sécurité 1.1.0. Socle 1.5.21, thème 1.0.21, Actualités 1.0.6, Agenda 1.1.4, Sécurité 1.1.0, Déploiement 1.3.4).
 
 Ce document existe en deux exemplaires identiques : dans le projet Claude (`claude/deploiement-et-etat-du-chantier.md`) et dans le dépôt (`docs/etat-du-chantier.md`).
 
@@ -39,7 +39,7 @@ Ce document existe en deux exemplaires identiques : dans le projet Claude (`clau
 - Attention : relancer `pages` sans clé remplace le contenu de toutes les pages migrées. Avant chaque relance, vérifier qu'aucune page n'a été modifiée à la main ; à ne plus faire une fois que les agents ont commencé à modifier les pages.
 
 ## Versions
-- Installées sur la préprod (30/11) : Socle 1.5.20, thème 1.0.21, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.6, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.4.
+- Installées sur la préprod (30/11) : Socle 1.5.21, thème 1.0.21, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.6, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.4.
 - Migration relancée le 19/11 au soir (pages, finaliser, actualites, evenements) : 91 pages migrées, 167 événements sans doublon, 178 redirections.
 - Nom du site passé à « Ville de Villefontaine » sur la préprod (19/11).
 
@@ -148,7 +148,7 @@ Où c'est écrit : section 8 de `outils/migration/recompositions.py` (une foncti
 - Titres : dans CCAS, une phrase entière balisée comme un titre redevient un paragraphe. Titres de documents tronqués (« pour ouvrir… ») corrigés.
 - Contrôles après mise à jour : axe-core 0 erreur sur les 15 pages en ordinateur et en téléphone, aucun titre vide, aucun débordement, liens internes valides. Avant mise à jour, texte de chaque page comparé à la version attendue (aucune n'avait été retouchée).
 - Pages de rubrique (Mobilité, Santé, Emploi, Commerces) et Services publics : construites en pavés d'après le document d'architecture, pas de reprise du texte des anciennes pages de liste.
-- **Décisions de Ju (30/11)** : (1) Villefontaine recrute : ajouter l'envoi d'une pièce jointe (CV) au bloc « Formulaire de contact » du Socle et remettre le formulaire de candidature spontanée. **À développer** (voir « Points ouverts ») ; (2) la page « Place à l'emploi à Villefontaine » du site actuel (forums de l'emploi) est abandonnée, son adresse redirige vers Mission locale.
+- **Décisions de Ju (30/11)** : (1) Villefontaine recrute : envoi de pièces jointes ajouté au bloc « Formulaire de contact » et formulaire de candidature spontanée remis sur la page (fait le 30/11, voir « Formulaire de contact ») ; (2) la page « Place à l'emploi à Villefontaine » du site actuel (forums de l'emploi) est abandonnée, son adresse redirige vers Mission locale.
 
 ### Lot 2 : Cadre de vie et Sortir et bouger (21 pages corrigées et mises à jour le 30/11)
 Où c'est écrit : fonctions `r_…` du « Lot 2 » dans `recompositions.py` (dictionnaire `RETOUCHES_LOT2`).
@@ -306,7 +306,15 @@ Demandes de Ju : (1) fermer wp-admin et wp-login, connexion par /backoffice, blo
 - Reste à faire pour « totalement conforme » : traiter les PDF (tri, liens vers les sources officielles, pages web, PDF accessibles) et les publications du kiosque ; description détaillée de la carte du grand projet centre-ville ; test complémentaire avec lecteurs d'écran (NVDA, VoiceOver).
 
 ## Formulaire de contact (choix de Ju : bloc maison plutôt que WPForms)
-- Bloc « Formulaire de contact » : sans jQuery ni service tiers, erreurs accessibles (résumé + message par champ), consentement RGPD. Deux modèles : « contact » et « signalement ».
+- **Modèle « candidature » (Socle 1.5.21, 30/11, décision de Ju)** : nom, courriel, téléphone, poste ou domaine recherché, CV obligatoire, lettre de motivation facultative (second fichier), message facultatif. En place sur la page Villefontaine recrute (section « Candidature spontanée »).
+  - Fichiers : PDF, DOC, DOCX ou ODT, 5 Mo au plus chacun (constante `VF_SOCLE_PIECE_POIDS_MAX`). Vérifiés dans le navigateur puis sur le serveur : extension, poids, et contenu réel (signature des premiers octets ; pour DOCX et ODT, présence du document dans l'archive). Un fichier renommé est refusé.
+  - Rangement : dossier `wp-content/uploads/vf-pieces-jointes/`, fermé au public par un fichier `.htaccess`, fichiers sous un nom tiré au hasard (40 caractères, extension `.piece`). Le nom d'origine n'est jamais utilisé sur le disque.
+  - Le service reçoit les fichiers en pièces jointes du courriel, renommés « CV-Nom.pdf » et « Lettre-de-motivation-Nom.docx ».
+  - Dans « Messages reçus » : liens de téléchargement signés, réservés aux comptes qui peuvent ouvrir le message ; le fichier est toujours proposé en téléchargement, jamais affiché dans le navigateur. Rappel affiché : ne jamais activer les macros d'un document Word reçu.
+  - Suppression : les fichiers partent avec le message (suppression à la main ou purge des 12 mois).
+  - Tests en local : 12 envois directs (9 refus, 3 acceptés), 10 contrôles de l'admin (droits, lien signé, suppression, purge), 19 contrôles dans le navigateur (erreurs, fichiers, clavier, axe-core 0 erreur en ordinateur et en téléphone). Scripts gardés hors dépôt : `essais/candidature/`.
+  - À la mise en ligne : vérifier que le dossier des pièces jointes répond bien « accès refusé » sur la production, et que la limite d'envoi de PHP (`upload_max_filesize`) est d'au moins 5 Mo.
+- Bloc « Formulaire de contact » : sans jQuery ni service tiers, erreurs accessibles (résumé + message par champ), consentement RGPD. Trois modèles : « contact », « signalement » et « candidature ».
 - Anti-spam : champ piège, jeton signé (3 s minimum, 6 h maximum, renouvelé automatiquement toutes les 4 h), 5 envois par 15 minutes et par IP (empreinte).
 - 3 services d'exemple (adresses fictives en example.org) : vraies adresses et envoi SMTP à régler à la fin.
 - Messages conservés dans l'admin (menu « Messages reçus ») et supprimés automatiquement après 12 mois.
@@ -318,7 +326,7 @@ Demandes de Ju : (1) fermer wp-admin et wp-login, connexion par /backoffice, blo
 - Favicon à régler sur la production (réglage du site).
 
 ## Points ouverts
-- **Formulaire de candidature spontanée avec pièce jointe (validé par Ju le 30/11, à développer)** : nouveau modèle « candidature » du bloc Formulaire de contact, avec un champ CV. Prévu : formats PDF, DOC, DOCX, ODT, 5 Mo au plus, contrôle du type réel du fichier côté serveur, stockage hors accès public, pièce jointe au courriel du service, téléchargement réservé aux comptes autorisés depuis « Messages reçus », suppression avec le message (12 mois). En attendant, la section « Candidature spontanée » de la page Villefontaine recrute n'affiche qu'une phrase orpheline.
+- Candidature spontanée : adresse du service des ressources humaines à obtenir de la mairie (adresse fictive `recrutement@example.org` dans le bloc de la page Villefontaine recrute) ; décider qui, à la mairie, peut lire les candidatures (aujourd'hui tous les comptes qui voient « Messages reçus », agents de communication compris).
 - Document du projet Claude à resynchroniser avec ce fichier après chaque lot.
 - Services publics : la mairie pense que les contenus sont faux. Lui faire valider ou corriger les 4 sous-pages (voir l'origine des contenus dans « Simplification demandée par la mairie ») ; à défaut, ne garder que le lien vers le site officiel de chaque organisme.
 - Page Jumelage : 4 liens externes de l'ancienne page non repris, à vérifier avec la mairie.

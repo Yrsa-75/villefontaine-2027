@@ -6,10 +6,156 @@
  * Aucun service tiers : pas de reCAPTCHA. Protection par champ piège, jeton signé
  * (âge minimal et maximal) et limite d'envois par adresse IP (stockée sous forme d'empreinte).
  *
+ * Modèle « candidature » : le visiteur joint son CV et, s'il le souhaite, une lettre de motivation.
+ * Ces fichiers sont vérifiés (extension, poids, contenu réel), rangés dans un dossier fermé au public
+ * sous un nom tiré au hasard, joints au courriel du service, téléchargeables seulement depuis l'admin
+ * par un compte autorisé, et supprimés en même temps que le message.
+ *
  * @package SocleVillefontaine
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/** Poids maximal d'un fichier joint à une candidature : 5 Mo. */
+if ( ! defined( 'VF_SOCLE_PIECE_POIDS_MAX' ) ) {
+	define( 'VF_SOCLE_PIECE_POIDS_MAX', 5 * 1024 * 1024 );
+}
+
+/**
+ * Poids d'un fichier écrit en français (« 5 Mo », « 348 Ko »), quelle que soit la langue chargée.
+ *
+ * @param int $octets Poids en octets.
+ * @return string
+ */
+function vf_socle_piece_poids( $octets ) {
+	$octets = (int) $octets;
+	if ( $octets >= 1048576 ) {
+		return str_replace( ',0', '', number_format( $octets / 1048576, 1, ',', ' ' ) ) . ' Mo';
+	}
+	return $octets >= 1024 ? round( $octets / 1024 ) . ' Ko' : $octets . ' octets';
+}
+
+/**
+ * Formats acceptés en pièce jointe : extension => type du fichier.
+ *
+ * @return array
+ */
+function vf_socle_pieces_formats() {
+	return array(
+		'pdf'  => 'application/pdf',
+		'doc'  => 'application/msword',
+		'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+		'odt'  => 'application/vnd.oasis.opendocument.text',
+	);
+}
+
+/**
+ * Dossier des pièces jointes, fermé au public : aucune adresse du site ne permet d'y lire un fichier.
+ * Les fichiers y portent un nom tiré au hasard et l'extension « .piece », jamais leur nom d'origine.
+ *
+ * @return string Chemin du dossier (créé au besoin), ou chaîne vide s'il ne peut pas être créé.
+ */
+function vf_socle_pieces_dossier() {
+	$envois  = wp_upload_dir( null, false );
+	$dossier = trailingslashit( $envois['basedir'] ) . 'vf-pieces-jointes';
+	if ( ! is_dir( $dossier ) && ! wp_mkdir_p( $dossier ) ) {
+		return '';
+	}
+	if ( ! file_exists( $dossier . '/.htaccess' ) ) {
+		// Trois écritures de la même interdiction, pour Apache 2.4, Apache 2.2 et LiteSpeed.
+		$regles = "# Pièces jointes des formulaires : aucun accès direct.\n<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n<IfModule mod_rewrite.c>\nRewriteEngine On\nRewriteRule .* - [F,L]\n</IfModule>\n";
+		file_put_contents( $dossier . '/.htaccess', $regles ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		file_put_contents( $dossier . '/index.html', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	}
+	return $dossier;
+}
+
+/**
+ * Vérifie un fichier envoyé par le formulaire.
+ * L'extension ne suffit pas : le début du fichier, et pour DOCX et ODT sa structure, doivent correspondre.
+ *
+ * @param array|null $f       Entrée de $_FILES pour ce champ.
+ * @param string     $libelle Nom du champ, pour le message d'erreur (« Le CV », « La lettre de motivation »).
+ * @param bool       $requis  Fichier obligatoire.
+ * @return array|null|WP_Error Tableau (tmp, nom, ext, type, poids), null si aucun fichier facultatif, ou erreur.
+ */
+function vf_socle_piece_verifier( $f, $libelle, $requis ) {
+	$erreur = static function ( $texte ) {
+		return new WP_Error( 'piece', $texte, array( 'status' => 400 ) );
+	};
+	$code = is_array( $f ) && isset( $f['error'] ) ? (int) $f['error'] : UPLOAD_ERR_NO_FILE;
+	if ( UPLOAD_ERR_NO_FILE === $code ) {
+		return $requis ? $erreur( $libelle . ' est obligatoire.' ) : null;
+	}
+	$max = vf_socle_piece_poids( VF_SOCLE_PIECE_POIDS_MAX );
+	if ( UPLOAD_ERR_INI_SIZE === $code || UPLOAD_ERR_FORM_SIZE === $code ) {
+		return $erreur( $libelle . ' est trop lourd : ' . $max . ' au plus.' );
+	}
+	if ( UPLOAD_ERR_OK !== $code || empty( $f['tmp_name'] ) || is_array( $f['tmp_name'] ) || ! is_uploaded_file( $f['tmp_name'] ) ) {
+		return $erreur( $libelle . ' n’a pas pu être reçu. Réessayez.' );
+	}
+	$poids = (int) filesize( $f['tmp_name'] );
+	if ( $poids <= 0 ) {
+		return $erreur( $libelle . ' est un fichier vide.' );
+	}
+	if ( $poids > VF_SOCLE_PIECE_POIDS_MAX ) {
+		return $erreur( $libelle . ' est trop lourd : ' . $max . ' au plus.' );
+	}
+	$nom     = sanitize_file_name( wp_basename( (string) $f['name'] ) );
+	$ext     = strtolower( pathinfo( $nom, PATHINFO_EXTENSION ) );
+	$formats = vf_socle_pieces_formats();
+	$refus   = $erreur( $libelle . ' n’est pas dans un format accepté (PDF, DOC, DOCX ou ODT).' );
+	if ( ! isset( $formats[ $ext ] ) ) {
+		return $refus;
+	}
+	// Contenu réel : signature des premiers octets.
+	$debut = (string) file_get_contents( $f['tmp_name'], false, null, 0, 1024 ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	if ( 'pdf' === $ext ) {
+		$ok = 0 === strpos( ltrim( $debut, "\xEF\xBB\xBF \t\r\n" ), '%PDF-' );
+	} elseif ( 'doc' === $ext ) {
+		$ok = 0 === strpos( $debut, "\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1" );
+	} else {
+		// DOCX et ODT sont des archives ZIP : on vérifie qu'elles contiennent bien un document texte.
+		$ok = 0 === strpos( $debut, "PK\x03\x04" );
+		if ( $ok && class_exists( 'ZipArchive' ) ) {
+			$zip = new ZipArchive();
+			if ( true !== $zip->open( $f['tmp_name'] ) ) {
+				$ok = false;
+			} else {
+				$ok = 'docx' === $ext
+					? ( false !== $zip->locateName( '[Content_Types].xml' ) && false !== $zip->locateName( 'word/document.xml' ) )
+					: ( 'application/vnd.oasis.opendocument.text' === trim( (string) $zip->getFromName( 'mimetype' ) ) );
+				$zip->close();
+			}
+		}
+	}
+	if ( ! $ok ) {
+		return $refus;
+	}
+	return array(
+		'tmp'   => $f['tmp_name'],
+		'nom'   => mb_substr( $nom, -120 ),
+		'ext'   => $ext,
+		'type'  => $formats[ $ext ],
+		'poids' => $poids,
+	);
+}
+
+/**
+ * Chemin d'une pièce jointe conservée, ou chaîne vide si elle n'existe plus.
+ *
+ * @param array $piece Entrée de la méta « vf_pieces ».
+ * @return string
+ */
+function vf_socle_piece_chemin( $piece ) {
+	$dossier = vf_socle_pieces_dossier();
+	$fichier = isset( $piece['fichier'] ) ? (string) $piece['fichier'] : '';
+	if ( ! $dossier || ! preg_match( '/^[a-f0-9]{40}\.piece$/', $fichier ) ) {
+		return '';
+	}
+	$chemin = $dossier . '/' . $fichier;
+	return is_file( $chemin ) ? $chemin : '';
+}
 
 /**
  * Services valides d'un bloc (libellé et adresse non vides).
@@ -154,6 +300,7 @@ function vf_socle_recevoir_contact( WP_REST_Request $r ) {
 	}
 	$service     = $services[ $index ];
 	$signalement = 'signalement' === ( $bloc['attrs']['modele'] ?? 'contact' );
+	$candidature = 'candidature' === ( $bloc['attrs']['modele'] ?? 'contact' );
 
 	// 5. Données.
 	$nom      = sanitize_text_field( (string) $r->get_param( 'nom' ) );
@@ -166,11 +313,31 @@ function vf_socle_recevoir_contact( WP_REST_Request $r ) {
 	$objet = $signalement
 		? ( $lieu ? 'Signalement : ' . $service['libelle'] . ' (' . mb_substr( $lieu, 0, 120 ) . ')' : '' )
 		: sanitize_text_field( (string) $r->get_param( 'objet' ) );
-	if ( ! $nom || ! is_email( $courriel ) || ! $objet || ! $message || ! $accord ) {
+	if ( $candidature && $objet ) {
+		$objet = 'Candidature : ' . $objet;
+	}
+	// Candidature : le message est facultatif (la lettre de motivation peut être jointe).
+	if ( ! $nom || ! is_email( $courriel ) || ! $objet || ( ! $message && ! $candidature ) || ! $accord ) {
 		return new WP_Error( 'champs', 'Certains champs obligatoires sont vides ou incorrects.', array( 'status' => 400 ) );
 	}
 	if ( mb_strlen( $message ) > 5000 || mb_strlen( $nom . $objet . $lieu ) > 600 ) {
 		return new WP_Error( 'champs', 'Votre message est trop long (5 000 caractères au plus).', array( 'status' => 400 ) );
+	}
+
+	// 5 bis. Pièces jointes (candidature seulement) : vérifiées avant tout enregistrement.
+	$pieces = array();
+	if ( $candidature ) {
+		$fichiers = $r->get_file_params();
+		foreach ( array( 'cv' => array( 'Le CV', true ), 'lettre' => array( 'La lettre de motivation', false ) ) as $champ => $regle ) {
+			$piece = vf_socle_piece_verifier( $fichiers[ $champ ] ?? null, $regle[0], $regle[1] );
+			if ( is_wp_error( $piece ) ) {
+				return $piece;
+			}
+			if ( $piece ) {
+				$piece['champ'] = $champ;
+				$pieces[]       = $piece;
+			}
+		}
 	}
 
 	// 6. Conservation dans l'admin.
@@ -194,12 +361,43 @@ function vf_socle_recevoir_contact( WP_REST_Request $r ) {
 		}
 	}
 
+	// 6 bis. Rangement des pièces jointes dans le dossier fermé, sous un nom tiré au hasard.
+	$jointes  = array(); // Nom lisible => chemin, pour le courriel.
+	$gardees  = array(); // Méta du message.
+	$dossier  = $pieces && ! is_wp_error( $id ) ? vf_socle_pieces_dossier() : '';
+	$nom_fich = sanitize_file_name( remove_accents( $nom ) );
+	foreach ( $pieces as $piece ) {
+		$lisible = ( 'cv' === $piece['champ'] ? 'CV' : 'Lettre-de-motivation' ) . '-' . ( $nom_fich ? $nom_fich : 'candidat' ) . '.' . $piece['ext'];
+		$chemin  = $piece['tmp'];
+		if ( $dossier ) {
+			$fichier = bin2hex( random_bytes( 20 ) ) . '.piece';
+			if ( move_uploaded_file( $piece['tmp'], $dossier . '/' . $fichier ) ) {
+				$chemin    = $dossier . '/' . $fichier;
+				$gardees[] = array(
+					'champ'   => $piece['champ'],
+					'nom'     => $lisible,
+					'origine' => $piece['nom'],
+					'fichier' => $fichier,
+					'type'    => $piece['type'],
+					'poids'   => $piece['poids'],
+				);
+			}
+		}
+		$jointes[ $lisible ] = $chemin;
+	}
+	if ( $gardees ) {
+		update_post_meta( $id, 'vf_pieces', $gardees );
+	}
+
 	// 7. Envoi au service, avec « Répondre » directement au visiteur.
 	$corps  = "Nouveau message reçu depuis le site (page « " . get_the_title( $page ) . " »).\n\n";
 	if ( $signalement ) {
 		$corps .= "Nature du signalement : {$service['libelle']}\nLieu concerné : {$lieu}\nNom : {$nom}\nCourriel : {$courriel}\n" . ( $tel ? "Téléphone : {$tel}\n" : '' ) . "\n{$message}\n\n";
 	} else {
 		$corps .= "Service : {$service['libelle']}\nNom : {$nom}\nCourriel : {$courriel}\n" . ( $tel ? "Téléphone : {$tel}\n" : '' ) . "Objet : {$objet}\n\n{$message}\n\n";
+	}
+	if ( $jointes ) {
+		$corps .= 'Pièces jointes à ce courriel : ' . implode( ', ', array_keys( $jointes ) ) . ".\n\n";
 	}
 	$corps .= "Pour répondre, utilisez simplement « Répondre » dans votre messagerie.\n";
 	if ( ! is_wp_error( $id ) ) {
@@ -210,7 +408,8 @@ function vf_socle_recevoir_contact( WP_REST_Request $r ) {
 		$service['courriel'],
 		'[Site de la ville] ' . $objet,
 		$corps,
-		array( 'Reply-To: "' . $nom_entete . '" <' . $courriel . '>' )
+		array( 'Reply-To: "' . $nom_entete . '" <' . $courriel . '>' ),
+		$jointes
 	);
 	if ( ! is_wp_error( $id ) ) {
 		update_post_meta( $id, 'vf_envoye', $envoye ? 1 : 0 );
@@ -246,6 +445,10 @@ add_action(
 			echo esc_html( get_post_meta( $id, 'vf_nom', true ) ) . '<br><a href="mailto:' . esc_attr( get_post_meta( $id, 'vf_courriel', true ) ) . '">' . esc_html( get_post_meta( $id, 'vf_courriel', true ) ) . '</a>';
 		} elseif ( 'vf_service' === $colonne ) {
 			echo esc_html( get_post_meta( $id, 'vf_service', true ) );
+			$pieces = get_post_meta( $id, 'vf_pieces', true );
+			if ( is_array( $pieces ) && $pieces ) {
+				echo '<br>' . esc_html( 1 === count( $pieces ) ? '1 pièce jointe' : count( $pieces ) . ' pièces jointes' );
+			}
 		} elseif ( 'vf_envoye' === $colonne ) {
 			echo get_post_meta( $id, 'vf_envoye', true ) ? 'Transmis' : '<strong>Non transmis</strong>';
 		}
@@ -278,10 +481,74 @@ add_action(
 			echo '<p><strong>Envoyé depuis :</strong> <a href="' . esc_url( get_permalink( (int) $m( 'vf_page' ) ) ) . '">' . esc_html( get_the_title( (int) $m( 'vf_page' ) ) ) . '</a></p>';
 		}
 		echo '<p><strong>Courriel au service :</strong> ' . ( $m( 'vf_envoye' ) ? 'transmis' : 'non transmis (vérifier la configuration d’envoi des courriels)' ) . '</p>';
+		$pieces = get_post_meta( $post->ID, 'vf_pieces', true );
+		if ( is_array( $pieces ) && $pieces ) {
+			echo '<p><strong>Pièces jointes :</strong></p><ul style="margin:0 0 12px 18px;list-style:disc">';
+			foreach ( $pieces as $n => $piece ) {
+				$libelle = esc_html( $piece['nom'] ) . ' (' . esc_html( vf_socle_piece_poids( $piece['poids'] ) ) . ')';
+				if ( vf_socle_piece_chemin( $piece ) ) {
+					$url = wp_nonce_url( admin_url( 'admin-post.php?action=vf_piece&message=' . $post->ID . '&n=' . (int) $n ), 'vf_piece_' . $post->ID );
+					echo '<li><a href="' . esc_url( $url ) . '">Télécharger ' . $libelle . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				} else {
+					echo '<li>' . $libelle . ' : fichier absent du serveur</li>'; // phpcs:ignore WordPress.Security.EscapeOutput
+				}
+			}
+			echo '</ul><p class="description">Ces fichiers viennent d’un visiteur : ne les ouvrez que s’ils correspondent à une candidature attendue, et n’activez jamais les macros d’un document Word.</p>';
+		}
 		echo '<hr><div style="white-space:pre-wrap;font-size:15px;line-height:1.6">' . esc_html( $post->post_content ) . '</div>';
 		echo '<p class="description" style="margin-top:16px">Ce message sera supprimé automatiquement 12 mois après sa réception (RGPD).</p></div>';
 	}
 );
+
+/**
+ * Admin : téléchargement d'une pièce jointe. Réservé aux comptes qui peuvent ouvrir le message,
+ * lien signé (jeton anti-falsification), fichier toujours proposé en téléchargement, jamais affiché.
+ */
+function vf_socle_piece_telecharger() {
+	$id = isset( $_GET['message'] ) ? (int) $_GET['message'] : 0;
+	$n  = isset( $_GET['n'] ) ? (int) $_GET['n'] : -1;
+	check_admin_referer( 'vf_piece_' . $id );
+	if ( ! $id || 'vf_message' !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) ) {
+		wp_die( 'Vous n’avez pas le droit de télécharger ce fichier.', '', array( 'response' => 403 ) );
+	}
+	$pieces = get_post_meta( $id, 'vf_pieces', true );
+	$piece  = is_array( $pieces ) && isset( $pieces[ $n ] ) ? $pieces[ $n ] : null;
+	$chemin = $piece ? vf_socle_piece_chemin( $piece ) : '';
+	$types  = vf_socle_pieces_formats();
+	if ( ! $chemin || ! in_array( $piece['type'], $types, true ) ) {
+		wp_die( 'Ce fichier n’existe plus sur le serveur.', '', array( 'response' => 404 ) );
+	}
+	nocache_headers();
+	header( 'Content-Type: ' . $piece['type'] );
+	header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( $piece['nom'] ) . '"' );
+	header( 'Content-Length: ' . filesize( $chemin ) );
+	header( 'X-Content-Type-Options: nosniff' );
+	while ( ob_get_level() ) {
+		ob_end_clean();
+	}
+	readfile( $chemin ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	exit;
+}
+add_action( 'admin_post_vf_piece', 'vf_socle_piece_telecharger' );
+
+/**
+ * Suppression des pièces jointes en même temps que le message (suppression manuelle ou purge des 12 mois).
+ *
+ * @param int $id Identifiant du contenu supprimé.
+ */
+function vf_socle_pieces_supprimer( $id ) {
+	if ( 'vf_message' !== get_post_type( $id ) ) {
+		return;
+	}
+	$pieces = get_post_meta( $id, 'vf_pieces', true );
+	foreach ( is_array( $pieces ) ? $pieces : array() as $piece ) {
+		$chemin = vf_socle_piece_chemin( $piece );
+		if ( $chemin ) {
+			wp_delete_file( $chemin );
+		}
+	}
+}
+add_action( 'before_delete_post', 'vf_socle_pieces_supprimer' );
 
 /**
  * RGPD : suppression quotidienne des messages de plus de 12 mois.
