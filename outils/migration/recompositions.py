@@ -323,8 +323,90 @@ def recompose_services_publics(p):
     return p
 
 
+# ---------------------------------------------------------------------------
+# 6. Info Jeunes : page refaite à la main d'après la page du site actuel (signalement de Ju du 30/11/2026)
+# ---------------------------------------------------------------------------
+# La conversion automatique avait sorti les horaires, le téléphone et le courriel dans l'encart de la colonne latérale,
+# retiré la carte Google Maps (service tiers sans consentement) et laissé de côté les 3 photos du haut de page et
+# « À voir aussi » : il restait deux titres sans rien dessous. Elle avait aussi recopié deux défauts de la page
+# d'origine (le matériel de l'espace numérique balisé comme des titres, les conditions de la bourse précédées de « > »).
+def b_liste(items):
+    lis = ''.join(f'<!-- wp:list-item -->\n<li>{x}</li>\n<!-- /wp:list-item -->' for x in items)
+    return f'<!-- wp:list -->\n<ul class="wp-block-list">{lis}</ul>\n<!-- /wp:list -->'
+
+
+def b_galerie(images):
+    """images : liste de (adresse, texte alternatif)."""
+    dedans = '\n\n'.join(b_image(u, a) for u, a in images)
+    return ('<!-- wp:gallery {"linkTo":"none"} -->\n<figure class="wp-block-gallery has-nested-images columns-default is-cropped">'
+            + dedans + '</figure>\n<!-- /wp:gallery -->')
+
+
+def b_cartes(cartes, colonnes=2, niveau=3):
+    """Bloc « Cartes de liens » : pavés cliquables vers d'autres pages."""
+    return f'<!-- wp:vf/cartes-liens {j({"cartes": cartes, "colonnes": colonnes, "niveau": niveau})} /-->'
+
+
+def page_info_jeunes():
+    p = page(
+        'info-jeunes', 'Info Jeunes', 'info-jeunes', 'jeunesse', 1,
+        'Le B.I.J. est un lieu d’information libre et gratuit à destination des jeunes Villards.',
+        [
+            b_galerie([
+                (DOCS + '2026/09/20260922_114100.jpg', 'Le mur de documentation d’Info Jeunes : brochures classées par thème et classeurs en libre consultation.'),
+                (DOCS + '2024/09/Espace-informatique.jpg', 'L’espace informatique d’Info Jeunes : des postes en libre accès et une table de travail.'),
+                (DOCS + '2026/09/20260922_114045.jpg', 'L’accueil d’Info Jeunes et ses présentoirs de brochures.'),
+            ]),
+            b_documents([('Les temps forts de l’info jeunes, octobre 2026', DOCS + '2026/09/VOK-Info-Jeunes-temps-forts-Toussaint.pdf')]),
+            b_titre('Horaires d’ouverture au public', 2),
+            b_contact('Info Jeunes Villefontaine', tel='04 74 96 10 24', courriel='info-jeunes@mairie-villefontaine.fr',
+                      horaires='Lundi : 13 h 30 à 17 h 30\nMercredi : 9 h à 12 h et 13 h 30 à 17 h 30\nVendredi : 13 h 30 à 17 h 30'),
+            b_titre('Où trouver Info Jeunes Villefontaine', 2),
+            # La carte Google Maps intégrée n'est pas reprise (service tiers chargé sans consentement) : un lien vers une carte la remplace.
+            b_paragraphe('90 avenue de la Verpillière, 38090 Villefontaine. <a href="https://www.openstreetmap.org/search?query=90%20avenue%20de%20la%20Verpilli%C3%A8re%2C%20Villefontaine">Voir sur une carte</a>'),
+            b_titre('9 thèmes d’information', 2),
+            b_image(DOCS + '2023/09/Schema-9-cles.png', 'Les 9 thèmes accompagnés : études, formation, accès aux droits, partir à l\'étranger, orientation, emploi, se divertir, santé, se loger'),
+            b_paragraphe('Info Jeunes propose une documentation complète sous forme de fiches CIDJ sur les thématiques suivantes :'),
+            b_liste(['étude et métier', 'formation', 'orientation', 'emploi', 'sports et loisirs', 'vacances', 'travail et études à l’étranger', 'vie pratique', 'santé']),
+            b_paragraphe('Info Jeunes vous accompagne dans la réalisation de curriculum vitae et lettres de motivation mais aussi dans vos recherches d’emploi.'),
+            b_titre('En libre consultation', 2),
+            b_paragraphe('De nombreux documents sont en libre consultation tels que :'),
+            b_liste(['Brochures d’information jeunesse sur le logement, les jobs d’été, l’engagement, les études à l’étranger…', 'Fiches CIDJ : les métiers']),
+            b_titre('Un espace numérique', 2),
+            b_paragraphe('À la disposition des jeunes Villards se trouvent :'),
+            b_liste(['5 postes informatiques', '1 photocopieur et 1 imprimante', '1 scanner', 'Accès Wifi gratuit']),
+            b_titre('Des actions partenariales', 2),
+            b_paragraphe('Dans le cadre de ses missions, Info Jeunes Villefontaine mène des actions communes avec ses partenaires toute l’année :'),
+            b_liste([
+                '<strong>Les Chantiers jeunes</strong> : dispositif réservé aux jeunes Villards âgés de 16/17 ans, leur permettant de travailler sur un chantier encadré par la mairie pendant les vacances scolaires. Une expérience enrichissante et rémunérée.',
+                '<strong>Les forums jobs d’été</strong> : rencontres avec les entreprises qui proposent des offres d’emplois saisonniers. Il est organisé chaque année à Villefontaine pendant les vacances de printemps.',
+                'Éducation aux médias',
+                '<strong>B.S.A</strong> : interventions dans les écoles, accompagnement à la recherche de stage et de contrat d’apprentissage',
+                'Journées à thème',
+            ]),
+            b_titre('Dispositif bourse au permis', 2),
+            b_paragraphe('Villefontaine porte depuis 2009 un dispositif de bourse au permis de conduire, soutenu par la CAPI et l’État dans le cadre du « contrat de ville ». Objectif : prendre en charge une partie du coût du permis de conduire afin de favoriser l’accès à l’emploi et les parcours d’insertion professionnelle des Villards les plus en difficulté.'),
+            b_paragraphe('Cette aide, d’un montant allant de 200 € à 600 € selon la situation, s’adresse aux Villards inscrits dans un parcours d’insertion professionnelle.'),
+            b_paragraphe('Les conditions :'),
+            b_liste(['être âgé de 18 à 30 ans ou être chef·fe de famille monoparentale ; être de nationalité française ou avoir un titre de séjour en cours de validité ;',
+                     'être titulaire du code de la route et être inscrit dans une auto-école de la CAPI.']),
+            b_paragraphe('Dossier à retirer au bureau Info Jeunes.'),
+            b_paragraphe('Il sera étudié par une commission et l’aide accordée versée directement à l’auto-école. Le bénéficiaire doit, en parallèle, réaliser des heures de bénévolat auprès d’une association villarde.'),
+            b_titre('À voir aussi', 2),
+            b_cartes([
+                {'titre': 'Découvrez les associations villardes', 'texte': 'Villefontaine dispose d’un vivier de plus de 300 associations dans des secteurs divers (solidarité, culture, sport, scolarité, formation, économie, environnement, etc.).', 'url': '/sortir-bouger/associations/', 'icone': 'famille'},
+                {'titre': 'Les structures de l’emploi', 'texte': 'De nombreuses structures accompagnent les habitants vers l’emploi : France Travail, mission locale, etc.', 'url': '/vie-quotidienne/emploi-insertion/mission-locale/', 'icone': 'citoyen'},
+            ]),
+        ],
+        icone='', image=DOCS + '2019/04/Benoit-Gillardeau-BIJ.jpg',
+    )
+    # Colonne latérale : téléphone et courriel seulement, les horaires sont maintenant dans la page.
+    p['contact'] = {'titre': 'Contact', 'adresse': '', 'tel': '04 74 96 10 24', 'courriel': 'info-jeunes@mairie-villefontaine.fr', 'lien': '', 'horaires': ''}
+    return p
+
+
 def toutes(source_pimms=''):
-    return pages_budget() + pages_jumelage() + pages_services_publics(source_pimms)
+    return pages_budget() + pages_jumelage() + pages_services_publics(source_pimms) + [page_info_jeunes()]
 
 
 def appliquer(pages):
