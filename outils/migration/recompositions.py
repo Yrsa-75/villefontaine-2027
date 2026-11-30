@@ -13,7 +13,7 @@ au lot pages.json. Le fichier ne dépend pas de l'export XML de l'ancien site :
 - construire.py l'appelle aussi, pour qu'une reconstruction complète du lot ne perde pas ces pages.
 """
 import json
-from convertir import j, esc, b_paragraphe, b_titre, b_documents, b_chiffres
+from convertir import j, esc, b_paragraphe, b_titre, b_documents, b_chiffres, b_details, b_boutons
 
 DOCS = 'https://villefontaine.fr/wp-content/uploads/'
 
@@ -405,8 +405,112 @@ def page_info_jeunes():
     return p
 
 
+# ---------------------------------------------------------------------------
+# 7. Le Phare : page refaite à la main d'après la page du site actuel (demande de Ju du 30/11/2026)
+# ---------------------------------------------------------------------------
+# La conversion automatique avait gardé le texte mais perdu 3 des 4 photos du haut de page, l'adresse (carte Google
+# Maps retirée, service tiers sans consentement), le lien vers « la chaîne des papis » et « À voir aussi ». Elle avait
+# aussi rangé toute la première moitié de la page sous le premier titre, et affichait le contact de l'hôtel de ville
+# dans la colonne latérale. Le texte est celui de la page d'origine ; seules des fautes évidentes sont corrigées
+# (liste dans docs/etat-du-chantier.md).
+def volet(titre, *paragraphes):
+    return b_details(titre, [b_paragraphe(x) for x in paragraphes])
+
+
+def page_le_phare():
+    p = page(
+        'le-phare', 'Le Phare', 'le-phare', 'seniors', 1,
+        'Animations, services de proximité (téléalarme, portage de repas), accompagnement personnalisé dans les demandes d’aide (maintien à domicile, santé, retraite) : découvrez le PHARE, ouvert toute l’année pour les Villards de plus de 60 ans !',
+        [
+            # La 1re photo du carrousel d'origine (l'entrée du Phare) est l'image du bandeau : les 3 autres sont ici.
+            b_galerie([
+                (DOCS + '2026/07/Sejour-Phare-2025.jpg', 'Les participants du séjour 2025 du Phare, en groupe devant leur autocar.'),
+                (DOCS + '2025/10/Phare-composition-florale-web.webp', 'Atelier de composition florale au Phare : des participantes réalisent des bouquets.'),
+                (DOCS + '2026/07/Carrousel-web-Tournesol-scaled.jpg', 'Groupe Tournesol, tourner le dos à la solitude. Tournesol est un groupe de bénévoles, piloté par le Phare, service du CCAS de Villefontaine. Chaque bénévole rend visite à une ou plusieurs personnes âgées isolées, directement à leur domicile. Bénéficier du service ou devenir bénévole ? Contactez-nous au 04 74 96 58 61 ou à phare@mairie-villefontaine.fr.'),
+            ]),
+            b_paragraphe('L’équipe pluridisciplinaire du Phare vous propose différents services et activités tout au long de l’année.'),
+            b_documents([('Découvrez le programme du Phare de octobre à décembre 2026', DOCS + '2026/11/2026-PHARE-programme-octobre-decembre-2026-VF.pdf')]),
+            # La carte Google Maps intégrée n'est pas reprise (service tiers chargé sans consentement) : l'adresse et un lien vers une carte la remplacent.
+            b_paragraphe('<strong>Le Phare</strong> : 39 rue Jean-Paul Sartre, 38090 Villefontaine. <a href="https://www.openstreetmap.org/search?query=39%20rue%20Jean-Paul%20Sartre%2C%20Villefontaine">Voir sur une carte</a>'),
+
+            b_titre('Accompagnement à la demande d’aides', 2),
+            b_paragraphe('Pour toute difficulté concernant la santé, l’accès aux droits ou au logement, la gestion budgétaire, un agent social et une conseillère en économie sociale et familiale vous accompagne.<br>Sur rendez-vous au <a href="/carte-des-services/">PHARE</a> (déplacement à domicile possible).'),
+
+            b_titre('Aide aux démarches administratives et sociales', 2),
+            volet('Maintien à domicile', 'Aide sollicitée auprès des organismes partenaires pour financer une aide à domicile, le portage de repas, la téléalarme, l’aménagement du logement (Département, les caisses de retraite de base et complémentaire, les mutuelles, etc).'),
+            volet('Du domicile à un lieu de vie adapté', 'Accompagnement et aide à la constitution de la demande : l’accueil sur du long terme, l’accueil temporaire, l’accueil familial ou l’accueil de jour en fonction de la situation.'),
+            volet('Accompagnement social',
+                  'Chaque villard de plus de 60 ans peut solliciter le travailleur social lorsqu’il rencontre une difficulté liée à la santé, à l’accès aux droits, au logement, à la gestion budgétaire et/ou administrative.',
+                  'Le travailleur social reçoit au Phare sur rendez-vous (visites à domicile sous certaines conditions).'),
+
+            b_titre('Service de portage', 2),
+            b_paragraphe('<strong>Le portage de repas</strong> consiste à livrer chaque jour à domicile un repas complet aux personnes qui en font la demande. Livraison en fonction de critères de dépendance, toute l’année au rythme souhaité.'),
+            b_paragraphe('Comment obtenir ce service ? Contactez le PHARE : <a href="tel:0474960547">04 74 96 05 47</a> ou l’accueil au <a href="tel:0474965861">04 74 96 58 61</a><br>Tarif selon les revenus et suite à une visite à domicile, sauf pour les sorties d’hospitalisation.'),
+            b_paragraphe('<strong>Le portage de livres</strong> est également proposé par l’intermédiaire des bibliothèques municipales. Tout habitant de + de 60 ans immobilisé à son domicile pour une période ponctuelle ou durable peut être livré chaque dernier vendredi du mois. La livraison est souvent l’occasion d’un moment d’échanges et de convivialité.'),
+
+            b_titre('Le Phare : un service de proximité', 2),
+            volet('Téléalarme', 'La téléalarme vise à faire face à des chutes ou situations d’urgence pour les personnes en perte d’autonomie. Elle permet en cas de besoin une relation directe avec les services de secours, 24h/24h – 365 jours/an. Une liste des prestataires est disponible au Phare.'),
+            volet('Transport pour les activités', 'Ce service est réservé aux personnes en perte d’autonomie et permet d’assurer leur transport à proximité du domicile jusqu’au lieu d’activité (nombre de place limité). Une inscription préalable est nécessaire auprès de l’accueil du Phare.'),
+            volet('Emplettes', 'Elles consistent à permettre aux personnes en perte d’autonomie et isolées de réaliser de « petites courses », une fois par semaine, avec un transport assuré par un agent du Phare.'),
+            volet('Livres à domicile', 'Dans le cadre d’un partenariat avec les bibliothèques villardes, des livres prêtés sont livrés par un agent du Phare. Le choix de l’ouvrage est fait en fonction des préférences de chacun après un entretien téléphonique.'),
+
+            b_titre('Actions de prévention', 2),
+            b_documents([('Que faut-il faire pendant la canicule ?', DOCS + '2022/05/DEPLIANT-CANICULE-POUR-LE-SITE-INTERNET-2022.pdf')]),
+            b_titre('S’inscrire sur le registre des personnes vulnérables', 3),
+            b_paragraphe('Depuis la canicule de 2003, les collectivités ont l’obligation de tenir un registre dans le cadre de leur participation au « plan départemental d’alerte et d’urgence au profit des personnes âgées et/ou en situation de handicap en cas de risques exceptionnels ».'),
+            b_paragraphe('Ce registre, conforme au RGPD (Règlement général pour la protection des données) et approuvé par la CNIL (Commission Nationale de l’Informatique et des Libertés), est encadré par les dispositions du code de l’action sociale et des familles. À Villefontaine, il est géré par le CCAS (Centre Communal d’Action Sociale) et permet, notamment en période de canicule, de contacter les personnes inscrites pour vérifier leur état de santé et leur fournir des conseils sanitaires appropriés. Toutes les personnes ayant accès à ces données sont tenues au secret professionnel.'),
+            b_paragraphe('Sont concernées les personnes suivantes, qui résident toutes à leur domicile :'),
+            b_liste(['Les personnes âgées de 65 ans et plus ;', 'Les personnes de plus de 60 ans reconnues inaptes au travail ;',
+                     'Les personnes adultes handicapées bénéficiant de la qualité de travailleur handicapé ou d’une pension d’invalidité.']),
+            b_documents([('Formulaire d’inscription sur le registre des personnes vulnérables du Phare', DOCS + '2026/06/FORMULAIRE-INSCRIPTION-CANICULE-2024-ok-1.pdf')]),
+
+            b_titre('Zoom sur les actions d’animations du Phare', 2),
+            b_titre('Renforcer le lien social', 3),
+            volet('Les ateliers « cuisine »', 'Un groupe d’environ 6 personnes prépare le repas qui sera ensuite partagé avec un groupe plus important'),
+            volet('Le Voltaire',
+                  'C’est un lieu d’accueil en petit groupe permettant aux personnes isolées et en perte d’autonomie de créer et maintenir du lien social.',
+                  'Un agent du Phare les réunit une à deux fois par semaine dans un lieu dédié autour de repas confectionnés sur place par les participants, avec réalisation d’activités collectives, organisation de sorties, des emplettes.'),
+            volet('Groupe Tournesol : tournez le dos à la solitude',
+                  'Ce groupe de bénévoles soutenu par le Phare visite régulièrement des personnes âgées isolées sortant peu ou pas de leur domicile.',
+                  'Objectif ? Créer du lien social, tenir compagnie à la personne et apporter un peu de joie et de chaleur dans le quotidien. Le service est gratuit.',
+                  '<strong>Vous souhaitez recevoir des visites ou devenir bénévoles ?</strong> Contactez le PHARE.'),
+            volet('Court métrage', 'Anciennement en partenariat avec le lycée Léonard de Vinci (BTS Audiovisuel) et le Phare. Les personnes âgées souhaitant participer à cette action, étaient acteurs d’un court métrage qui était présenté par les étudiants lors de leur examen final pour l’obtention de leur diplôme. Par la suite, une représentation publique est organisée, et chaque acteur se voit offrir le DVD du film en souvenir.'),
+            # Sur la page d'origine : un titre « Cliquez sur l'icône Youtube pour ouvrir "la chaîne des papis" » et une icône. Un lien en clair le remplace.
+            b_boutons([('Ouvrir « la chaîne des papis » sur YouTube', 'https://youtube.com/playlist?list=PLNhTXKCWWd6P-TPrPm5GM3vLYjvnIffyw')]),
+
+            b_titre('L’animation au Phare : à chacun son activité', 3),
+            volet('Cinéma', 'À partir d’un film proposé par le cinéma Le Fellini de Villefontaine, les Villards de plus de 60 ans bénéficient d’un tarif préférentiel pour une séance de cinéma une fois par mois. Un coupon de réduction est à retirer à l’accueil du Phare.'),
+
+            b_titre('Activités ponctuelles', 3),
+            volet('Sorties à la journée',
+                  'Destinations variées : pêche, restaurant, spectacle, visites,…',
+                  'Les activités présentées peuvent nécessiter une participation financière et elles sont soumises à inscription préalable et en fonction des places disponibles auprès de l’accueil du Phare.',
+                  'Un programme trimestriel des activités et des informations sur les dates d’inscriptions sont disponibles à l’accueil du Phare.'),
+            volet('Les clubs',
+                  '3 clubs, accueillis dans des locaux municipaux (Phare, salle des Roches) interviennent sur la commune, proposant des activités différentes : Le Printemps Villard, Culture et Loisirs et La Retraite Sportive.',
+                  'N’hésitez pas à les contacter pour connaitre les actions réalisées.'),
+
+            b_titre('L’évènementiel dédié à la personne âgée', 3),
+            volet('Le Banquet des Ainés', 'En janvier, la Ville organise un repas festif, suivi d’un après-midi dansant. Prochaine édition le 14 janvier 2027 !'),
+            volet('Le ballotin de chocolat', 'En fin d’année, la municipalité offre aux personnes âgées un présent, qui est à retirer au Phare.'),
+            volet('La Semaine Bleue : du 5 au 8 octobre 2026', 'À l’automne, une semaine est dédiée à la personne âgée : des actions, des activités sont organisées à cette occasion, ouvertes à tous. Plus d’infos en page d’accueil du site web, rubrique actualités. Prochaine édition du 5 au 8 octobre 2026.'),
+            volet('Le séjour estival du Phare', 'Un séjour estival d’une semaine est organisé chaque année et encadré par des agents du Phare.'),
+
+            b_titre('À voir aussi', 2),
+            b_cartes([
+                {'titre': 'Les animations et les associations de retraités', 'texte': 'Un large éventail d’animations est proposé toute l’année aux habitants de + de 60 ans.', 'url': '/vie-quotidienne/seniors/', 'icone': 'calendrier'},
+                {'titre': 'Le Voltaire : un lieu intimiste', 'texte': 'Le Voltaire est un lieu de rencontre permettant aux personnes âgées isolées de se retrouver dans un lieu calme.', 'url': '/vie-quotidienne/seniors/le-voltaire/', 'icone': 'maison'},
+            ]),
+        ],
+        icone='', image=DOCS + '2026/07/entree-du-Phare-web.jpg',
+    )
+    # Colonne latérale : les coordonnées du Phare (adresse de la carte d'origine ; téléphone et courriel de l'affiche Tournesol du carrousel), à la place de celles de l'hôtel de ville.
+    p['contact'] = {'titre': 'Le Phare', 'adresse': '39 rue Jean-Paul Sartre\n38090 Villefontaine', 'tel': '04 74 96 58 61', 'courriel': 'phare@mairie-villefontaine.fr', 'lien': '', 'horaires': ''}
+    return p
+
+
 def toutes(source_pimms=''):
-    return pages_budget() + pages_jumelage() + pages_services_publics(source_pimms) + [page_info_jeunes()]
+    return pages_budget() + pages_jumelage() + pages_services_publics(source_pimms) + [page_info_jeunes(), page_le_phare()]
 
 
 def appliquer(pages):
