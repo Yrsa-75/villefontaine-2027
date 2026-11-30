@@ -124,6 +124,38 @@ Retour de la mairie transmis par Ju : « la même simplicité qu'epernay.fr : un
 - À signaler à la mairie : la page annonce encore « Prochaine édition du 5 au 8 octobre 2026 » pour la Semaine Bleue (date passée), repris tel quel.
 - Vu au passage : l'encart de contact de la page Seniors contient un bout de phrase à la place des horaires (défaut de conversion, à corriger lors du recontrôle).
 
+## Contrôle des pages converties avec le site actuel (30/11, demande de Ju)
+Méthode : chaque page de la préprod est comparée à sa ou ses pages d'origine sur villefontaine.fr (textes, titres, photos, documents, liens, cartes, encarts de contact), par un relevé automatique des deux sites puis une relecture des écarts.
+
+### Règles fixées par Ju le 30/11
+- **Ne JAMAIS reprendre les blocs « À voir aussi » du site actuel.** Ils ont été retirés d'Info Jeunes et du Phare.
+- D'après ses retouches à la main sur Info Jeunes et Le Phare : pas de galerie avec les photos du carrousel (une seule photo, en bandeau), phrase du bandeau courte, texte d'introduction de la page d'origine en premier paragraphe du contenu, coordonnées dans une carte contact.
+- **Trois pages sont retouchées à la main par Ju sur la préprod : Info Jeunes (n° 310), Le Phare (n° 331), Transports en commun (n° 356).** Elles ne doivent plus être mises à jour depuis le lot. Attention : le lot du dépôt ne contient pas ses versions ; avant toute nouvelle migration complète, les récupérer depuis la préprod.
+
+### Constat (identique sur presque toutes les pages converties automatiquement)
+Le texte courant est bien repris. Manquaient : le texte d'introduction placé sous le titre, les photos du carrousel, les cartes Google Maps (retirées sans adresse à la place), et les encarts de contact, sortis du texte vers la colonne latérale (parfois en numéros sans nom dans une section « Contacts »).
+
+### Lot 1 : Mobilité, Santé et solidarité, Économie emploi insertion, Commerces (15 pages corrigées et mises à jour le 30/11)
+Où c'est écrit : section 8 de `outils/migration/recompositions.py` (une fonction `r_…` par page) ; chaque retouche repart du contenu converti d'origine gardé dans `outils/migration/bases.json`.
+- Introduction d'origine remise en premier paragraphe : Mobilités douces, Covoiturage, Stationnement, CCAS, Maison du pouvoir d'achat, Mission locale, Chantier d'insertion, S'implanter (et Le Patio), Zones d'activité, Commerce de proximité (marchés), The Village.
+- Adresses avec lien OpenStreetMap à la place des cartes : borne de covoiturage (avenue Steve Biko), les 2 parkings relais, les 2 marchés.
+- Contacts remis dans le texte : CCAS (adresse, horaires, téléphone, courriel), Complémentaire santé, Chantier d'insertion, Le Patio. L'encart latéral ne garde que téléphone et courriel ; sur S'implanter il revient au contact de la mairie (il affichait celui du Patio pour toute la page).
+- Contenus perdus remis : dépliant de la complémentaire santé (le titre était un lien), texte de la Maison du pouvoir d'achat (il ne restait qu'un pavé sans titre), citation de fin de la page Zones d'activité, lien « Candidature à un stage ou contrat d'apprentissage », lien Facebook du Pimms.
+- Titres : dans CCAS, une phrase entière balisée comme un titre redevient un paragraphe. Titres de documents tronqués (« pour ouvrir… ») corrigés.
+- Contrôles après mise à jour : axe-core 0 erreur sur les 15 pages en ordinateur et en téléphone, aucun titre vide, aucun débordement, liens internes valides. Avant mise à jour, texte de chaque page comparé à la version attendue (aucune n'avait été retouchée).
+- Pages de rubrique (Mobilité, Santé, Emploi, Commerces) et Services publics : construites en pavés d'après le document d'architecture, pas de reprise du texte des anciennes pages de liste.
+- **Décisions attendues de Ju** : (1) Villefontaine recrute : le site actuel a un formulaire de candidature spontanée avec CV en pièce jointe ; il n'est pas repris, la section n'affiche qu'une phrase orpheline ; (2) la page « Place à l'emploi à Villefontaine » du site actuel (forums de l'emploi, 6 photos) n'a pas d'équivalent, son adresse redirige vers Mission locale.
+
+### Lot 2 : Cadre de vie et Sortir et bouger (25 pages contrôlées le 30/11, corrections à faire)
+Même constat. À corriger, avec les règles ci-dessus :
+- Introduction absente : Police municipale et gendarmerie (2), Ville vigilante, Maison de la justice, Risques majeurs, S'installer, Énergie, PLU, Déchèteries, Accessibilité, Cœur de ville, Rénovation urbaine, Campus, Patrimoine (4 parties), Médiathèque, Théâtre et cinéma (2), Street art, Sports (3 parties), Jardins, Grands rendez-vous, Associations.
+- Cartes sans adresse à la place : gendarmerie et coordinatrice sociale (rue Montgolfier), 2 déchèteries, 2 bibliothèques et médiathèque, complexe multisports, jardin collectif.
+- Contacts sortis du texte, parfois dans une section « Contacts » en fin de page : Police municipale, Gendarmerie, Maison de la justice, S'installer, Domaine public, Accessibilité, Patrimoine, Médiathèque, Théâtre et cinéma, Jardins, Grands rendez-vous, Associations.
+- Liens ou documents perdus : Nuisibles (liens transformés en titres : frelons asiatiques, signalement moustique, flyer ambroisie), Patrimoine (BD de l'histoire de la ville, plaquette Village Terre, livret rallye-photo), Campus (brochure des Grands Ateliers), Ville vigilante (dépliant Voisins vigilants), Police (opération tranquillité vacances), Théâtre (site du Vellein), Sports (dépliant du parcours sportif), Associations (liste « Je suis une association » : vide-grenier, réservation de salles).
+- Titres à reprendre : Maison de la justice et Nuisibles (phrases et liens balisés comme des titres).
+- Non contrôlées car refaites à la main d'après d'autres documents : Démarches d'urbanisme (Word du service), Les grands rendez-vous (document d'architecture).
+- Pendant ce contrôle, 5 pages ont répondu « erreur 500 » quand 25 pages étaient demandées en même temps : l'hébergement de la préprod ne tient pas 25 requêtes simultanées. Sans effet durable, mais à garder en tête pour le choix de l'offre à la mise en ligne (et le cache LiteSpeed).
+
 ## Images (règle décidée par Ju le 25/11)
 - Règle : toute photo envoyée dans la médiathèque est convertie en WebP (miniatures comprises) et ramenée à 2 400 px de large au plus. Le fichier d'origine (JPEG ou PNG) est conservé sur le serveur, jamais servi aux visiteurs, sauf s'il pèse plus de 2 Mo : il est alors supprimé.
 - La limite porte sur la largeur, pas sur le plus grand côté : une affiche en hauteur peut donc faire 2 400 px de large et davantage en hauteur.
