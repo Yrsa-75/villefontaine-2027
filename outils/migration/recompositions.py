@@ -301,6 +301,8 @@ def pages_services_publics(source):
              ], icone='doc'),
         page('services-publics-pimms', 'Pimms Médiation Isère, France services', 'pimms-france-services', mere, 4,
              'Un lieu d’accueil ouvert à tous pour être aidé dans ses démarches administratives.', [
+                 b_photos([(DOCS + '2020/10/slider-equipe-PIMMS-2020.jpg', 'L’équipe du Pimms devant ses locaux.', 'Équipe du PIMMS 2020'),
+                           (DOCS + '2019/05/Pimms.jpg', 'L’enseigne du Pimms sur la façade.', 'Le PIMMS MEDIATION ISERE à Villefontaine')]),
                  b_paragraphe('Depuis 25 ans, les Pimms sont des lieux d’accueil ouverts à tous. Des médiateurs sociaux, professionnels du lien social, aident les habitants dans leurs démarches administratives pour un meilleur accès aux services publics.'),
                  b_paragraphe('Ouvert à Villefontaine en 2014, le Pimms Médiation Isère œuvre à l’accessibilité des habitants aux services nécessaires à la vie courante : il relaie et facilite la compréhension, complète l’offre de services de ses partenaires et propose des services généralistes (information de premier niveau, mise en rapport avec le bon interlocuteur).'),
                  b_contact('Pimms Médiation Isère de Villefontaine', adresse='8 place Jean Jaurès\n38090 Villefontaine', tel='04 37 05 03 69',
@@ -310,6 +312,7 @@ def pages_services_publics(source):
                  b_paragraphe('L’équipe de Villefontaine est constituée de 5 médiateurs sociaux. Elle peut également accueillir des stagiaires (élèves, adultes en formation ou reconversion professionnelle).'),
                  '\n\n'.join(accordeons),
                  documents.group(0) if documents else '',
+                 b_boutons([('Rejoignez le réseau Facebook du Pimms Médiation de Villefontaine', 'https://www.facebook.com/pimmsmediationisere/')]),
              ], icone='info'),
     ]
 
@@ -392,11 +395,6 @@ def page_info_jeunes():
                      'être titulaire du code de la route et être inscrit dans une auto-école de la CAPI.']),
             b_paragraphe('Dossier à retirer au bureau Info Jeunes.'),
             b_paragraphe('Il sera étudié par une commission et l’aide accordée versée directement à l’auto-école. Le bénéficiaire doit, en parallèle, réaliser des heures de bénévolat auprès d’une association villarde.'),
-            b_titre('À voir aussi', 2),
-            b_cartes([
-                {'titre': 'Découvrez les associations villardes', 'texte': 'Villefontaine dispose d’un vivier de plus de 300 associations dans des secteurs divers (solidarité, culture, sport, scolarité, formation, économie, environnement, etc.).', 'url': '/sortir-bouger/associations/', 'icone': 'famille'},
-                {'titre': 'Les structures de l’emploi', 'texte': 'De nombreuses structures accompagnent les habitants vers l’emploi : France Travail, mission locale, etc.', 'url': '/vie-quotidienne/emploi-insertion/mission-locale/', 'icone': 'citoyen'},
-            ]),
         ],
         icone='', image=DOCS + '2019/04/Benoit-Gillardeau-BIJ.jpg',
     )
@@ -498,18 +496,322 @@ def page_le_phare():
             volet('Le ballotin de chocolat', 'En fin d’année, la municipalité offre aux personnes âgées un présent, qui est à retirer au Phare.'),
             volet('La Semaine Bleue : du 5 au 8 octobre 2026', 'À l’automne, une semaine est dédiée à la personne âgée : des actions, des activités sont organisées à cette occasion, ouvertes à tous. Plus d’infos en page d’accueil du site web, rubrique actualités. Prochaine édition du 5 au 8 octobre 2026.'),
             volet('Le séjour estival du Phare', 'Un séjour estival d’une semaine est organisé chaque année et encadré par des agents du Phare.'),
-
-            b_titre('À voir aussi', 2),
-            b_cartes([
-                {'titre': 'Les animations et les associations de retraités', 'texte': 'Un large éventail d’animations est proposé toute l’année aux habitants de + de 60 ans.', 'url': '/vie-quotidienne/seniors/', 'icone': 'calendrier'},
-                {'titre': 'Le Voltaire : un lieu intimiste', 'texte': 'Le Voltaire est un lieu de rencontre permettant aux personnes âgées isolées de se retrouver dans un lieu calme.', 'url': '/vie-quotidienne/seniors/le-voltaire/', 'icone': 'maison'},
-            ]),
         ],
         icone='', image=DOCS + '2026/07/entree-du-Phare-web.jpg',
     )
     # Colonne latérale : les coordonnées du Phare (adresse de la carte d'origine ; téléphone et courriel de l'affiche Tournesol du carrousel), à la place de celles de l'hôtel de ville.
     p['contact'] = {'titre': 'Le Phare', 'adresse': '39 rue Jean-Paul Sartre\n38090 Villefontaine', 'tel': '04 74 96 58 61', 'courriel': 'phare@mairie-villefontaine.fr', 'lien': '', 'horaires': ''}
     return p
+
+
+# ---------------------------------------------------------------------------
+# 8. Pages converties automatiquement, remises au contenu de la page du site actuel (contrôle du 30/11/2026)
+# ---------------------------------------------------------------------------
+# Contrôle demandé par Ju : chaque page comparée à sa page d'origine sur villefontaine.fr. Le texte courant était bon,
+# mais la conversion automatique perdait partout les mêmes éléments : le texte d'introduction placé sous le titre, les
+# photos du carrousel (une seule gardée, en bandeau), les cartes Google Maps (retirées sans adresse à la place) et les
+# encarts de contact, sortis du texte vers la colonne latérale. Ces retouches les remettent.
+# RÈGLE DE JU (30/11) : ne JAMAIS reprendre les blocs « À voir aussi » du site actuel.
+# Fonctionnement : chaque retouche repart du contenu converti d'origine, gardé dans bases.json (sinon une deuxième
+# exécution ajouterait tout en double). Si une page est reconvertie depuis l'export, supprimer sa clé de bases.json.
+import re as _re
+import os as _os
+import copy as _copy
+import html as _html
+from urllib.parse import quote as _quote
+
+
+def b_photo(url, alt, legende=''):
+    b = b_image(url, alt)
+    if legende:
+        b = b.replace('</figure>', f'<figcaption class="wp-element-caption">{esc(legende)}</figcaption></figure>')
+    return b
+
+
+def b_photos(images):
+    """images : liste de (adresse, texte alternatif[, légende]). Une image seule, ou une galerie."""
+    if len(images) == 1:
+        return b_photo(*images[0])
+    dedans = '\n\n'.join(b_photo(*i) for i in images)
+    return ('<!-- wp:gallery {"linkTo":"none"} -->\n<figure class="wp-block-gallery has-nested-images columns-default is-cropped">'
+            + dedans + '</figure>\n<!-- /wp:gallery -->')
+
+
+def lien_carte(adresse):
+    """La carte Google Maps intégrée n'est pas reprise (service tiers chargé sans consentement) : lien vers OpenStreetMap."""
+    return f'<a href="https://www.openstreetmap.org/search?query={_quote(adresse)}">Voir sur une carte</a>'
+
+
+def lien_point(lat, lon):
+    return f'<a href="https://www.openstreetmap.org/?mlat={lat}&amp;mlon={lon}#map=17/{lat}/{lon}">Voir sur une carte</a>'
+
+
+def _norme(t):
+    t = _html.unescape(_re.sub(r'<[^>]+>', '', t)).replace('’', "'").lower()
+    return _re.sub(r'\s+', ' ', t).strip()
+
+
+_TITRE = _re.compile(r'<!-- wp:heading(?: \{[^}]*\})? -->\n<h(\d) class="wp-block-heading">(.*?)</h\1>\n<!-- /wp:heading -->', _re.S)
+
+
+def _titre(c, texte):
+    trouves = [m for m in _TITRE.finditer(c) if _norme(m.group(2)) == _norme(texte)]
+    assert len(trouves) == 1, ('titre introuvable ou en double', texte, len(trouves))
+    return trouves[0]
+
+
+def avant_titre(c, texte, *blocs):
+    m = _titre(c, texte)
+    return c[:m.start()] + '\n\n'.join(blocs) + '\n\n' + c[m.start():]
+
+
+def apres_titre(c, texte, *blocs):
+    m = _titre(c, texte)
+    return c[:m.end()] + '\n\n' + '\n\n'.join(blocs) + c[m.end():]
+
+
+def titre_devient(c, texte, bloc):
+    m = _titre(c, texte)
+    return c[:m.start()] + bloc + c[m.end():]
+
+
+def apres_bloc(c, fragment, fin, *blocs):
+    """Insère après le bloc qui contient `fragment` (fin : commentaire de fermeture de ce bloc)."""
+    assert c.count(fragment) == 1, ('fragment introuvable ou en double', fragment, c.count(fragment))
+    i = c.index(fin, c.index(fragment)) + len(fin)
+    return c[:i] + '\n\n' + '\n\n'.join(blocs) + c[i:]
+
+
+def remplace(c, ancien, nouveau):
+    assert c.count(ancien) == 1, ('texte introuvable ou en double', ancien[:60], c.count(ancien))
+    return c.replace(ancien, nouveau)
+
+
+def en_tete(c, *blocs):
+    return '\n\n'.join(blocs) + '\n\n' + c
+
+
+def en_fin(c, *blocs):
+    return c + '\n\n' + '\n\n'.join(blocs)
+
+
+def titres_documents(c):
+    """« Cliquez ici pour ouvrir… » avait été tronqué en « pour ouvrir… » : la phrase reprend sa majuscule."""
+    return _re.sub(r'"titre":"pour (\w)', lambda m: '"titre":"' + m.group(1).upper(), c)
+
+
+def credit_bandeau(c, credit):
+    """La photo du bandeau n'a pas de légende : son crédit, affiché sur le site actuel, est rappelé en fin de page."""
+    return en_fin(c, b_paragraphe(f'<em>Photo du haut de page : {esc(credit)}</em>'))
+
+
+CONTACT_VIDE = {}
+
+
+def contact_lateral(titre, tel='', courriel=''):
+    return {'titre': titre, 'adresse': '', 'tel': tel, 'courriel': courriel, 'lien': '', 'horaires': ''}
+
+
+def r_mobilites_douces(p):
+    p['extrait'] = 'Villefontaine possède un réseau très étendu de chemins piétons et cyclables. Le cadre de vie nature de la ville rend d’ailleurs ces déplacements particulièrement agréables.'
+    c = p['contenu']
+    c = apres_titre(c, 'Le plan vélo', b_photo(DOCS + '2022/03/slider-plan-velo.png', 'Un enfant casqué à vélo sur un chemin, dans un parc.', '© Benoît Gillardeau'))
+    p['contenu'] = c
+
+
+def r_covoiturage(p):
+    p['extrait'] = 'Avez-vous pensé au covoiturage pour vos déplacements à Villefontaine et dans sa région ? Deux plateformes de covoiturage local ont vu le jour récemment.'
+    c = p['contenu']
+    c = remplace(c, '<p>La borne de Villefontaine se trouve ici :</p>',
+                 '<p>La borne de Villefontaine se trouve ici : avenue Steve Biko, 38090 Villefontaine. ' + lien_carte('Avenue Steve Biko, 38090 Villefontaine') + '</p>')
+    # Les deux parkings relais étaient suivis chacun d'une carte : les deux listes d'un seul élément n'en font plus qu'une.
+    i = c.index('<!-- wp:list -->', c.index('Les parking relais de Villefontaine'))
+    c = c[:i] + b_liste(['<strong>RD 36, La Prairie :</strong> ' + lien_point(45.605288, 5.163859),
+                         '<strong>Avenue S Biko, Rond-point de Salzano :</strong> ' + lien_point(45.624387, 5.161922)])
+    p['contenu'] = c
+
+
+def r_transports(p):
+    p['extrait'] = 'Plusieurs solutions de transport en commun s’offrent aux Villards et à toute personne souhaitant se déplacer : réseaux de bus urbains et interurbains, gare routière et ferroviaire, parking relais…'
+    c = p['contenu']
+    # La section « Contacts » ajoutée par la conversion alignait 4 numéros sans nom : chaque contact retrouve sa place.
+    c = c[:_titre(c, 'Contacts').start()].rstrip('\n')
+    c = apres_titre(c, 'Les transports en commun', b_photos([
+        (DOCS + '2020/11/slider-ruban-ligne-A-2020-RET.jpg', 'Un bus du réseau Ruban sur une voie réservée.', '© Mairie de Villefontaine'),
+        (DOCS + '2020/11/slider-gare-routiere-centre-ville-2020.jpg', 'La gare routière du centre-ville de Villefontaine.', '© Mairie de Villefontaine')]))
+    # Ruban : contact avant le volet TixiPass, comme sur la page d'origine.
+    i = c.index('<!-- wp:details -->', _titre(c, 'Ruban').end())
+    c = c[:i] + b_contact('Ruban', tel='04 74 94 62 03', lien='http://www.rubantransport.com', lienTexte='www.rubantransport.com') + '\n\n' + c[i:]
+    # Les documents de Transisère avaient été rangés sous Ruban.
+    docs = _re.findall(r'<!-- wp:vf/documents \{.*?\} /-->', c)
+    transisere = next(d for d in docs if 'Carte des points de vente' in d)
+    c = c.replace('\n\n' + transisere, '')
+    c = avant_titre(c, 'Itinisère', b_contact('Transisère', tel='08 20 08 38 38', lien='http://www.transisere.fr', lienTexte='www.transisere.fr'), transisere)
+    c = avant_titre(c, 'Ouibus', b_contact('Itinisère', lien='http://www.itinisere.fr', lienTexte='www.itinisere.fr'))
+    c = avant_titre(c, 'La gare routière du centre-ville', b_contact('Wimoov', tel='04 79 85 95 22', courriel='contact-ara@wimoov.org'))
+    c = avant_titre(c, 'La gare ferroviaire de La Verpillière', b_contact('Gare routière du centre-ville', tel='04 74 96 48 07'))
+    c = apres_bloc(c, 'Située avenue de la gare', '<!-- /wp:paragraph -->', b_contact('Gare ferroviaire de La Verpillière', tel='36 35', lien='http://www.ter-sncf.com', lienTexte='www.ter-sncf.com'))
+    c = apres_titre(c, 'Venir à Villefontaine',
+                    b_paragraphe('Villefontaine est idéalement situé, à 30 km de Lyon, 20 minutes de l’aéroport Saint Exupéry et dispose d’une sortie autoroutière. Découvrez comment accéder à notre ville.'),
+                    b_photo(DOCS + '2019/04/Acce%CC%80sVillefontaine.jpg', 'Une avenue de Villefontaine bordée de pelouses et d’arbres.', 'Copyright Pierre Grasset'))
+    c = titres_documents(c)
+    p['contenu'] = credit_bandeau(c, '© Benoît Gillardeau')
+    p['contact'] = CONTACT_VIDE
+
+
+def r_stationnement(p):
+    p['extrait'] = 'Le stationnement est gratuit sur la commune de Villefontaine, tous les jours, à toute heure. Plusieurs parkings sont disponibles à travers la ville ainsi qu’un parc relais. 74 places de stationnement sont réservées pour les personnes à mobilité réduite.'
+    p['image'] = DOCS + '2026/08/Parking-site-web-stationnement.jpg'  # la photo du haut de la page d'origine
+    p['contenu'] = titres_documents(p['contenu'])
+
+
+def r_ccas(p):
+    p['extrait'] = 'Le Centre Communal d’Action Sociale (C.C.A.S.) est un établissement public administratif communal géré par un conseil d’administration. Distinct de la mairie, il est chargé de conduire la politique d’action sociale sur la commune.'
+    c = p['contenu']
+    c = en_tete(c, b_photos([
+        (DOCS + '2019/05/CCAS_1.jpg', 'Le bâtiment qui accueille le CCAS.', '© Benoît Gillardeau'),
+        (DOCS + '2020/11/slider-distribution-masques-PHARE-mai-2020.jpg', 'Une agente masquée remet des masques à un couple de seniors, en mai 2020.', '© Mairie de Villefontaine'),
+        (DOCS + '2020/11/slider-CEI-3.jpg', 'Des agents du Chantier Environnement Insertion, en gilet jaune, chargent du matériel.', '© Mairie de Villefontaine'),
+        (DOCS + '2020/11/slider-CEI-8.jpg', 'Un véhicule utilitaire et des débroussailleuses du Chantier Environnement Insertion.', '© Mairie de Villefontaine'),
+        (DOCS + '2020/11/slider-jardin-collectif-vaugelas-3.jpg', 'Les parcelles du jardin collectif de Vaugelas.', '© Benoît Gillardeau')]))
+    # Une phrase entière était balisée comme un titre (elle l'est aussi sur la page d'origine) : c'est un paragraphe.
+    phrase = 'Dans le cadre de l’action sociale développée par le C.C.A.S, il existe 2 types d’aides : l’aide sociale légale et l’aide sociale facultative toutes deux soumises à conditions. Dans les deux cas, des professionnels vous aideront à instruire les dossiers.'
+    c = titre_devient(c, phrase, b_paragraphe(phrase))
+    for t in ('L’aide sociale légale', 'L’aide sociale facultative'):
+        c = titre_devient(c, t, b_titre(t, 3))
+    c = en_fin(c, b_contact('Contactez le C.C.A.S de Villefontaine', adresse='56 rue du Midi\n38090 Villefontaine', tel='04 74 96 70 35',
+                            courriel='ccas.accueil@mairie-villefontaine.fr', horaires='Ouvert au public du mardi au vendredi de 9h à 12h30 et de 13h30 à 17h.'))
+    p['contenu'] = credit_bandeau(c, '© Benoît Gillardeau')
+    p['contact'] = contact_lateral('Contactez le C.C.A.S de Villefontaine', '04 74 96 70 35', 'ccas.accueil@mairie-villefontaine.fr')
+
+
+def r_maison_pouvoir_achat(p):
+    # La conversion n'avait gardé qu'un pavé sans titre : le texte de la page d'origine est remis.
+    p['extrait'] = 'Les élus de la commune se sont engagés à agir localement sur le pouvoir d’achat des villards avec la création de la Maison du pouvoir d’achat qui a pour vocation de permettre aux habitants de réaliser des économies sur des services et/ou biens grâce à des offres d’achats groupés et/ou mutualisés.'
+    p['contenu'] = '\n\n'.join([
+        b_paragraphe('La première offre proposée dans le cadre de la Maison du pouvoir d’achat est la complémentaire santé des Villards.'),
+        b_boutons([('En savoir plus sur la complémentaire santé des Villards', '/vie-quotidienne/sante-solidarite/complementaire-sante/')]),
+    ])
+
+
+def r_complementaire_sante(p):
+    c = p['contenu']
+    c = en_tete(c, b_photo(DOCS + '2026/03/carousel-1140x450px-02260323.webp', 'La complémentaire santé des Villards. Découvrez la formule adaptée à vos besoins !'))
+    # Le titre « Téléchargez le dépliant » était un lien sur la page d'origine : le document avait disparu.
+    c = titre_devient(c, 'Téléchargez le dépliant complémentaire santé',
+                      b_contact('Contactez un conseiller par téléphone', tel='05 64 10 00 48', horaires='Du lundi au vendredi, de 9h à 18h',
+                                lien='http://www.associationactiom.org', lienTexte='www.associationactiom.org')
+                      + '\n\n' + b_documents([('Téléchargez le dépliant complémentaire santé', DOCS + '2026/03/depliant-sante-2026.pdf')]))
+    p['contenu'] = c
+    p['contact'] = contact_lateral('Contactez un conseiller par téléphone', '05 64 10 00 48')
+
+
+def r_indicateurs(p):
+    p['extrait'] = 'Des expertises sont faites régulièrement pour vérifier la qualité sanitaire de l’eau du robinet et de l’air sur la commune de Villefontaine.'
+
+
+def r_recrutement(p):
+    # Lien de la page « Je suis en recherche d'emploi » du site actuel. Le formulaire de candidature spontanée
+    # (avec CV en pièce jointe) n'est pas repris : décision attendue de Ju.
+    p['contenu'] = en_fin(p['contenu'], b_boutons([('Candidature à un stage ou contrat d’apprentissage', 'https://villefontaine-recrutement.simply-jobs.fr/cv/upload/vacancy/346')]))
+
+
+def r_structures_emploi(p):
+    p['extrait'] = 'La commune de Villefontaine œuvre pour l’emploi au travers de différentes structures et actions en partenariat avec France Travail.'
+    p['contenu'] = en_tete(p['contenu'],
+                           b_photo(DOCS + '2019/04/Benoit-Gillardeau-BIJ.jpg', 'L’accueil d’Info Jeunes et ses présentoirs de documentation.', 'Le BIJ - Copyright Benoît Gillardeau'),
+                           b_paragraphe('À Villefontaine, différentes structures accompagnent les habitants vers l’emploi :'))
+
+
+def r_chantier_insertion(p):
+    p['extrait'] = 'Piloté par le CCAS, le Chantier Environnement Insertion est une action d’insertion, proposée et soutenue par la Mairie de Villefontaine.'
+    m = '© Mairie de Villefontaine'
+    c = en_tete(p['contenu'], b_photos([
+        (DOCS + '2020/11/slider-CEI-3.jpg', 'Des agents du chantier, en gilet jaune, chargent du matériel.', m),
+        (DOCS + '2020/11/slider-CEI-6.jpg', 'Un agent de dos, en gilet « Chantier Environnement Insertion », sur un parking.', m),
+        (DOCS + '2020/11/slider-CEI-2.jpg', 'Un agent en gilet « Chantier Environnement Insertion » dans l’atelier.', m),
+        (DOCS + '2020/11/slider-CEI-4.jpg', 'Des agents chargent un véhicule de service.', m),
+        (DOCS + '2020/11/slider-CEI-7.jpg', 'Quatre agents masqués, en gilet jaune, devant des sacs de déchets verts.', m),
+        (DOCS + '2020/11/slider-CEI-5.jpg', 'Débroussaillage d’un talus.', m),
+        (DOCS + '2020/11/slider-CEI-8.jpg', 'Un véhicule utilitaire et des débroussailleuses du chantier.', m),
+        (DOCS + '2020/11/slider-CEI-1.jpg', 'Deux agents en gilet jaune près d’un camion-benne.', m),
+        (DOCS + '2019/04/Chantier1.jpg', 'Des agents nettoient un escalier extérieur.', 'Entretien des espaces publics dans le cadre des Chantiers Environnement Insertion de Villefontaine')]))
+    c = en_fin(c, b_contact('Contactez le Chantier Environnement Insertion (CEI)', adresse='11, avenue Benoît Frachon', tel='04 74 96 50 78',
+                            horaires='Lundi, mardi : 8h/12h et 12h45/16h15\nMercredi : 8h/13h\nJeudi ou vendredi : 8h/12h et 12h45/15h51'))
+    p['contenu'] = c
+    p['contact'] = contact_lateral('Contactez le Chantier Environnement Insertion (CEI)', '04 74 96 50 78')
+
+
+def r_s_implanter(p):
+    p['extrait'] = 'Villefontaine, résolument attractive : accueille les porteurs de projets (artisans, commerçants, entreprises, professions libérales…). Et si vous ouvriez votre point de vente à Villefontaine ?'
+    c = p['contenu']
+    c = apres_titre(c, 'S’implanter à Villefontaine', b_photos([
+        (DOCS + '2019/12/Les-girandieres-villefontaine.jpg', 'La résidence Les Girandières, immeuble récent aux balcons orangés.'),
+        (DOCS + '2019/12/les-demeures-des-fontaines.jpg', 'La résidence Les Demeures des Fontaines.')]))
+    c = apres_titre(c, 'Le Patio, espace de coworking',
+                    b_paragraphe('La volonté de créer un espace de coworking sur la commune de Villefontaine a été initiée en 2016 par le maire de Villefontaine Patrick Nicole-Williams : elle se concrétise avec l’ouverture du Patio par le Groupe OSEZ. C’est aujourd’hui un équipement central, vecteur de flux qui se trouve au cœur du centre-ville : un véritable moteur pour l’attractivité économique de la ville.'),
+                    b_photos([
+                        (DOCS + '2025/04/Patio-ext-web-2025.jpg', 'Le bâtiment du Patio, sur la place du centre-ville.'),
+                        (DOCS + '2021/06/tiers-lieu-et-coworking-eclaire-e1743602355864.jpg', 'La façade du Patio, en bois et panneaux colorés.'),
+                        (DOCS + '2025/04/Le-Patio-0041-e1743602559120.jpg', 'Des coworkers installés dans un espace de travail du Patio.'),
+                        (DOCS + '2025/04/Le-Patio-web2025-e1743602482632.jpg', 'Une réunion dans une salle du Patio.')]))
+    c = apres_bloc(c, 'Le Patio propose', '<!-- /wp:paragraph -->',
+                   b_contact('Des visites sont proposées aux coworkers sur RDV', adresse='1 place de la République\n38090 Villefontaine', tel='07 57 00 33 83', courriel='lepatio@groupe-osez.fr'))
+    p['contenu'] = c
+    p['contact'] = CONTACT_VIDE  # l'encart latéral affichait le contact du Patio pour toute la page
+
+
+def r_zones_activite(p):
+    p['extrait'] = 'Villefontaine est au cœur d’un tissu économique important réparti en plusieurs zones d’activités. Ces dernières sont gérées par la CAPI qui détient la compétence du développement économique.'
+    citation = '« Idéalement située et conjuguant emplacement stratégique et cadre de vie, Villefontaine est un territoire d’avenir pour les chefs d’entreprise qui savent se saisir des opportunités »'
+    p['contenu'] = en_fin(p['contenu'], '<!-- wp:quote -->\n<blockquote class="wp-block-quote">' + b_paragraphe(citation) + '</blockquote>\n<!-- /wp:quote -->')
+
+
+def r_commerce_proximite(p):
+    c = p['contenu']
+    c = apres_titre(c, 'Les marchés',
+                    b_paragraphe('Le mercredi matin au centre-ville et le samedi matin aux Roches, profitez des marchés villards !'),
+                    b_photos([
+                        (DOCS + '2025/01/20250115_094141-scaled.jpg', 'Un étal de fruits et légumes sur le marché.'),
+                        (DOCS + '2025/01/20250115_094235-scaled.jpg', 'Un étal de légumes sous un barnum rouge.'),
+                        (DOCS + '2025/01/20250115_094639-scaled.jpg', 'Un stand de vêtements sur le marché.'),
+                        (DOCS + '2025/01/Boucherie-scaled.jpg', 'La vitrine réfrigérée d’un camion de boucherie.')]))
+    c = avant_titre(c, 'Le marché des Roches, samedi matin – rue du Midi',
+                    b_paragraphe('Place de la République, 38090 Villefontaine. ' + lien_carte('Place de la République, 38090 Villefontaine')))
+    c = avant_titre(c, 'Règlement des marchés de Villefontaine',
+                    b_paragraphe('Rue du Midi, 38090 Villefontaine. ' + lien_carte('Rue du Midi, 38090 Villefontaine')))
+    p['contenu'] = titres_documents(c)
+
+
+def r_the_village(p):
+    p['extrait'] = 'Situé entre la sortie d’autoroute et le cœur de Villefontaine, « The Village – French Outlet* » c’est plus de 110 enseignes de luxe, premium luxe et sport, ainsi que des restaurants qui accueillent des visiteurs de l’Isère, de la région et des touristes du monde entier !'
+    p['contenu'] = en_tete(p['contenu'], b_photo(DOCS + '2019/05/THEVILLAGE_1.jpg', 'Vue aérienne de The Village : des boutiques aux toits végétalisés autour d’un plan d’eau.'))
+
+
+RETOUCHES = {
+    'mobilites-douces': r_mobilites_douces, 'covoiturage': r_covoiturage, 'transports-en-commun': r_transports,
+    'stationnement': r_stationnement, 'ccas': r_ccas, 'maison-pouvoir-achat': r_maison_pouvoir_achat,
+    'complementaire-sante': r_complementaire_sante, 'indicateurs': r_indicateurs, 'recrutement': r_recrutement,
+    'structures-emploi': r_structures_emploi, 'chantier-insertion': r_chantier_insertion, 's-implanter': r_s_implanter,
+    'zones-activite': r_zones_activite, 'commerce-proximite': r_commerce_proximite, 'the-village': r_the_village,
+}
+_BASES = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'bases.json')
+
+
+def retoucher(pages):
+    bases = json.load(open(_BASES, encoding='utf-8')) if _os.path.exists(_BASES) else {}
+    nouvelles = False
+    for q in pages:
+        f = RETOUCHES.get(q['cle'])
+        if not f:
+            continue
+        if q['cle'] not in bases:
+            bases[q['cle']] = {k: q[k] for k in ('contenu', 'extrait', 'image', 'contact')}
+            nouvelles = True
+        q.update(_copy.deepcopy(bases[q['cle']]))
+        f(q)
+    if nouvelles:
+        json.dump(bases, open(_BASES, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 
 
 def toutes(source_pimms=''):
@@ -538,6 +840,7 @@ def appliquer(pages):
             continue
         meres = [i for i, q in enumerate(pages) if q['cle'] == p['parent'] or q.get('parent') == p['parent']]
         pages.insert((meres[-1] + 1) if meres else len(pages), p)
+    retoucher(pages)
     return pages
 
 
