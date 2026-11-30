@@ -109,7 +109,7 @@ Retour de la mairie transmis par Ju : « la même simplicité qu'epernay.fr : un
 - La phrase affichée sous le titre, dans le bandeau de chaque page, est le résumé de la page (champ « Extrait » de WordPress). La migration le remplissait, mais l'éditeur ne le proposait pas : WordPress ne l'active que pour les articles. Il est maintenant activé pour les pages (`add_post_type_support( 'page', 'excerpt' )` dans `socle-villefontaine/includes/contact.php`).
 - Pour le modifier : ouvrir la page, colonne de droite, onglet « Page » ; le résumé est affiché sous l'image mise en avant avec un lien « Modifier l'extrait ». Saisir le texte, **fermer la petite fenêtre avec sa croix** (c'est à ce moment que la saisie est prise en compte), puis Enregistrer. Vérifié en local avec un compte agent, jusqu'à l'affichage public.
 - Champ vide : la ligne disparaît du bandeau. Le même texte sert de description dans les résultats de recherche du site.
-- Page Jeunesse (n° de page à lire sur la préprod) : résumé remplacé par « Faire de la jeunesse une force pour la ville. » à la demande de Ju (aussi dans `plan.py`).
+- Page Jeunesse (n° 307) : résumé remplacé par « Faire de la jeunesse une force pour la ville. » à la demande de Ju (aussi dans `plan.py`).
 
 ## Images (règle décidée par Ju le 25/11)
 - Règle : toute photo envoyée dans la médiathèque est convertie en WebP (miniatures comprises) et ramenée à 2 400 px de large au plus. Le fichier d'origine (JPEG ou PNG) est conservé sur le serveur, jamais servi aux visiteurs, sauf s'il pèse plus de 2 Mo : il est alors supprimé.
