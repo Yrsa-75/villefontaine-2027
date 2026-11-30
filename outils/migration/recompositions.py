@@ -825,6 +825,179 @@ def r_the_village(p):
     p['contenu'] = en_tete(p['contenu'], photos([(DOCS + '2019/05/THEVILLAGE_1.jpg', 'Vue aérienne de The Village : des boutiques aux toits végétalisés autour d’un plan d’eau.')]))
 
 
+
+# --- Lot 2 : Cadre de vie, Sortir et bouger (30/11) ---
+def sans_section_contacts(c):
+    """Retire la section « Contacts » ajoutée en fin de page par la conversion ; renvoie le contenu et ses cartes (attributs)."""
+    m = _titre(c, 'Contacts')
+    cartes = [json.loads(x) for x in _re.findall(r'<!-- wp:vf/contact-carte (\{.*?\}) /-->', c[m.end():])]
+    return c[:m.start()].rstrip('\n'), cartes
+
+
+def carte(d, **plus):
+    d = dict(d, **plus)
+    return f'<!-- wp:vf/contact-carte {j(d)} /-->'
+
+
+def adresse_carte(adresse):
+    return b_paragraphe(esc(adresse) + '. ' + lien_carte(adresse))
+
+
+def r_police_gendarmerie(p):
+    c, cartes = sans_section_contacts(p['contenu'])
+    c = apres_titre(c, 'La police municipale', b_paragraphe('Placée sous l’autorité du Maire, la police municipale assure, en étroite collaboration avec la Gendarmerie, des missions de prévention et de surveillance du bon ordre, de la tranquillité, de la sécurité, de la salubrité publique conformément à l’article L.2212-2 du Code général des collectivités Territoriales. Elle assure également une relation de proximité avec la population. Les agents se concentrent sur des missions quotidiennes de terrain et assurent des patrouilles pédestres selon la volonté du maire Patrick Nicole-Williams.'))
+    c = avant_titre(c, 'Opération tranquillité vacances', b_contact('Horaires d’accueil de la Police municipale de Villefontaine', tel='04 74 96 66 15',
+                    texte='Les personnes sont accueillies au poste de police dans le respect de la confidentialité.',
+                    horaires='Accueil du public du lundi au jeudi : 9h à 12h - 13h à 16h, vendredi de 9h à 12h.\nAccueil téléphonique de 7h45 à 22h du lundi au vendredi et de 7h30 à 14h30 le samedi.'))
+    c = apres_titre(c, 'La gendarmerie', b_paragraphe('Placée sous l’autorité du ministère de l’Intérieur, la Gendarmerie nationale est une institution militaire garante de la sécurité, de la paix des concitoyens et de la protection de leurs biens.'))
+    assert len(cartes) == 2
+    c = avant_titre(c, 'Une coordination sociale du C.C.A.S en gendarmerie', carte(cartes[0], adresse='6 rue Montgolfier\n38090 Villefontaine'))
+    c = avant_titre(c, 'Application "Ma sécurité"', carte(cartes[1], adresse='7 rue Montgolfier\n38090 Villefontaine'))
+    p['contenu'] = c
+    p['contact'] = contact_lateral('Police municipale de Villefontaine', '04 74 96 66 15')
+
+
+def r_ville_vigilante(p):
+    p['image'] = DOCS + '2019/10/voisins-vigilants-e1787228942469.jpg'
+    p['_intro'] = 'Villefontaine met en œuvre de nombreux dispositifs en collaboration avec les différents acteurs du territoire pour assurer la sécurité et la tranquillité publique dans la commune.'
+
+
+def r_maison_justice(p):
+    p['_intro'] = 'Outre une présence judiciaire de proximité (avec la présence du Délégué du Procureur et du SPIP Service pénitentiaire d’insertion et de probation), la MJD offre différents services afin de mieux répondre aux demandes des usagers.'
+    p['contenu'] = en_fin(p['contenu'], b_contact('Contactez la maison de la Justice et du Droit', tel='04 74 96 94 67', courriel='mjd@mairie-villefontaine.fr', horaires='Du lundi au vendredi de 8h30 à 12h et de 13h à 17h'))
+    p['contact'] = contact_lateral('Contactez la maison de la Justice et du Droit', '04 74 96 94 67', 'mjd@mairie-villefontaine.fr')
+
+
+def r_risques_majeurs(p):
+    p['image'] = DOCS + '2023/09/DICRIM-2023_VOD_V03-1.jpg'
+    p['_intro'] = 'La commune de Villefontaine est exposée à des risques naturels et technologiques majeurs du fait de sa situation géographique et des activités économiques implantées sur le territoire. Il est nécessaire de les identifier le plus précisément possible et de connaître le comportement à adopter afin d’y faire face.'
+
+
+def r_s_installer(p):
+    p['_intro'] = 'Vous venez d’arriver à Villefontaine ou vous envisagez de le faire ? Voici quelques informations utiles.'
+    p['contenu'] = en_fin(p['contenu'], b_contact('Demande de logement social : contactez le CCAS', tel='04 74 96 70 35'))
+
+
+def r_logement_social(p):
+    p['contenu'] = en_fin(p['contenu'], b_contact('Vous pouvez également prendre rendez-vous au CCAS', tel='04 74 96 70 35'))
+
+
+def r_energie(p):
+    p['_intro'] = 'Projet de construction ou de rénovation énergétique, choix des professionnels, priorisation des travaux, aides éligibles, etc… L’Espace Info Energie vous accompagne gratuitement à Bourgoin-Jallieu.'
+
+
+def r_plu(p):
+    p['image'] = DOCS + '2019/05/67-PONT-01.jpg'
+    p['_intro'] = 'Le PLU – Plan Local d’Urbanisme – outil règlementaire, définit la destination générale des sols sur le territoire de Villefontaine. Il est assorti du Projet d’Aménagement et de Développement Durable (PADD) dans lequel la ville exprime ses choix pour un aménagement durable de la ville.'
+
+
+def r_domaine_public(p):
+    c, cartes = sans_section_contacts(p['contenu'])
+    c = avant_titre(c, 'Chantier privé sur le domaine public', b_contact('Merci de vous adresser au centre technique municipal', tel='04 74 96 02 18'))
+    p['contenu'] = en_fin(c, *[carte(x) for x in cartes])
+
+
+def r_decheteries(p):
+    p['_intro'] = 'Pour tous vos déchets exceptionnels : encombrants, végétaux, ferrailles, gravats, etc., rendez-vous aux déchèteries de Villefontaine ou Saint Quentin Fallavier en fonction de votre lieu d’habitation.'
+
+
+def r_accessibilite_ville(p):
+    p['_intro'] = 'Le Comité d’accessibilité, composé d’habitants volontaires, d’élus et de techniciens, mène des actions pour améliorer l’adaptation des équipements municipaux aux personnes à mobilité réduite.'
+    p['contenu'] = en_fin(p['contenu'], b_contact('Contactez le comité accessibilité', courriel='accessibilite@mairie-villefontaine.fr'))
+
+
+def r_coeur_de_ville(p):
+    p['image'] = DOCS + '2020/12/Le-Patio-nuit.jpg'
+    p['_intro'] = 'Depuis 2009, l’opération Coeur de ville modifie, par étapes, le centre-ville de Villefontaine. Ce grand projet de restructuration et rénovation urbaine transforme Villefontaine en plein coeur et dessine un centre-ville comme lieu de vie agréable et central.'
+
+
+def r_renovation_urbaine(p):
+    p['image'] = DOCS + '2022/05/Travaux-renovation-urbaine-villefontain-Benoit-Gillardeau.jpg'
+    p['_intro'] = 'Depuis 2009, l’opération centre-ville modifie, par étapes, le coeur de Villefontaine. Ce grand projet de restructuration et rénovation urbaine transforme globalement ce quartier et dessine un centre-ville comme lieu de vie agréable et central.'
+
+
+def r_campus(p):
+    p['_intro'] = 'Situé au cœur de la commune de Villefontaine, le Campus de la Construction Durable est un espace de développement des innovations constructives.'
+
+
+def r_patrimoine(p):
+    c = p['contenu']
+    c = apres_titre(c, 'L’histoire de la ville', b_paragraphe('En 1968, Villefontaine est un petit village de 452 habitants. Le 8 février 1968, sur décision de l’Etat, le projet de la ville nouvelle de l’Isle d’Abeau est lancé. Voulue et conçue pour être une ville à la campagne, Villefontaine est devenue « ville nature ».'))
+    c = apres_titre(c, 'Les sites remarquables', b_paragraphe('Villefontaine possède un patrimoine architectural ancien et une architecture contemporaine, émaillée de créations artistiques actuelles. Le Village Terre est un site incontournable de la ville, classé parmi les 45 trésors du développement durable de la Région.'))
+    c = apres_titre(c, 'Visiter la ville autrement', b_paragraphe('« Pierres &amp; Terres » est une association villarde qui s’intéresse à l’Histoire de la ville. Plusieurs fois par an, elle organise des « balades villardes » sous forme de visites guidées de Villefontaine.'))
+    if 'Histoire-de-Villefontaine-en-BD' not in c:  # le lien vers la BD avait disparu
+        c = apres_titre(c, 'L’histoire de Villefontaine en BD', b_documents([('L’histoire de Villefontaine en BD', DOCS + '2019/04/Histoire-de-Villefontaine-en-BD-2.pdf')]))
+    p['contenu'] = c
+
+
+def r_nuisibles(p):
+    p['image'] = DOCS + '2024/07/20231206_ARS22_MOUSTIQUE-TIGRE_AP_1-4-PAGEA4_V3-ok.png'
+
+
+def r_mediatheque(p):
+    p['_intro'] = 'Villefontaine compte deux bibliothèques communales et une médiathèque gérée par la CAPI. Ces lieux vous proposent, en plus des ressources à emprunter, des animations toute l’année : ateliers écriture…'
+    c, cartes = sans_section_contacts(p['contenu'])
+    c = apres_titre(c, 'Bibliothèque communale des Fougères', adresse_carte('15 chaussée des Saules, 38090 Villefontaine'))
+    c = apres_titre(c, 'Bibliothèque communale des Roches', adresse_carte('Place Nelson Mandela, 38090 Villefontaine'))
+    c = avant_titre(c, 'Les boîtes à échange de livres', b_contact('Contactez les bibliothèques communales de Villefontaine', tel='07 61 80 69 30', courriel='bibliotheques@mairie-villefontaine.fr'))
+    c = avant_titre(c, 'Ville en poésie', *[carte(x, adresse='Centre Simone Signoret\n38090 Villefontaine') for x in cartes])
+    p['contenu'] = c
+
+
+def r_theatre_cinema(p):
+    c = p['contenu']
+    c = apres_titre(c, 'Le Vellein, scènes de la CAPI', b_paragraphe('Théatre, danse, concert, humour… Le Vellein, Scènes de la CAPI propose une programmation pluridisciplinaire, tous publics, ainsi qu’une programmation spécifique jeune public. Le Vellein produit également un temps fort important à l’échelle du territoire, La Biennale de Cirque de la CAPI. Découvrez cet espace culturel et sa programmation.'))
+    if 'levellein.capi-agglo.fr/"' not in c and "levellein.capi-agglo.fr'" not in c and 'href="https://levellein.capi-agglo.fr"' not in c:
+        c = avant_titre(c, 'Le cinéma', b_boutons([('Accéder au site internet du Vellein', 'https://levellein.capi-agglo.fr/')]))
+    c = apres_titre(c, 'Le cinéma', b_paragraphe('Villefontaine dispose d’un complexe cinématographique, Le Fellini, ayant une capacité de 604 sièges et d’une association de cinéma le « Huit et demi ».'))
+    c = en_fin(c, b_contact('Contactez l’association « huit et demi »', courriel='huit.demi@gmail.com', lien='http://www.huitetdemi.org/old/hui_t_demi.htm', lienTexte='Site de l’association'))
+    p['contenu'] = c
+
+
+def r_street_art(p):
+    p['image'] = DOCS + '2025/09/IMG_6120-1-scaled.webp'
+    p['_intro'] = 'Depuis quelques années, des oeuvres fleurissent sur les murs de Villefontaine. Pour poursuivre cette démarche de création urbaine, l’équipe municipale s’est engagée dans la réalisation d’un parcours street-art. Avec ce parcours, la ville souhaite proposer une balade intégrant les créations déjà existantes, notamment celles réalisées par le collectif ASSPUR dans la galerie culturelle des Roches, et les fresques réalisées pour l’occasion en octobre 2022. C’est aussi l’opportunité pour la ville de faire découvrir et mettre en valeur le cadre urbain et naturel, ainsi que les nombreux cheminements piétons qui traversent la commune.'
+
+
+def r_sports(p):
+    c = p['contenu']
+    c = apres_titre(c, 'Les équipements sportifs', b_paragraphe('Villefontaine dispose de nombreux équipements sportifs ouverts aux associations, aux écoles, aux particuliers… Une pluralité de sports est proposée pour tous. Au quotidien, le service VSC (Vie Sportive et Culturelle) veille à la gestion et à l’entretien des équipements sportifs de la ville pour offrir des conditions d’accueil et de pratique optimales à tous les usagers.'))
+    c = apres_titre(c, 'Complexe multisports', adresse_carte('Espace Perredière, 38090 Villefontaine'))
+    c = apres_titre(c, 'Le sport nature', b_paragraphe('Villefontaine dispose d’une piscine (CAPI) pour des moments de nage et de détente ainsi que de nombreux étangs pour les amateurs de pêche de Villefontaine.'))
+    c = apres_titre(c, 'Le parcours fitness', b_paragraphe('La ville de Villefontaine s’est dotée d’un parcours sportif plein-air, une démarche collaborative lancée en 2015. Cet itinéraire relie deux quartiers Politique de la Ville par un parcours fitness composé d’agrès des nouvelles pratiques que sont le Street Work Out et le Parkour.'))
+    if 'z-card-parcours-sportifs' not in c:
+        c = en_fin(c, b_documents([('Télécharger le dépliant parcours sportif plein-air de Villefontaine', DOCS + '2021/01/z-card-parcours-sportifs-2021-web.pdf')]))
+    p['contenu'] = c
+
+
+def r_jardins(p):
+    p['image'] = DOCS + '2020/11/slider-jardin-collectif-vaugelas-3.jpg'
+    p['_intro'] = 'Il existe à Villefontaine un petit coin tranquille où les habitants se rejoignent pour jardiner ensemble… Ce jardin collectif, porté par le CCAS de Villefontaine, est situé vers l’étang de Vaugelas sur le boulevard de Villefontaine.'
+    c = p['contenu']
+    c = apres_titre(c, 'Contactez-nous', b_contact('Jardin collectif de Vaugelas', tel='06 25 39 29 60', horaires='Activité de jardinage ouverte à tous du lundi au vendredi de 8h30 à 12h30.'))
+    c = apres_titre(c, 'Localisation', adresse_carte('Jardin collectif, impasse Vaugelas, 38090 Villefontaine'))
+    p['contenu'] = c
+    p['contact'] = contact_lateral('Jardin collectif de Vaugelas', '06 25 39 29 60')
+
+
+def r_associations(p):
+    p['image'] = DOCS + '2025/10/1.webp'
+    c, cartes = sans_section_contacts(p['contenu'])
+    c = apres_titre(c, 'Les associations villardes', b_paragraphe('Villefontaine propose à ses habitants de multiples activités et évènements grâce un vivier d’associations dynamiques dans divers secteurs : solidarité, culture, sports et loisirs, citoyenneté, jeunesse, ou encore environnement. Du côté des associations, le Guichet Ressource Associations est à votre disposition pour vous orienter en fonction de vos démarches. Plus d’infos ci-dessous !'))
+    c = avant_titre(c, 'Demander une subvention', b_contact('Contactez le Guichet Ressource Associations', tel='06 29 99 52 46', courriel='vie_associative@mairie-villefontaine.fr'))
+    c = avant_titre(c, 'Promouvoir votre événement', *[carte(x) for x in cartes])
+    p['contenu'] = c
+
+
+RETOUCHES_LOT2 = {
+    'police-gendarmerie': r_police_gendarmerie, 'ville-vigilante': r_ville_vigilante, 'maison-justice': r_maison_justice,
+    'risques-majeurs': r_risques_majeurs, 's-installer': r_s_installer, 'logement-social': r_logement_social, 'energie': r_energie,
+    'plu': r_plu, 'domaine-public': r_domaine_public, 'decheteries': r_decheteries, 'accessibilite-ville': r_accessibilite_ville,
+    'coeur-de-ville': r_coeur_de_ville, 'renovation-urbaine': r_renovation_urbaine, 'campus': r_campus, 'patrimoine': r_patrimoine,
+    'nuisibles': r_nuisibles, 'mediatheque': r_mediatheque, 'theatre-cinema': r_theatre_cinema, 'street-art': r_street_art,
+    'sports': r_sports, 'jardins': r_jardins, 'associations': r_associations,
+}
+
 RETOUCHES = {
     'mobilites-douces': r_mobilites_douces, 'covoiturage': r_covoiturage, 'transports-en-commun': r_transports,
     'stationnement': r_stationnement, 'ccas': r_ccas, 'maison-pouvoir-achat': r_maison_pouvoir_achat,
@@ -832,6 +1005,7 @@ RETOUCHES = {
     'structures-emploi': r_structures_emploi, 'chantier-insertion': r_chantier_insertion, 's-implanter': r_s_implanter,
     'zones-activite': r_zones_activite, 'commerce-proximite': r_commerce_proximite, 'the-village': r_the_village,
 }
+RETOUCHES.update(RETOUCHES_LOT2)
 _BASES = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'bases.json')
 
 
