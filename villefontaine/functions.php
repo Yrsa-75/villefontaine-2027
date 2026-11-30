@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VF_THEME_VERSION', '1.0.19' );
+define( 'VF_THEME_VERSION', '1.0.20' );
 
 /**
  * Réglages de base du thème.
