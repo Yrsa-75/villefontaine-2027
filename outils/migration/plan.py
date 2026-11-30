@@ -48,7 +48,7 @@ RUBRIQUES = [
             ('restauration-scolaire', 'Restauration scolaire et accueil de loisirs', 'restauration-scolaire', ['restauration-scolaire'], {}),
             ('petite-enfance', 'Petite enfance', 'petite-enfance', ['petite-enfance'], {}),
         ]}),
-        ('jeunesse', 'Jeunesse', 'jeunesse', [], {'extrait': 'Information jeunesse et Maisons pour tous.', 'enfants': [
+        ('jeunesse', 'Jeunesse', 'jeunesse', [], {'extrait': 'Faire de la jeunesse une force pour la ville.', 'enfants': [
             ('info-jeunes', 'Info Jeunes', 'info-jeunes', ['infojeunes'], {}),
             ('maisons-pour-tous', 'Maisons pour tous', 'maisons-pour-tous', ['maisons-pour-tous'], {'extrait': 'Les maisons pour tous Florence Arthaud et Denise Tronchet : horaires et services.'}),
         ]}),

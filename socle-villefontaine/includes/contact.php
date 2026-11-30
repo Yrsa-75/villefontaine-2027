@@ -50,6 +50,16 @@ function vf_socle_meta_contact() {
 add_action( 'init', 'vf_socle_meta_contact' );
 
 /**
+ * Résumé des pages : la phrase affichée sous le titre, dans le bandeau de chaque page.
+ * WordPress ne propose ce champ (« Extrait ») que pour les articles : on l'active pour les pages,
+ * pour que les agents puissent le modifier dans la colonne de droite de l'éditeur (onglet « Page »).
+ */
+function vf_socle_resume_des_pages() {
+	add_post_type_support( 'page', 'excerpt' );
+}
+add_action( 'init', 'vf_socle_resume_des_pages' );
+
+/**
  * Panneau « Encart contact » dans la colonne de droite de l'éditeur de pages.
  */
 function vf_socle_panneau_contact() {

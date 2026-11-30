@@ -1,6 +1,6 @@
 # Villefontaine 2027 : déploiement et état du chantier
 
-Mis à jour le 30/11/2026 (les 5 pages du document d'architecture recomposées : Budget, Grands rendez-vous, Jumelage, Services municipaux, Services publics ; Agenda 1.1.4 ; menu aligné sur le document « ARCHITECTURE SITE NEW » ; règle des images : WebP, 2 400 px de large au plus ; voile du grand visuel allégé ; plugin Sécurité 1.1.0. Socle 1.5.19, thème 1.0.20, Actualités 1.0.6, Agenda 1.1.4, Sécurité 1.1.0, Déploiement 1.3.4).
+Mis à jour le 30/11/2026 (les 5 pages du document d'architecture recomposées : Budget, Grands rendez-vous, Jumelage, Services municipaux, Services publics ; Agenda 1.1.4 ; menu aligné sur le document « ARCHITECTURE SITE NEW » ; règle des images : WebP, 2 400 px de large au plus ; voile du grand visuel allégé ; plugin Sécurité 1.1.0. Socle 1.5.20, thème 1.0.20, Actualités 1.0.6, Agenda 1.1.4, Sécurité 1.1.0, Déploiement 1.3.4).
 
 Ce document existe en deux exemplaires identiques : dans le projet Claude (`claude/deploiement-et-etat-du-chantier.md`) et dans le dépôt (`docs/etat-du-chantier.md`).
 
@@ -39,7 +39,7 @@ Ce document existe en deux exemplaires identiques : dans le projet Claude (`clau
 - Attention : relancer `pages` sans clé remplace le contenu de toutes les pages migrées. Avant chaque relance, vérifier qu'aucune page n'a été modifiée à la main ; à ne plus faire une fois que les agents ont commencé à modifier les pages.
 
 ## Versions
-- Installées sur la préprod (30/11) : Socle 1.5.19, thème 1.0.20, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.6, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.4.
+- Installées sur la préprod (30/11) : Socle 1.5.20, thème 1.0.20, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.6, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.4.
 - Migration relancée le 19/11 au soir (pages, finaliser, actualites, evenements) : 91 pages migrées, 167 événements sans doublon, 178 redirections.
 - Nom du site passé à « Ville de Villefontaine » sur la préprod (19/11).
 
@@ -104,6 +104,12 @@ Retour de la mairie transmis par Ju : « la même simplicité qu'epernay.fr : un
 - Conséquence à surveiller : une couleur choisie librement n'a plus de contraste garanti. L'éditeur affiche un avertissement quand le texte et le fond choisis sont trop proches, mais il n'empêche pas d'enregistrer. Seuil à respecter : 4,5 pour 1 entre le texte et son fond. À rappeler aux agents, et à contrôler avant la déclaration d'accessibilité.
 - Un bouton dont le fond est choisi librement garde sa couleur au survol, légèrement assombrie (`global.css`).
 - Pour refermer : remettre `custom` à `false` dans `villefontaine/theme.json` ; les couleurs déjà posées dans les pages restent en place.
+
+## Résumé des pages (Socle 1.5.20, 30/11, signalé par Ju)
+- La phrase affichée sous le titre, dans le bandeau de chaque page, est le résumé de la page (champ « Extrait » de WordPress). La migration le remplissait, mais l'éditeur ne le proposait pas : WordPress ne l'active que pour les articles. Il est maintenant activé pour les pages (`add_post_type_support( 'page', 'excerpt' )` dans `socle-villefontaine/includes/contact.php`).
+- Pour le modifier : ouvrir la page, colonne de droite, onglet « Page » ; le résumé est affiché sous l'image mise en avant avec un lien « Modifier l'extrait ». Saisir le texte, **fermer la petite fenêtre avec sa croix** (c'est à ce moment que la saisie est prise en compte), puis Enregistrer. Vérifié en local avec un compte agent, jusqu'à l'affichage public.
+- Champ vide : la ligne disparaît du bandeau. Le même texte sert de description dans les résultats de recherche du site.
+- Page Jeunesse (n° de page à lire sur la préprod) : résumé remplacé par « Faire de la jeunesse une force pour la ville. » à la demande de Ju (aussi dans `plan.py`).
 
 ## Images (règle décidée par Ju le 25/11)
 - Règle : toute photo envoyée dans la médiathèque est convertie en WebP (miniatures comprises) et ramenée à 2 400 px de large au plus. Le fichier d'origine (JPEG ou PNG) est conservé sur le serveur, jamais servi aux visiteurs, sauf s'il pèse plus de 2 Mo : il est alors supprimé.
