@@ -152,6 +152,7 @@ def b_agenda_selection(titre, themes, nombre=9):
 
 
 def recompose_grands_rdv(p):
+    p['image'] = DOCS + '2026/02/1140x450px-FdM2025.webp'  # 1re photo du carrousel de la page d'origine (règle de Ju)
     """Place l'agenda (sport et culture) juste après l'introduction et donne un titre aux temps forts de l'année.
     Le texte, les accordéons et les photos viennent de la conversion de l'ancien site : ils ne sont pas réécrits."""
     import re
@@ -569,7 +570,10 @@ _TITRE = _re.compile(r'<!-- wp:heading(?: \{[^}]*\})? -->\n<h(\d) class="wp-bloc
 
 
 def _titre(c, texte):
-    trouves = [m for m in _TITRE.finditer(c) if _norme(m.group(2)) == _norme(texte)]
+    if texte.endswith('…'):  # « début du titre… » : le titre commence par ce texte
+        trouves = [m for m in _TITRE.finditer(c) if _norme(m.group(2)).startswith(_norme(texte[:-1]))]
+    else:
+        trouves = [m for m in _TITRE.finditer(c) if _norme(m.group(2)) == _norme(texte)]
     assert len(trouves) == 1, ('titre introuvable ou en double', texte, len(trouves))
     return trouves[0]
 
@@ -866,6 +870,10 @@ def r_maison_justice(p):
     p['_intro'] = 'Outre une présence judiciaire de proximité (avec la présence du Délégué du Procureur et du SPIP Service pénitentiaire d’insertion et de probation), la MJD offre différents services afin de mieux répondre aux demandes des usagers.'
     p['contenu'] = en_fin(p['contenu'], b_contact('Contactez la maison de la Justice et du Droit', tel='04 74 96 94 67', courriel='mjd@mairie-villefontaine.fr', horaires='Du lundi au vendredi de 8h30 à 12h et de 13h à 17h'))
     p['contact'] = contact_lateral('Contactez la maison de la Justice et du Droit', '04 74 96 94 67', 'mjd@mairie-villefontaine.fr')
+    c = p['contenu']
+    i = _titre(c, 'Horaires de permanence').end()
+    c = c[:i] + _TITRE.sub(lambda m: b_paragraphe(m.group(2).replace('rendez-vous :MJD', 'rendez-vous : MJD')), c[i:])
+    p['contenu'] = c
 
 
 def r_risques_majeurs(p):
@@ -921,7 +929,14 @@ def r_campus(p):
 
 
 def r_patrimoine(p):
-    c = p['contenu']
+    c, cartes = sans_section_contacts(p['contenu'])
+    assert len(cartes) == 2
+    reserve = [m for m in _TITRE.finditer(c) if m.group(1) == '2' and _norme(m.group(2)) == 'la réserve naturelle'][0]
+    c = c[:reserve.start()] + b_contact('Pour en savoir plus sur l’histoire de Villefontaine et son patrimoine, découvrez l’association Pierres & Terres',
+                                        adresse='105 avenue du Vellein - cidex 737\n38090 Villefontaine', lien='https://pierres-et-terres.org/', lienTexte='pierres-et-terres.org') + '\n\n' + c[reserve.start():]
+    c = avant_titre(c, 'Le rallye-photo', carte(cartes[0], lienTexte='Les balades guidées sur pierres-et-terres.org'))
+    c = en_fin(c, carte(cartes[1], lienTexte='pierres-et-terres.org'))
+    p['contact'] = CONTACT_VIDE
     c = apres_titre(c, 'L’histoire de la ville', b_paragraphe('En 1968, Villefontaine est un petit village de 452 habitants. Le 8 février 1968, sur décision de l’Etat, le projet de la ville nouvelle de l’Isle d’Abeau est lancé. Voulue et conçue pour être une ville à la campagne, Villefontaine est devenue « ville nature ».'))
     c = apres_titre(c, 'Les sites remarquables', b_paragraphe('Villefontaine possède un patrimoine architectural ancien et une architecture contemporaine, émaillée de créations artistiques actuelles. Le Village Terre est un site incontournable de la ville, classé parmi les 45 trésors du développement durable de la Région.'))
     c = apres_titre(c, 'Visiter la ville autrement', b_paragraphe('« Pierres &amp; Terres » est une association villarde qui s’intéresse à l’Histoire de la ville. Plusieurs fois par an, elle organise des « balades villardes » sous forme de visites guidées de Villefontaine.'))
@@ -932,6 +947,18 @@ def r_patrimoine(p):
 
 def r_nuisibles(p):
     p['image'] = DOCS + '2024/07/20231206_ARS22_MOUSTIQUE-TIGRE_AP_1-4-PAGEA4_V3-ok.png'
+    # La conversion avait transformé des liens en titres (et perdu leur adresse) : ils redeviennent des liens.
+    c = p['contenu']
+    c = titre_devient(c, 'Cliquez ici pour télécharger le flyer…', b_documents([('Télécharger le flyer « Comment participer à la lutte contre l’ambroisie »', DOCS + '2020/07/Flyer_AmbroisieV4.pdf')]))
+    c = titre_devient(c, 'Cliquez ici pour connaitre les éléments d\'identification…', b_boutons([
+        ('Connaitre les éléments d’identification des frelons asiatiques', 'https://www.frelonsasiatiques.fr/identification-frelon-asiatique.html'),
+        ('Signaler un nid', 'https://www.frelonsasiatiques.fr/signaler-frelon-asiatique-auvergne-rhone-alpes.html')]))
+    c = titre_devient(c, 'Cliquez ici pour signaler un nid', '')
+    c = titre_devient(c, 'Plateforme dédiée pour le signalement…', b_paragraphe('Plateforme dédiée pour le signalement gérée par le GDS : <a href="https://www.frelonsasiatiques.fr">www.frelonsasiatiques.fr</a>'))
+    c = titre_devient(c, 'Coordonnées en cas de non connexion…', b_paragraphe('Coordonnées en cas de non connexion à internet : GDS Isère : 145 Espace Trois Fontaines - 38140 Rives. Tel : 09 74 50 85 85 - Mail : gds38@reseaugds.com'))
+    c = titre_devient(c, 'Plus d\'informations sur le moustique tigre…', '')  # renvoyait vers une page du site actuel qui n'existe pas sur le nouveau site
+    c = titre_devient(c, 'Pour signaler la présence du moustique tigre…', b_paragraphe('Pour signaler la présence du moustique tigre : <a href="https://signalement-moustique.anses.fr/signalement_albopictus/">signalement moustique</a>'))
+    p['contenu'] = _re.sub(r'\n{3,}', '\n\n', c)
 
 
 def r_mediatheque(p):
@@ -965,6 +992,8 @@ def r_sports(p):
     c = apres_titre(c, 'Complexe multisports', adresse_carte('Espace Perredière, 38090 Villefontaine'))
     c = apres_titre(c, 'Le sport nature', b_paragraphe('Villefontaine dispose d’une piscine (CAPI) pour des moments de nage et de détente ainsi que de nombreux étangs pour les amateurs de pêche de Villefontaine.'))
     c = apres_titre(c, 'Le parcours fitness', b_paragraphe('La ville de Villefontaine s’est dotée d’un parcours sportif plein-air, une démarche collaborative lancée en 2015. Cet itinéraire relie deux quartiers Politique de la Ville par un parcours fitness composé d’agrès des nouvelles pratiques que sont le Street Work Out et le Parkour.'))
+    phrase = 'Villefontaine dispose pour la baignade d’une piscine, gérée par la CAPI (Communauté d’Agglomération Porte de l’Isère).'
+    c = titre_devient(c, phrase, b_paragraphe(phrase))
     if 'z-card-parcours-sportifs' not in c:
         c = en_fin(c, b_documents([('Télécharger le dépliant parcours sportif plein-air de Villefontaine', DOCS + '2021/01/z-card-parcours-sportifs-2021-web.pdf')]))
     p['contenu'] = c
@@ -986,6 +1015,7 @@ def r_associations(p):
     c = apres_titre(c, 'Les associations villardes', b_paragraphe('Villefontaine propose à ses habitants de multiples activités et évènements grâce un vivier d’associations dynamiques dans divers secteurs : solidarité, culture, sports et loisirs, citoyenneté, jeunesse, ou encore environnement. Du côté des associations, le Guichet Ressource Associations est à votre disposition pour vous orienter en fonction de vos démarches. Plus d’infos ci-dessous !'))
     c = avant_titre(c, 'Demander une subvention', b_contact('Contactez le Guichet Ressource Associations', tel='06 29 99 52 46', courriel='vie_associative@mairie-villefontaine.fr'))
     c = avant_titre(c, 'Promouvoir votre événement', *[carte(x) for x in cartes])
+    c = titre_devient(c, 'Un parc de panneaux d\'affichage libre…', b_paragraphe('Un parc de panneaux d’affichage libre est à votre disposition :'))
     p['contenu'] = c
 
 
