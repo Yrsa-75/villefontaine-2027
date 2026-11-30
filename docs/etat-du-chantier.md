@@ -1,6 +1,6 @@
 # Villefontaine 2027 : déploiement et état du chantier
 
-Mis à jour le 30/11/2026 (contrôle de 45 pages avec le site actuel, 37 corrigées ; les 5 pages du document d'architecture recomposées : Budget, Grands rendez-vous, Jumelage, Services municipaux, Services publics ; Agenda 1.1.4 ; menu aligné sur le document « ARCHITECTURE SITE NEW » ; règle des images : WebP, 2 400 px de large au plus ; voile du grand visuel allégé ; plugin Sécurité 1.1.0. Socle 1.5.20, thème 1.0.20, Actualités 1.0.6, Agenda 1.1.4, Sécurité 1.1.0, Déploiement 1.3.4).
+Mis à jour le 30/11/2026 (contrôle de 45 pages avec le site actuel, 37 corrigées ; les 5 pages du document d'architecture recomposées : Budget, Grands rendez-vous, Jumelage, Services municipaux, Services publics ; Agenda 1.1.4 ; menu aligné sur le document « ARCHITECTURE SITE NEW » ; règle des images : WebP, 2 400 px de large au plus ; voile du grand visuel allégé ; plugin Sécurité 1.1.0. Socle 1.5.20, thème 1.0.21, Actualités 1.0.6, Agenda 1.1.4, Sécurité 1.1.0, Déploiement 1.3.4).
 
 Ce document existe en deux exemplaires identiques : dans le projet Claude (`claude/deploiement-et-etat-du-chantier.md`) et dans le dépôt (`docs/etat-du-chantier.md`).
 
@@ -39,7 +39,7 @@ Ce document existe en deux exemplaires identiques : dans le projet Claude (`clau
 - Attention : relancer `pages` sans clé remplace le contenu de toutes les pages migrées. Avant chaque relance, vérifier qu'aucune page n'a été modifiée à la main ; à ne plus faire une fois que les agents ont commencé à modifier les pages.
 
 ## Versions
-- Installées sur la préprod (30/11) : Socle 1.5.20, thème 1.0.20, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.6, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.4.
+- Installées sur la préprod (30/11) : Socle 1.5.20, thème 1.0.21, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.6, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.4.
 - Migration relancée le 19/11 au soir (pages, finaliser, actualites, evenements) : 91 pages migrées, 167 événements sans doublon, 178 redirections.
 - Nom du site passé à « Ville de Villefontaine » sur la préprod (19/11).
 
@@ -97,6 +97,9 @@ Retour de la mairie transmis par Ju : « la même simplicité qu'epernay.fr : un
 - Le titre « Les grands rendez-vous » s'affichait « Les grands ren- / dez-vous » : le navigateur coupait les mots automatiquement (réglage `hyphens: auto`, posé à l'origine pour éviter qu'un mot long déborde sur téléphone).
 - Correction : plus aucune coupure automatique dans les titres de page (`hyphens: manual`), lignes équilibrées (`text-wrap: balance`), et marges du bandeau réduites entre 761 et 1 024 px pour qu'un mot long tienne dans la colonne du titre. En dernier recours seulement, un mot plus large que l'écran passe à la ligne.
 - Vérifié en local sur les 112 titres du site, avec et sans photo, à 17 largeurs de 320 à 1 920 px : aucun mot coupé, aucun débordement. Outil gardé hors dépôt : `essais/titre/tous.py`. À relancer si un titre contient un mot de plus de 16 lettres.
+
+## Titres de niveau 2 (thème 1.0.21, 30/11, demande de Ju)
+- Les titres de niveau 2 du contenu des pages passent de 28 px à 24 px au plus (`theme.json`, style du h2 : `clamp(21px, 2.29vw, 24px)`, et `.bloc-contenu > h2` dans `global.css`). Sur téléphone ils restent à 21 px. Les titres de niveau 3 restent à 19,5 px. Les grands titres de section de l'accueil (35 px) et les titres des blocs (panneau des démarches, agenda, kiosque) ne sont pas concernés.
 
 ## Couleurs dans l'éditeur (thème 1.0.20, 30/11, décision de Ju)
 - Jusqu'au 30/11, l'éditeur ne proposait que les couleurs de la charte (12 pour les textes et les fonds, 3 pour les boutons : bleu, vert, blanc), sans sélecteur libre, pour garantir les contrastes (RGAA) et la cohérence de la charte.

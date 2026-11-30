@@ -85,7 +85,7 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 /* Colonne longue (navigation de rubrique) : elle défile normalement pour rester entièrement accessible. */
 .lateral:has(.vf-rubrique) { position: static; }
 .bloc-contenu + .bloc-contenu { margin-top: 64px; }
-.bloc-contenu > h2 { font-size: clamp(23px, 2.29vw, 28px); font-weight: 850; margin-bottom: 22px; scroll-margin-top: 110px; }
+.bloc-contenu > h2 { font-size: clamp(21px, 2.29vw, 24px); font-weight: 850; margin-bottom: 22px; scroll-margin-top: 110px; }
 .a-savoir { display: flex; gap: 18px; padding: 26px 28px; border-radius: var(--rayon); background: var(--vert-100); border-left: 0; }
 .a-savoir h2 { font-size: 18.5px; font-weight: 800; margin-bottom: 6px; }
 .a-savoir p { margin: 0 0 10px; }
