@@ -301,7 +301,7 @@ def pages_services_publics(source):
              ], icone='doc'),
         page('services-publics-pimms', 'Pimms Médiation Isère, France services', 'pimms-france-services', mere, 4,
              'Un lieu d’accueil ouvert à tous pour être aidé dans ses démarches administratives.', [
-                 b_photos([(DOCS + '2020/10/slider-equipe-PIMMS-2020.jpg', 'L’équipe du Pimms devant ses locaux.', 'Équipe du PIMMS 2020'),
+                 photos([(DOCS + '2020/10/slider-equipe-PIMMS-2020.jpg', 'L’équipe du Pimms devant ses locaux.', 'Équipe du PIMMS 2020'),
                            (DOCS + '2019/05/Pimms.jpg', 'L’enseigne du Pimms sur la façade.', 'Le PIMMS MEDIATION ISERE à Villefontaine')]),
                  b_paragraphe('Depuis 25 ans, les Pimms sont des lieux d’accueil ouverts à tous. Des médiateurs sociaux, professionnels du lien social, aident les habitants dans leurs démarches administratives pour un meilleur accès aux services publics.'),
                  b_paragraphe('Ouvert à Villefontaine en 2014, le Pimms Médiation Isère œuvre à l’accessibilité des habitants aux services nécessaires à la vie courante : il relaie et facilite la compréhension, complète l’offre de services de ses partenaires et propose des services généralistes (information de premier niveau, mise en rapport avec le bon interlocuteur).'),
@@ -511,7 +511,12 @@ def page_le_phare():
 # mais la conversion automatique perdait partout les mêmes éléments : le texte d'introduction placé sous le titre, les
 # photos du carrousel (une seule gardée, en bandeau), les cartes Google Maps (retirées sans adresse à la place) et les
 # encarts de contact, sortis du texte vers la colonne latérale. Ces retouches les remettent.
-# RÈGLE DE JU (30/11) : ne JAMAIS reprendre les blocs « À voir aussi » du site actuel.
+# RÈGLES DE JU (30/11) :
+# - ne JAMAIS reprendre les blocs « À voir aussi » du site actuel ;
+# - d'après ses retouches à la main sur Info Jeunes et Le Phare : pas de galerie avec les photos du carrousel (il les a
+#   retirées), la phrase du bandeau reste courte, et le texte d'introduction de la page d'origine devient le premier
+#   paragraphe du contenu. Les photos restent décrites ici (textes alternatifs rédigés) : passer PHOTOS_DU_CARROUSEL
+#   à True suffit à les remettre.
 # Fonctionnement : chaque retouche repart du contenu converti d'origine, gardé dans bases.json (sinon une deuxième
 # exécution ajouterait tout en double). Si une page est reconvertie depuis l'export, supprimer sa clé de bases.json.
 import re as _re
@@ -519,6 +524,9 @@ import os as _os
 import copy as _copy
 import html as _html
 from urllib.parse import quote as _quote
+
+
+PHOTOS_DU_CARROUSEL = False
 
 
 def b_photo(url, alt, legende=''):
@@ -535,6 +543,10 @@ def b_photos(images):
     dedans = '\n\n'.join(b_photo(*i) for i in images)
     return ('<!-- wp:gallery {"linkTo":"none"} -->\n<figure class="wp-block-gallery has-nested-images columns-default is-cropped">'
             + dedans + '</figure>\n<!-- /wp:gallery -->')
+
+
+def photos(images):
+    return b_photos(images) if PHOTOS_DU_CARROUSEL else ''
 
 
 def lien_carte(adresse):
@@ -561,11 +573,17 @@ def _titre(c, texte):
 
 
 def avant_titre(c, texte, *blocs):
+    blocs = [b for b in blocs if b]
+    if not blocs:
+        return c
     m = _titre(c, texte)
     return c[:m.start()] + '\n\n'.join(blocs) + '\n\n' + c[m.start():]
 
 
 def apres_titre(c, texte, *blocs):
+    blocs = [b for b in blocs if b]
+    if not blocs:
+        return c
     m = _titre(c, texte)
     return c[:m.end()] + '\n\n' + '\n\n'.join(blocs) + c[m.end():]
 
@@ -588,10 +606,16 @@ def remplace(c, ancien, nouveau):
 
 
 def en_tete(c, *blocs):
+    blocs = [b for b in blocs if b]
+    if not blocs:
+        return c
     return '\n\n'.join(blocs) + '\n\n' + c
 
 
 def en_fin(c, *blocs):
+    blocs = [b for b in blocs if b]
+    if not blocs:
+        return c
     return c + '\n\n' + '\n\n'.join(blocs)
 
 
@@ -602,6 +626,8 @@ def titres_documents(c):
 
 def credit_bandeau(c, credit):
     """La photo du bandeau n'a pas de légende : son crédit, affiché sur le site actuel, est rappelé en fin de page."""
+    if not PHOTOS_DU_CARROUSEL:
+        return c
     return en_fin(c, b_paragraphe(f'<em>Photo du haut de page : {esc(credit)}</em>'))
 
 
@@ -613,14 +639,15 @@ def contact_lateral(titre, tel='', courriel=''):
 
 
 def r_mobilites_douces(p):
-    p['extrait'] = 'Villefontaine possède un réseau très étendu de chemins piétons et cyclables. Le cadre de vie nature de la ville rend d’ailleurs ces déplacements particulièrement agréables.'
+    p['_intro_sous'] = 'Les mobilités douces'
+    p['_intro'] = 'Villefontaine possède un réseau très étendu de chemins piétons et cyclables. Le cadre de vie nature de la ville rend d’ailleurs ces déplacements particulièrement agréables.'
     c = p['contenu']
-    c = apres_titre(c, 'Le plan vélo', b_photo(DOCS + '2022/03/slider-plan-velo.png', 'Un enfant casqué à vélo sur un chemin, dans un parc.', '© Benoît Gillardeau'))
+    c = apres_titre(c, 'Le plan vélo', photos([(DOCS + '2022/03/slider-plan-velo.png', 'Un enfant casqué à vélo sur un chemin, dans un parc.', '© Benoît Gillardeau')]))
     p['contenu'] = c
 
 
 def r_covoiturage(p):
-    p['extrait'] = 'Avez-vous pensé au covoiturage pour vos déplacements à Villefontaine et dans sa région ? Deux plateformes de covoiturage local ont vu le jour récemment.'
+    p['_intro'] = 'Avez-vous pensé au covoiturage pour vos déplacements à Villefontaine et dans sa région ? Deux plateformes de covoiturage local ont vu le jour récemment.'
     c = p['contenu']
     c = remplace(c, '<p>La borne de Villefontaine se trouve ici :</p>',
                  '<p>La borne de Villefontaine se trouve ici : avenue Steve Biko, 38090 Villefontaine. ' + lien_carte('Avenue Steve Biko, 38090 Villefontaine') + '</p>')
@@ -632,11 +659,12 @@ def r_covoiturage(p):
 
 
 def r_transports(p):
-    p['extrait'] = 'Plusieurs solutions de transport en commun s’offrent aux Villards et à toute personne souhaitant se déplacer : réseaux de bus urbains et interurbains, gare routière et ferroviaire, parking relais…'
+    p['_intro_sous'] = 'Les transports en commun'
+    p['_intro'] = 'Plusieurs solutions de transport en commun s’offrent aux Villards et à toute personne souhaitant se déplacer : réseaux de bus urbains et interurbains, gare routière et ferroviaire, parking relais…'
     c = p['contenu']
     # La section « Contacts » ajoutée par la conversion alignait 4 numéros sans nom : chaque contact retrouve sa place.
     c = c[:_titre(c, 'Contacts').start()].rstrip('\n')
-    c = apres_titre(c, 'Les transports en commun', b_photos([
+    c = apres_titre(c, 'Les transports en commun', photos([
         (DOCS + '2020/11/slider-ruban-ligne-A-2020-RET.jpg', 'Un bus du réseau Ruban sur une voie réservée.', '© Mairie de Villefontaine'),
         (DOCS + '2020/11/slider-gare-routiere-centre-ville-2020.jpg', 'La gare routière du centre-ville de Villefontaine.', '© Mairie de Villefontaine')]))
     # Ruban : contact avant le volet TixiPass, comme sur la page d'origine.
@@ -653,22 +681,21 @@ def r_transports(p):
     c = apres_bloc(c, 'Située avenue de la gare', '<!-- /wp:paragraph -->', b_contact('Gare ferroviaire de La Verpillière', tel='36 35', lien='http://www.ter-sncf.com', lienTexte='www.ter-sncf.com'))
     c = apres_titre(c, 'Venir à Villefontaine',
                     b_paragraphe('Villefontaine est idéalement situé, à 30 km de Lyon, 20 minutes de l’aéroport Saint Exupéry et dispose d’une sortie autoroutière. Découvrez comment accéder à notre ville.'),
-                    b_photo(DOCS + '2019/04/Acce%CC%80sVillefontaine.jpg', 'Une avenue de Villefontaine bordée de pelouses et d’arbres.', 'Copyright Pierre Grasset'))
+                    photos([(DOCS + '2019/04/Acce%CC%80sVillefontaine.jpg', 'Une avenue de Villefontaine bordée de pelouses et d’arbres.', 'Copyright Pierre Grasset')]))
     c = titres_documents(c)
     p['contenu'] = credit_bandeau(c, '© Benoît Gillardeau')
     p['contact'] = CONTACT_VIDE
 
 
 def r_stationnement(p):
-    p['extrait'] = 'Le stationnement est gratuit sur la commune de Villefontaine, tous les jours, à toute heure. Plusieurs parkings sont disponibles à travers la ville ainsi qu’un parc relais. 74 places de stationnement sont réservées pour les personnes à mobilité réduite.'
-    p['image'] = DOCS + '2026/08/Parking-site-web-stationnement.jpg'  # la photo du haut de la page d'origine
+    p['_intro'] = 'Plusieurs parkings sont disponibles à travers la ville ainsi qu’un parc relais. 74 places de stationnement sont réservées pour les personnes à mobilité réduite.'
     p['contenu'] = titres_documents(p['contenu'])
 
 
 def r_ccas(p):
-    p['extrait'] = 'Le Centre Communal d’Action Sociale (C.C.A.S.) est un établissement public administratif communal géré par un conseil d’administration. Distinct de la mairie, il est chargé de conduire la politique d’action sociale sur la commune.'
+    p['_intro'] = 'Le Centre Communal d’Action Sociale (C.C.A.S.) est un établissement public administratif communal géré par un conseil d’administration. Distinct de la mairie, il est chargé de conduire la politique d’action sociale sur la commune.'
     c = p['contenu']
-    c = en_tete(c, b_photos([
+    c = en_tete(c, photos([
         (DOCS + '2019/05/CCAS_1.jpg', 'Le bâtiment qui accueille le CCAS.', '© Benoît Gillardeau'),
         (DOCS + '2020/11/slider-distribution-masques-PHARE-mai-2020.jpg', 'Une agente masquée remet des masques à un couple de seniors, en mai 2020.', '© Mairie de Villefontaine'),
         (DOCS + '2020/11/slider-CEI-3.jpg', 'Des agents du Chantier Environnement Insertion, en gilet jaune, chargent du matériel.', '© Mairie de Villefontaine'),
@@ -687,8 +714,8 @@ def r_ccas(p):
 
 def r_maison_pouvoir_achat(p):
     # La conversion n'avait gardé qu'un pavé sans titre : le texte de la page d'origine est remis.
-    p['extrait'] = 'Les élus de la commune se sont engagés à agir localement sur le pouvoir d’achat des villards avec la création de la Maison du pouvoir d’achat qui a pour vocation de permettre aux habitants de réaliser des économies sur des services et/ou biens grâce à des offres d’achats groupés et/ou mutualisés.'
     p['contenu'] = '\n\n'.join([
+        b_paragraphe('Les élus de la commune se sont engagés à agir localement sur le pouvoir d’achat des villards avec la création de la Maison du pouvoir d’achat qui a pour vocation de permettre aux habitants de réaliser des économies sur des services et/ou biens grâce à des offres d’achats groupés et/ou mutualisés.'),
         b_paragraphe('La première offre proposée dans le cadre de la Maison du pouvoir d’achat est la complémentaire santé des Villards.'),
         b_boutons([('En savoir plus sur la complémentaire santé des Villards', '/vie-quotidienne/sante-solidarite/complementaire-sante/')]),
     ])
@@ -696,7 +723,7 @@ def r_maison_pouvoir_achat(p):
 
 def r_complementaire_sante(p):
     c = p['contenu']
-    c = en_tete(c, b_photo(DOCS + '2026/03/carousel-1140x450px-02260323.webp', 'La complémentaire santé des Villards. Découvrez la formule adaptée à vos besoins !'))
+    c = en_tete(c, photos([(DOCS + '2026/03/carousel-1140x450px-02260323.webp', 'La complémentaire santé des Villards. Découvrez la formule adaptée à vos besoins !')]))
     # Le titre « Téléchargez le dépliant » était un lien sur la page d'origine : le document avait disparu.
     c = titre_devient(c, 'Téléchargez le dépliant complémentaire santé',
                       b_contact('Contactez un conseiller par téléphone', tel='05 64 10 00 48', horaires='Du lundi au vendredi, de 9h à 18h',
@@ -717,16 +744,15 @@ def r_recrutement(p):
 
 
 def r_structures_emploi(p):
-    p['extrait'] = 'La commune de Villefontaine œuvre pour l’emploi au travers de différentes structures et actions en partenariat avec France Travail.'
     p['contenu'] = en_tete(p['contenu'],
-                           b_photo(DOCS + '2019/04/Benoit-Gillardeau-BIJ.jpg', 'L’accueil d’Info Jeunes et ses présentoirs de documentation.', 'Le BIJ - Copyright Benoît Gillardeau'),
-                           b_paragraphe('À Villefontaine, différentes structures accompagnent les habitants vers l’emploi :'))
+                           photos([(DOCS + '2019/04/Benoit-Gillardeau-BIJ.jpg', 'L’accueil d’Info Jeunes et ses présentoirs de documentation.', 'Le BIJ - Copyright Benoît Gillardeau')]),
+                           b_paragraphe('La commune de Villefontaine œuvre pour l’emploi au travers de différentes structures et actions en partenariat avec France Travail. À Villefontaine, différentes structures accompagnent les habitants vers l’emploi :'))
 
 
 def r_chantier_insertion(p):
-    p['extrait'] = 'Piloté par le CCAS, le Chantier Environnement Insertion est une action d’insertion, proposée et soutenue par la Mairie de Villefontaine.'
+    p['_intro'] = 'Piloté par le CCAS, le Chantier Environnement Insertion est une action d’insertion, proposée et soutenue par la Mairie de Villefontaine.'
     m = '© Mairie de Villefontaine'
-    c = en_tete(p['contenu'], b_photos([
+    c = en_tete(p['contenu'], photos([
         (DOCS + '2020/11/slider-CEI-3.jpg', 'Des agents du chantier, en gilet jaune, chargent du matériel.', m),
         (DOCS + '2020/11/slider-CEI-6.jpg', 'Un agent de dos, en gilet « Chantier Environnement Insertion », sur un parking.', m),
         (DOCS + '2020/11/slider-CEI-2.jpg', 'Un agent en gilet « Chantier Environnement Insertion » dans l’atelier.', m),
@@ -743,14 +769,15 @@ def r_chantier_insertion(p):
 
 
 def r_s_implanter(p):
-    p['extrait'] = 'Villefontaine, résolument attractive : accueille les porteurs de projets (artisans, commerçants, entreprises, professions libérales…). Et si vous ouvriez votre point de vente à Villefontaine ?'
+    p['_intro_sous'] = 'S’implanter à Villefontaine'
+    p['_intro'] = 'Villefontaine, résolument attractive : accueille les porteurs de projets (artisans, commerçants, entreprises, professions libérales…). Et si vous ouvriez votre point de vente à Villefontaine ?'
     c = p['contenu']
-    c = apres_titre(c, 'S’implanter à Villefontaine', b_photos([
+    c = apres_titre(c, 'S’implanter à Villefontaine', photos([
         (DOCS + '2019/12/Les-girandieres-villefontaine.jpg', 'La résidence Les Girandières, immeuble récent aux balcons orangés.'),
         (DOCS + '2019/12/les-demeures-des-fontaines.jpg', 'La résidence Les Demeures des Fontaines.')]))
     c = apres_titre(c, 'Le Patio, espace de coworking',
                     b_paragraphe('La volonté de créer un espace de coworking sur la commune de Villefontaine a été initiée en 2016 par le maire de Villefontaine Patrick Nicole-Williams : elle se concrétise avec l’ouverture du Patio par le Groupe OSEZ. C’est aujourd’hui un équipement central, vecteur de flux qui se trouve au cœur du centre-ville : un véritable moteur pour l’attractivité économique de la ville.'),
-                    b_photos([
+                    photos([
                         (DOCS + '2025/04/Patio-ext-web-2025.jpg', 'Le bâtiment du Patio, sur la place du centre-ville.'),
                         (DOCS + '2021/06/tiers-lieu-et-coworking-eclaire-e1743602355864.jpg', 'La façade du Patio, en bois et panneaux colorés.'),
                         (DOCS + '2025/04/Le-Patio-0041-e1743602559120.jpg', 'Des coworkers installés dans un espace de travail du Patio.'),
@@ -762,7 +789,7 @@ def r_s_implanter(p):
 
 
 def r_zones_activite(p):
-    p['extrait'] = 'Villefontaine est au cœur d’un tissu économique important réparti en plusieurs zones d’activités. Ces dernières sont gérées par la CAPI qui détient la compétence du développement économique.'
+    p['_intro'] = 'Villefontaine est au cœur d’un tissu économique important réparti en plusieurs zones d’activités. Ces dernières sont gérées par la CAPI qui détient la compétence du développement économique.'
     citation = '« Idéalement située et conjuguant emplacement stratégique et cadre de vie, Villefontaine est un territoire d’avenir pour les chefs d’entreprise qui savent se saisir des opportunités »'
     p['contenu'] = en_fin(p['contenu'], '<!-- wp:quote -->\n<blockquote class="wp-block-quote">' + b_paragraphe(citation) + '</blockquote>\n<!-- /wp:quote -->')
 
@@ -771,7 +798,7 @@ def r_commerce_proximite(p):
     c = p['contenu']
     c = apres_titre(c, 'Les marchés',
                     b_paragraphe('Le mercredi matin au centre-ville et le samedi matin aux Roches, profitez des marchés villards !'),
-                    b_photos([
+                    photos([
                         (DOCS + '2025/01/20250115_094141-scaled.jpg', 'Un étal de fruits et légumes sur le marché.'),
                         (DOCS + '2025/01/20250115_094235-scaled.jpg', 'Un étal de légumes sous un barnum rouge.'),
                         (DOCS + '2025/01/20250115_094639-scaled.jpg', 'Un stand de vêtements sur le marché.'),
@@ -784,8 +811,8 @@ def r_commerce_proximite(p):
 
 
 def r_the_village(p):
-    p['extrait'] = 'Situé entre la sortie d’autoroute et le cœur de Villefontaine, « The Village – French Outlet* » c’est plus de 110 enseignes de luxe, premium luxe et sport, ainsi que des restaurants qui accueillent des visiteurs de l’Isère, de la région et des touristes du monde entier !'
-    p['contenu'] = en_tete(p['contenu'], b_photo(DOCS + '2019/05/THEVILLAGE_1.jpg', 'Vue aérienne de The Village : des boutiques aux toits végétalisés autour d’un plan d’eau.'))
+    p['_intro'] = 'Situé entre la sortie d’autoroute et le cœur de Villefontaine, « The Village – French Outlet* » c’est plus de 110 enseignes de luxe, premium luxe et sport, ainsi que des restaurants qui accueillent des visiteurs de l’Isère, de la région et des touristes du monde entier !'
+    p['contenu'] = en_tete(p['contenu'], photos([(DOCS + '2019/05/THEVILLAGE_1.jpg', 'Vue aérienne de The Village : des boutiques aux toits végétalisés autour d’un plan d’eau.')]))
 
 
 RETOUCHES = {
@@ -810,6 +837,9 @@ def retoucher(pages):
             nouvelles = True
         q.update(_copy.deepcopy(bases[q['cle']]))
         f(q)
+        intro, sous = q.pop('_intro', ''), q.pop('_intro_sous', '')
+        if intro:
+            q['contenu'] = apres_titre(q['contenu'], sous, b_paragraphe(intro)) if sous else en_tete(q['contenu'], b_paragraphe(intro))
     if nouvelles:
         json.dump(bases, open(_BASES, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 
