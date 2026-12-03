@@ -52,6 +52,10 @@ function vf_socle_icones() {
 		'poubelle' => '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
 		'courriel' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
 		'pmr' => '<circle cx="12" cy="4.5" r="1.8"/><path d="M10 8h3l-.5 5h4l2 6M12.5 13H9a4 4 0 1 0 3.9 5"/>',
+		'theatre' => '<path d="M4 4h16v7a8 8 0 0 1-16 0z"/><path d="M8.5 9h.01M15.5 9h.01M9 13.5c1.6 1.5 4.4 1.5 6 0"/>',
+		'cinema' => '<rect x="3" y="10" width="18" height="10" rx="1.5"/><path d="M3 10 20.4 5.4l-.8-2.9L2.2 7.1z"/><path d="M7.3 8.9 5.9 6.1M12 7.6l-1.4-2.8M16.7 6.4l-1.4-2.8"/>',
+		'livre' => '<path d="M12 6.5C10 5.2 7.3 4.5 4 4.5v13.5c3.3 0 6 .7 8 2 2-1.3 4.7-2 8-2V4.5c-3.3 0-6 .7-8 2z"/><path d="M12 6.5V20"/>',
+		'mobile' => '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>',
 	);
 }
 
@@ -100,6 +104,10 @@ function vf_socle_icones_libelles() {
 		'poubelle' => 'Déchets',
 		'courriel' => 'Courriel',
 		'pmr' => 'Accessibilité',
+		'theatre' => 'Théâtre',
+		'cinema' => 'Cinéma',
+		'livre' => 'Livre',
+		'mobile' => 'Téléphone mobile',
 	);
 }
 

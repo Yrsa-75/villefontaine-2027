@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "vf/bandeau-liens",
+	"version": "1.5.22",
+	"title": "Bandeau de liens",
+	"category": "villefontaine",
+	"icon": "columns",
+	"description": "Bandeau de 2 à 4 pavés (icône, titre, précision) qui renvoient vers une page ou un site. Sur l’accueil, il se place sous les actualités.",
+	"textdomain": "socle-villefontaine",
+	"attributes": {
+		"titre": {
+			"type": "string",
+			"default": "À découvrir aussi"
+		},
+		"liens": {
+			"type": "array",
+			"default": []
+		},
+		"fond": {
+			"type": "string",
+			"enum": [ "nuit", "clair" ],
+			"default": "nuit"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "vf-socle-bandeau-liens-editeur",
+	"style": "file:./style.css",
+	"render": "file:./rendu.php"
+}
