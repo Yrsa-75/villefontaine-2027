@@ -43,6 +43,45 @@ function vf_socle_mention_lien( $url ) {
 }
 
 /**
+ * Luminance relative d'une couleur (formule WCAG), de 0 (noir) à 1 (blanc).
+ *
+ * @param string $hex Couleur au format #RRGGBB ou #RGB.
+ * @return float
+ */
+function vf_socle_luminance( $hex ) {
+	$hex = ltrim( (string) $hex, '#' );
+	if ( 3 === strlen( $hex ) ) {
+		$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+	}
+	if ( ! preg_match( '/^[0-9a-fA-F]{6}$/', $hex ) ) {
+		return 1.0;
+	}
+	$l = 0.0;
+	foreach ( array( 0.2126, 0.7152, 0.0722 ) as $i => $poids ) {
+		$c  = hexdec( substr( $hex, $i * 2, 2 ) ) / 255;
+		$l += $poids * ( $c <= 0.03928 ? $c / 12.92 : pow( ( $c + 0.055 ) / 1.055, 2.4 ) );
+	}
+	return $l;
+}
+
+/**
+ * Couleur de texte la plus lisible sur un fond donné : blanc, bleu nuit, ou noir si aucun des deux
+ * n'atteint le rapport de contraste de 4,5 pour 1 demandé par le RGAA (critère 3.2).
+ *
+ * @param string $fond Couleur du fond (#RRGGBB).
+ * @return string Couleur du texte (#RRGGBB).
+ */
+function vf_socle_encre_sur( $fond ) {
+	$l      = vf_socle_luminance( $fond );
+	$blanc  = 1.05 / ( $l + 0.05 );
+	$nuit   = ( $l + 0.05 ) / ( vf_socle_luminance( '#071E24' ) + 0.05 );
+	if ( $blanc >= $nuit ) {
+		return $blanc >= 4.5 ? '#FFFFFF' : '#000000';
+	}
+	return $nuit >= 4.5 ? '#071E24' : '#000000';
+}
+
+/**
  * Logos fournis par le thème (filtre « vf_socle_logos »). Le plugin ne dépend pas du thème.
  *
  * @return array{couleur:string,blanc:string,largeur:int,hauteur:int}

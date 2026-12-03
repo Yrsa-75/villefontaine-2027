@@ -32,7 +32,7 @@
 
   /**
    * Liste modifiable (ajouter, monter, descendre, supprimer) dans la colonne de réglages.
-   * champs : [{ cle, libelle, type: 'texte' | 'url' | 'icone' | 'zone' (plusieurs lignes) | 'nombre', aide, lignes, min, max }]
+   * champs : [{ cle, libelle, type: 'texte' | 'url' | 'icone' | 'couleur' | 'zone' (plusieurs lignes) | 'nombre', aide, lignes, min, max }]
    */
   function liste(props, cle, champs, options) {
     options = options || {};
@@ -59,6 +59,13 @@
           champs.map(function (ch) {
             if (ch.type === 'icone') {
               return el(c.SelectControl, { key: ch.cle, label: ch.libelle, value: it[ch.cle] || '', options: optionsIcones, onChange: function (v) { modifie(i, ch.cle, v); }, __nextHasNoMarginBottom: true });
+            }
+            if (ch.type === 'couleur') {
+              // Couleurs de la charte proposées d'abord, couleur libre possible ; « Effacer » revient à la couleur par défaut.
+              var palette = (wp.data.select('core/block-editor').getSettings().colors || []);
+              return el(c.BaseControl, { key: ch.cle, id: 'vf-couleur-' + cle + '-' + i, label: ch.libelle, help: ch.aide, __nextHasNoMarginBottom: true },
+                el(c.ColorPalette, { colors: palette, value: it[ch.cle] || undefined, clearable: true, onChange: function (v) { modifie(i, ch.cle, v || ''); } })
+              );
             }
             if (ch.type === 'zone') {
               return el(c.TextareaControl, { key: ch.cle, label: ch.libelle, help: ch.aide, rows: ch.lignes || 4, value: it[ch.cle] || '', onChange: function (v) { modifie(i, ch.cle, v); }, __nextHasNoMarginBottom: true });

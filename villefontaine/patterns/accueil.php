@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:vf/actualites-mosaique {"lock":{"move":false,"remove":true}} /-->
 <!-- /wp:vf/section -->
 
-<!-- wp:vf/bandeau-liens {"titre":"Culture et application de la ville","liens":[{"libelle":"Théâtre","texte":"Le Vellein, scènes de la CAPI","url":"/sortir-bouger/culture/theatre-cinema/#le-vellein-scenes-de-la-capi","icone":"theatre"},{"libelle":"Cinéma","texte":"Le Fellini","url":"/sortir-bouger/culture/theatre-cinema/#le-cinema-le-fellini","icone":"cinema"},{"libelle":"Médiathèque","texte":"Bibliothèques et médiathèque","url":"/sortir-bouger/culture/mediatheque/","icone":"livre"},{"libelle":"Application","texte":"Télécharger Illiwap","url":"https://admin.illiwap.com/telecharger-illiwap?redirection=https://station.illiwap.com/fr/public/38553\u0026codeIlliwap=@38553","icone":"mobile"}]} /-->
+<!-- wp:vf/bandeau-liens {"titre":"Culture et application de la ville","liens":[{"libelle":"Théâtre","texte":"Le Vellein, scènes de la CAPI","url":"https://levellein.capi-agglo.fr/","icone":"theatre","couleur":"#FDE228"},{"libelle":"Cinéma","texte":"Le Fellini","url":"https://www.cinefellini.fr/#home","icone":"cinema","couleur":"#B12B2A"},{"libelle":"Médiathèque","texte":"Bibliothèques et médiathèque","url":"/sortir-bouger/culture/mediatheque/","icone":"livre","couleur":"#246170"},{"libelle":"Application","texte":"Télécharger Illiwap","url":"https://admin.illiwap.com/telecharger-illiwap?redirection=https://station.illiwap.com/fr/public/38553\u0026codeIlliwap=@38553","icone":"mobile","couleur":"#A7C13C"}]} /-->
 
 <!-- wp:vf/section {"surtitre":"À ne pas manquer","titre":"Agenda","lienTexte":"Tout l’agenda","lienUrl":"/agenda/","fond":"bleu"} -->
 <!-- wp:vf/agenda-prochains {"lock":{"move":false,"remove":true}} /-->
