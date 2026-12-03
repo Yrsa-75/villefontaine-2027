@@ -1,6 +1,6 @@
 # Villefontaine 2027 : déploiement et état du chantier
 
-Mis à jour le 03/12/2026 (bandeau de 4 pavés de couleur sur l'accueil, Socle 1.5.23 et thème 1.0.23 ; contenu « Info Enedis » ajouté à la page Logement et habitat ; contrôle de 45 pages avec le site actuel, 37 corrigées ; les 5 pages du document d'architecture recomposées : Budget, Grands rendez-vous, Jumelage, Services municipaux, Services publics ; Agenda 1.1.4 ; menu aligné sur le document « ARCHITECTURE SITE NEW » ; règle des images : WebP, 2 400 px de large au plus ; voile du grand visuel allégé ; plugin Sécurité 1.1.0. Socle 1.5.21, thème 1.0.21, Actualités 1.0.6, Agenda 1.1.4, Sécurité 1.1.0, Déploiement 1.3.4).
+Mis à jour le 03/12/2026 (bandeau de 4 pavés de couleur sur l'accueil, Socle 1.5.24 et thème 1.0.23 ; contenu « Info Enedis » ajouté à la page Logement et habitat ; contrôle de 45 pages avec le site actuel, 37 corrigées ; les 5 pages du document d'architecture recomposées : Budget, Grands rendez-vous, Jumelage, Services municipaux, Services publics ; Agenda 1.1.4 ; menu aligné sur le document « ARCHITECTURE SITE NEW » ; règle des images : WebP, 2 400 px de large au plus ; voile du grand visuel allégé ; plugin Sécurité 1.1.0. Socle 1.5.21, thème 1.0.21, Actualités 1.0.6, Agenda 1.1.4, Sécurité 1.1.0, Déploiement 1.3.4).
 
 Ce document existe en deux exemplaires identiques : dans le projet Claude (`claude/deploiement-et-etat-du-chantier.md`) et dans le dépôt (`docs/etat-du-chantier.md`).
 
@@ -39,7 +39,7 @@ Ce document existe en deux exemplaires identiques : dans le projet Claude (`clau
 - Attention : relancer `pages` sans clé remplace le contenu de toutes les pages migrées. Avant chaque relance, vérifier qu'aucune page n'a été modifiée à la main ; à ne plus faire une fois que les agents ont commencé à modifier les pages.
 
 ## Versions
-- Installées sur la préprod (03/12) : Socle 1.5.23, thème 1.0.23, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.6, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.4.
+- Installées sur la préprod (03/12) : Socle 1.5.24, thème 1.0.23, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.6, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.4.
 - Migration relancée le 19/11 au soir (pages, finaliser, actualites, evenements) : 91 pages migrées, 167 événements sans doublon, 178 redirections.
 - Nom du site passé à « Ville de Villefontaine » sur la préprod (19/11).
 
@@ -164,7 +164,7 @@ Où c'est écrit : fonctions `r_…` du « Lot 2 » dans `recompositions.py` (di
 - Non contrôlée : Démarches d'urbanisme (réécrite d'après le Word du service).
 - Pendant ce contrôle, 5 pages ont répondu « erreur 500 » quand 25 pages étaient demandées en même temps : l'hébergement de la préprod ne tient pas 25 requêtes simultanées. Sans effet durable, mais à garder en tête pour le choix de l'offre à la mise en ligne (et le cache LiteSpeed).
 
-## Bandeau de liens de l'accueil (Socle 1.5.23, thème 1.0.23, 03/12, demande de Ju)
+## Bandeau de liens de l'accueil (Socle 1.5.24, thème 1.0.23, 03/12, demande de Ju)
 - Demande de Ju : sur l'accueil, juste sous les actualités, un bandeau de 4 pavés : Théâtre, Cinéma, Médiathèque, Application. Première version le matin (bandeau arrondi bleu nuit, Socle 1.5.22), refaite à sa demande le jour même : **pleine largeur, un pavé de couleur par lien, animé**.
 - Bloc du Socle « Bandeau de liens » (`vf/bandeau-liens`, dossier `socle-villefontaine/blocs/bandeau-liens`) : 2 à 4 pavés collés bord à bord sur toute la largeur de l'écran. Chaque pavé : icône, titre, précision facultative, lien, couleur. Un pavé sans titre ou sans adresse n'est pas affiché. Titre de la zone lu par les lecteurs d'écran seulement (« Culture et application de la ville »).
 - Pavés de l'accueil de la préprod (page n° 160) :
@@ -175,12 +175,13 @@ Où c'est écrit : fonctions `r_…` du « Lot 2 » dans `recompositions.py` (di
 - Origine des couleurs : le rouge est la couleur du site du Fellini (boutons, logo). Le jaune est celui du visuel affiché le 03/12 en tête du site du Vellein (offre de Noël) ; les couleurs permanentes de ce site sont un mauve (#6D4B60) et un rose (#CA005D). Médiathèque et Application reprennent les deux couleurs du logo de la ville (choix de Claude, à valider par Ju).
 - Couleur du texte : calculée automatiquement (blanc, bleu nuit ou noir) pour garder un contraste d'au moins 4,5 pour 1 sur la couleur choisie (`vf_socle_encre_sur()` dans `includes/outils.php`). Un agent peut donc changer la couleur d'un pavé sans risque pour la lisibilité. Sans couleur choisie, le pavé prend une couleur de la charte.
 - Animations : à l'arrivée dans l'écran, le contenu des pavés apparaît l'un après l'autre ; au survol ou au clavier, le pavé s'élargit, la grande icône en filigrane pivote, un disque s'étend dans le coin, le rond de la flèche se remplit et glisse. Rien ne bouge tout seul en continu (RGAA 13.8) et tout est coupé si la personne a demandé à son appareil de réduire les animations. Le filigrane et le disque restent dans le coin haut droit, au-dessus du titre : ils ne passent jamais sous le texte.
+- **Hauteur réduite de 30 % (Socle 1.5.24, demande de Ju)** : 212 px sur ordinateur au lieu de 300, 202 px par pavé sur tablette au lieu de 280, 74 px sur téléphone au lieu de 92. Pour y arriver sans tasser le texte, la flèche est passée sur la même ligne que la précision. Cette ligne garde la hauteur de deux lignes de texte : quand un pavé se resserre au survol d'un voisin et que sa précision passe sur deux lignes, le bandeau ne change pas de hauteur (vérifié à 25 largeurs d'écran de 1 101 à 1 989 px, script `essais/bandeau/largeurs.py`). Le pavé survolé s'élargit de 30 % (40 % avant).
 - La flèche est en diagonale pour un lien qui sort du site, horizontale pour une page du site.
 - Disposition : 4 pavés sur une ligne à partir de 1 100 px, 2 par ligne en dessous (un pavé seul sur sa ligne prend toute la largeur), 1 par ligne sous 600 px avec une disposition horizontale compacte. Le bloc s'adapte aussi à la largeur réellement disponible (posé dans une page intérieure, il passe à 2 par ligne).
 - Le bandeau est collé à la bande de l'agenda qui le suit (pas de blanc entre les deux).
 - 4 icônes ajoutées au jeu du site (disponibles dans tous les blocs) : Théâtre, Cinéma, Livre, Téléphone mobile. Nouveau type de champ « couleur » dans les listes de réglages des blocs (`assets/js/editeur-commun.js`).
 - Le modèle de page « Page d'accueil » du thème contient le bandeau (`villefontaine/patterns/accueil.php`).
-- Tests en local : 40 contrôles sur l'accueil (6 largeurs de 320 à 1 920 px, contrastes mesurés, survol, ordre et contour au clavier, liens externes, animations réduites, sans JavaScript, axe-core 0 erreur), plus une page intérieure avec 3 pavés (titre long, sans précision, couleur invalide). Scripts gardés hors dépôt : `essais/bandeau/vue.py` et `page.py`.
+- Tests en local : 41 contrôles sur l'accueil (6 largeurs de 320 à 1 920 px, contrastes mesurés, survol, ordre et contour au clavier, liens externes, animations réduites, sans JavaScript, axe-core 0 erreur), plus une page intérieure avec 3 pavés (titre long, sans précision, couleur invalide). Scripts gardés hors dépôt : `essais/bandeau/vue.py` et `page.py`.
 - Vérifié sur la préprod le 03/12 après installation : bandeau sur toute la largeur entre les actualités et l'agenda, 4 pavés par ligne à 1 440 px, 2 à 820 px, 1 à 375 px, contrastes mesurés de 6,5 à 13,2 pour 1, axe-core 0 erreur sur tout l'accueil aux trois largeurs, aucun débordement, les trois liens externes s'ouvrent dans un nouvel onglet et l'annoncent. Seul le bloc du bandeau a été modifié dans le contenu de l'accueil.
 - À valider par Ju : couleurs de Médiathèque et d'Application, précisions sous les titres (« Le Fellini », « Télécharger Illiwap »…), et le lien Médiathèque (Ju avait écrit « renvoi vers la page Théâtre », compris comme une coquille : le pavé pointe vers la page Médiathèque et bibliothèques).
 

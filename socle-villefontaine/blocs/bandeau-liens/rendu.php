@@ -52,12 +52,12 @@ $vf_charte = array( '#246170', '#A7C13C', '#0F2F37', '#5A7D1F' );
 		?>
 	<li style="--fond: <?php echo esc_attr( $vf_couleur ); ?>; --encre: <?php echo esc_attr( vf_socle_encre_sur( $vf_couleur ) ); ?>">
 		<a href="<?php echo esc_url( $vf_url ); ?>"<?php echo vf_socle_attributs_lien( $vf_url ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
-			<span class="vf-bandeau-liens__decor" aria-hidden="true"><?php echo vf_socle_icone( $vf_icone, 140, 1.1 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+			<span class="vf-bandeau-liens__decor" aria-hidden="true"><?php echo vf_socle_icone( $vf_icone, 120, 1.2 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 			<span class="vf-bandeau-liens__contenu apparition" style="--delai: <?php echo esc_attr( number_format( $vf_i * 0.08, 2, '.', '' ) ); ?>s">
-				<span class="vf-bandeau-liens__icone"><?php echo vf_socle_icone( $vf_icone, 30, 1.7 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+				<span class="vf-bandeau-liens__icone"><?php echo vf_socle_icone( $vf_icone, 26, 1.7 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 				<span class="vf-bandeau-liens__titre"><?php echo esc_html( $vf_l['libelle'] ); ?><?php echo vf_socle_mention_lien( $vf_url ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 				<?php if ( '' !== $vf_detail ) : ?><span class="vf-bandeau-liens__detail"><?php echo esc_html( $vf_detail ); ?></span><?php endif; ?>
-				<span class="vf-bandeau-liens__action<?php echo $vf_externe ? ' vf-bandeau-liens__action--externe' : ''; ?>" aria-hidden="true"><?php echo vf_socle_icone( 'fleche', 20, 2 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+				<span class="vf-bandeau-liens__action<?php echo $vf_externe ? ' vf-bandeau-liens__action--externe' : ''; ?>" aria-hidden="true"><?php echo vf_socle_icone( 'fleche', 18, 2 ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 			</span>
 		</a>
 	</li>
