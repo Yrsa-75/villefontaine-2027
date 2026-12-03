@@ -39,7 +39,7 @@ Ce document existe en deux exemplaires identiques : dans le projet Claude (`clau
 - Attention : relancer `pages` sans clé remplace le contenu de toutes les pages migrées. Avant chaque relance, vérifier qu'aucune page n'a été modifiée à la main ; à ne plus faire une fois que les agents ont commencé à modifier les pages.
 
 ## Versions
-- Installées sur la préprod (30/11) : Socle 1.5.21, thème 1.0.21, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.6, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.4.
+- Installées sur la préprod (03/12) : Socle 1.5.22, thème 1.0.22, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.6, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.4.
 - Migration relancée le 19/11 au soir (pages, finaliser, actualites, evenements) : 91 pages migrées, 167 événements sans doublon, 178 redirections.
 - Nom du site passé à « Ville de Villefontaine » sur la préprod (19/11).
 
@@ -174,6 +174,7 @@ Où c'est écrit : fonctions `r_…` du « Lot 2 » dans `recompositions.py` (di
 - Disposition : 4 pavés sur une ligne à partir de 1 180 px, 2 par ligne en dessous, 1 par ligne sous 600 px.
 - Le modèle de page « Page d'accueil » du thème contient le bandeau (`villefontaine/patterns/accueil.php`).
 - Tests en local : 36 contrôles (5 largeurs de 320 à 1 440 px, deux fonds, ordre et contour au clavier, lien externe, sans JavaScript, axe-core 0 erreur). Script gardé hors dépôt : `essais/bandeau/vue.py`.
+- Vérifié sur la préprod le 03/12 après installation : bandeau entre les actualités et l'agenda, axe-core 0 erreur sur tout l'accueil en ordinateur et en téléphone, aucun débordement, les deux ancres de la page Théâtre et cinéma existent, la page Illiwap répond et propose l'App Store et Google Play. Avant la pose, l'accueil n'avait pas été modifié depuis le 26/11 ; le bloc a été inséré dans le contenu existant sans toucher au reste.
 
 ## Page Logement et habitat : contenu « Info Enedis » (03/12, demande de Ju)
 - Demande de Ju : ajouter à la page Logement et habitat (page n° 412) le contenu de https://villefontaine.fr/info-enedis/. La page garde son pavé « Dans cette rubrique » ; le contenu est ajouté dessous, en deux parties visibles dans « Accès rapide » : « Info Enedis » et « Que faire en cas de coupure d'électricité (imprévue) à Villefontaine ? ».
