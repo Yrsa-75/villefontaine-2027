@@ -332,5 +332,11 @@
 "lien": "",
 "horaires": ""
 }
+},
+"logement": {
+"contenu": "<!-- wp:vf/sous-pages {\"titre\":\"Dans cette rubrique\",\"lock\":{\"move\":false,\"remove\":true}} /-->",
+"extrait": "S’installer, logement social, énergie.",
+"image": "",
+"contact": {}
 }
 }

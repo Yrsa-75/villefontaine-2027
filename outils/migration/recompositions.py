@@ -13,7 +13,7 @@ au lot pages.json. Le fichier ne dépend pas de l'export XML de l'ancien site :
 - construire.py l'appelle aussi, pour qu'une reconstruction complète du lot ne perde pas ces pages.
 """
 import json
-from convertir import j, esc, b_paragraphe, b_titre, b_documents, b_chiffres, b_details, b_boutons
+from convertir import j, esc, b_paragraphe, b_titre, b_documents, b_chiffres, b_details, b_boutons, b_a_savoir
 
 DOCS = 'https://villefontaine.fr/wp-content/uploads/'
 
@@ -1048,6 +1048,46 @@ RETOUCHES.update(RETOUCHES_LOT2)
 _BASES = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'bases.json')
 
 
+# --- Page Logement et habitat : contenu de l'ancienne page « Info ENEDIS » (03/12, demande de Ju) ---
+# La page de rubrique garde ses pavés ; le contenu de https://villefontaine.fr/info-enedis/ est ajouté dessous.
+# L'encadré « Coupures électriques » est celui que les agents mettent à jour quand Enedis annonce une coupure.
+ENEDIS_PANNES = 'https://www.enedis.fr/panne-et-interruption'
+
+
+def r_logement(p):
+    # Résumé du bandeau saisi par Ju sur la préprod le 30/11 : on le garde.
+    p['extrait'] = 'Agir pour préserver votre qualité de vie et préparer la ville de demain.'
+    p['contenu'] = en_fin(
+        p['contenu'],
+        b_titre('Info Enedis'),
+        b_paragraphe('Découvrez la liste des coupures d’électricité prévues par Enedis sur la commune.'),
+        b_a_savoir('Coupures électriques', [b_paragraphe('Aucune coupure prévue.')]),
+        b_paragraphe('Pour répondre aux besoins de sa clientèle, Enedis a prévu de réaliser sur le réseau de distribution des travaux qui entraîneront une ou plusieurs coupures d’électricité.'),
+        b_paragraphe('Pour protéger au mieux vos appareils sensibles, nous vous recommandons de les débrancher avant l’heure de début de coupure indiquée, et de ne les rebrancher qu’une fois le courant rétabli.'),
+        b_paragraphe('Pendant la coupure, pour suivre son évolution et connaître l’heure approximative de rétablissement du courant, vous pouvez consulter le site <a href="https://www.enedis.fr/">enedis.fr</a> ou télécharger l’application « Enedis à mes côtés ». Toutefois l’alimentation pourra être rétablie à tout moment avant la fin de la plage indiquée.'),
+        b_boutons([('Pannes et interruptions électriques sur le site d’Enedis', ENEDIS_PANNES)]),
+        b_a_savoir('Consignes Enedis', [b_paragraphe('Le personnel d’Enedis et ses prestataires travaillent sur le réseau électrique afin d’assurer la qualité et la continuité du service public de la distribution d’électricité. Pour que ces travaux puissent être réalisés en toute sécurité, nous vous rappelons que si vous deviez utiliser un moyen de réalimentation (groupe électrogène, alternateur sur tracteur…), il est obligatoire d’ouvrir votre disjoncteur général Enedis (le positionner sur 0).')]),
+        b_contact('Enedis L’Isle-d’Abeau', tel='0 970 831 970', lien='https://www.enedis.fr/', lienTexte='enedis.fr', niveau=3),
+        b_titre('Que faire en cas de coupure d’électricité (imprévue) à Villefontaine ?'),
+        b_paragraphe('Vous constatez une coupure de courant dans votre logement ?'),
+        b_paragraphe('Il peut s’agir d’une panne générale de réseau qui touche tout le quartier, ou d’une panne individuelle qui ne touche que votre logement.'),
+        b_paragraphe('Voici les démarches à suivre en fonction du type de panne :'),
+        b_paragraphe('<strong>Comment savoir si la coupure est générale ou si elle ne concerne que votre logement ?</strong> Rendez-vous sur le site <a href="' + ENEDIS_PANNES + '">Info Coupure Enedis</a>. Saisissez votre adresse ou votre code postal, puis cliquez sur Rechercher. Le site vous informe des pannes détectées dans votre quartier et répertorie les rues concernées par des anomalies. Si aucune panne n’est détectée, il est très probable que seul votre logement soit concerné.'),
+        b_paragraphe('<strong>Que faire en cas de coupure générale sur le réseau ?</strong> Vous pouvez prévenir Enedis par téléphone au 09 726 750 XX (XX correspond aux deux chiffres de votre département). Une équipe de techniciens Enedis interviendra rapidement.'),
+        b_paragraphe('<strong>Que faire en cas de coupure individuelle ?</strong> Plusieurs causes peuvent expliquer une panne de courant dans votre logement :'),
+        b_liste([
+            'Factures impayées : contactez votre fournisseur d’électricité afin de régulariser votre situation.',
+            'Surcharge de consommation : débranchez les appareils électriques non indispensables puis refaites fonctionner le disjoncteur.',
+            'Court-circuit : testez les disjoncteurs un par un pour identifier la pièce dans laquelle il y a un court-circuit. Testez ensuite un à un les appareils électriques de cette pièce.',
+        ]),
+    )
+
+
+RETOUCHES['logement'] = r_logement
+# Ancienne adresse de la page Info ENEDIS : à renvoyer vers la page Logement et habitat (table écrite par l'étape « finaliser »).
+REDIRECTIONS_AJOUTEES = {'/info-enedis/': 'logement'}
+
+
 def retoucher(pages):
     bases = json.load(open(_BASES, encoding='utf-8')) if _os.path.exists(_BASES) else {}
     nouvelles = False
@@ -1101,6 +1141,7 @@ if __name__ == '__main__':
     lot = json.load(open('pages.json', encoding='utf-8'))
     avant = {p['cle'] for p in lot['pages']}
     appliquer(lot['pages'])
+    lot.setdefault('redirections', {}).update(REDIRECTIONS_AJOUTEES)
     json.dump(lot, open('pages.json', 'w', encoding='utf-8'), ensure_ascii=False)
     faites = [p['cle'] for p in toutes()]  # (sans source : seules les clés servent ici)
     print(len(lot['pages']), 'pages ; recomposées :', [c for c in faites if c in avant] + ['grands-rdv', 'jumelage', 'services-municipaux', 'services-publics'], '; ajoutées :', [c for c in faites if c not in avant])
