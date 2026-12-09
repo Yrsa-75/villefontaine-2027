@@ -1,6 +1,6 @@
 # Villefontaine 2027 : déploiement et état du chantier
 
-Mis à jour le 03/12/2026 (bandeau de 4 pavés de couleur sur l'accueil, Socle 1.5.24 et thème 1.0.23 ; contenu « Info Enedis » ajouté à la page Logement et habitat ; contrôle de 45 pages avec le site actuel, 37 corrigées ; les 5 pages du document d'architecture recomposées : Budget, Grands rendez-vous, Jumelage, Services municipaux, Services publics ; Agenda 1.1.4 ; menu aligné sur le document « ARCHITECTURE SITE NEW » ; règle des images : WebP, 2 400 px de large au plus ; voile du grand visuel allégé ; plugin Sécurité 1.1.0. Socle 1.5.21, thème 1.0.21, Actualités 1.0.6, Agenda 1.1.4, Sécurité 1.1.0, Déploiement 1.3.4).
+Mis à jour le 09/12/2026 (page d'un article d'actualité : titre réduit de 30 % et photo de couverture retirée, thème 1.0.24 ; agenda de la page Les grands rendez-vous vide depuis le 2/12, cause expliquée ; bandeau de 4 pavés de couleur sur l'accueil, Socle 1.5.24 et thème 1.0.23 ; contenu « Info Enedis » ajouté à la page Logement et habitat ; contrôle de 45 pages avec le site actuel, 37 corrigées ; les 5 pages du document d'architecture recomposées : Budget, Grands rendez-vous, Jumelage, Services municipaux, Services publics ; Agenda 1.1.4 ; menu aligné sur le document « ARCHITECTURE SITE NEW » ; règle des images : WebP, 2 400 px de large au plus ; voile du grand visuel allégé ; plugin Sécurité 1.1.0. Socle 1.5.21, thème 1.0.21, Actualités 1.0.6, Agenda 1.1.4, Sécurité 1.1.0, Déploiement 1.3.4).
 
 Ce document existe en deux exemplaires identiques : dans le projet Claude (`claude/deploiement-et-etat-du-chantier.md`) et dans le dépôt (`docs/etat-du-chantier.md`).
 
@@ -39,7 +39,7 @@ Ce document existe en deux exemplaires identiques : dans le projet Claude (`clau
 - Attention : relancer `pages` sans clé remplace le contenu de toutes les pages migrées. Avant chaque relance, vérifier qu'aucune page n'a été modifiée à la main ; à ne plus faire une fois que les agents ont commencé à modifier les pages.
 
 ## Versions
-- Installées sur la préprod (03/12) : Socle 1.5.24, thème 1.0.23, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.6, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.4.
+- Installées sur la préprod (09/12) : Socle 1.5.24, thème 1.0.24, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.6, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.4.
 - Migration relancée le 19/11 au soir (pages, finaliser, actualites, evenements) : 91 pages migrées, 167 événements sans doublon, 178 redirections.
 - Nom du site passé à « Ville de Villefontaine » sur la préprod (19/11).
 
@@ -228,6 +228,15 @@ Où c'est écrit : fonctions `r_…` du « Lot 2 » dans `recompositions.py` (di
 - L'image d'une tuile est toujours recadrée en 3/2, même si le fichier est petit ou en hauteur (avant, une image plus petite que 720 × 480 étirait la tuile).
 - Actualité sans image : aplat bleu clair à la place, pour garder la grille régulière (listes d'actualités seulement, pas la recherche).
 
+## Page d'un article d'actualité (thème 1.0.24, 09/12, demande de Ju)
+- Demande de Ju : réduire de 30 % le titre des articles sur la page d'un article, et supprimer la photo de couverture qui était réaffichée dans chaque article.
+- Photo de couverture : le gabarit des articles (`villefontaine/templates/single.html`) affichait l'image mise en avant en grand sous le titre. C'est le visuel de la tuile (accueil, liste des actualités), souvent suivi dans le texte par l'affiche elle-même : il faisait doublon. Le bloc est retiré du gabarit. L'image mise en avant reste indispensable : elle sert toujours aux tuiles de l'accueil et des listes. Une image voulue dans l'article se place dans le texte.
+- Titre : 38,5 px → 27 px sur ordinateur (30 % de moins). Sur tablette et téléphone, 22 px (24 px avant) : une réduction stricte de 30 % donnerait 17 px, plus petit que les titres de niveau 2 du texte (21 px). Choix de Claude, à valider par Ju.
+- Espace entre la date et le texte : 40 px (64 px avant, prévu pour encadrer la photo).
+- Où c'est écrit : classe `vf-actualite` ajoutée au gabarit, deux règles `.vf-actualite …` dans `villefontaine/assets/css/global.css`. Ce gabarit ne sert qu'aux actualités : les fiches événement (Agenda) et lieu (Annuaire) ont leur propre gabarit dans leur plugin et ne changent pas (titre à 38,5 px, photo de l'événement toujours affichée).
+- Vérifié sur la préprod le 09/12 après installation : les 10 articles à 1 440, 820 et 375 px (titre 27 / 22 / 22 px, plus de photo de couverture, aucun débordement), les 10 tuiles de la liste et les 6 de l'accueil ont toujours leur image, fiche événement inchangée.
+- Non fait : la passe axe-core sur la page d'article (l'outil n'a pas pu être chargé depuis cette session). À inclure dans la prochaine passe d'accessibilité.
+
 ## Actualités de l'accueil (Actualités 1.0.6, 26/11, retour de la mairie)
 - Demande de la mairie, transmise par Ju : plus de flèche sur le visuel, plus de mot « Actualités », plus de dégradé qui assombrit l'image ; le titre sur un pavé blanc sous le visuel, un cadre fin autour de l'ensemble.
 - Tuile du bloc « Actualités en mosaïque » refaite : visuel en haut, sans rien posé dessus (sauf la pastille « À la une » sur la première), titre en bleu nuit sur fond blanc, cadre 1 px. La une garde son résumé sous le titre.
@@ -358,6 +367,8 @@ Demandes de Ju : (1) fermer wp-admin et wp-login, connexion par /backoffice, blo
 - Favicon à régler sur la production (réglage du site).
 
 ## Points ouverts
+- Les grands rendez-vous (constat du 09/12) : « Les prochains rendez-vous » affiche « Aucun rendez-vous » parce que plus aucun événement à venir n'est classé en Culture et patrimoine ou en Sport. L'agenda de la préprod date de la migration du 19/11 : il reste 9 événements à venir, tous des permanences (6 en Vie citoyenne, 3 sans thématique). Le site actuel a reçu depuis 4 rendez-vous absents de la préprod : Marché de Noël (12/12), Concert de Noël (13/12), La grande braderie (jusqu'au 19/12), Vœux à la population (10/01). Trois options proposées à Ju, décision attendue : (A) importer et classer ces 4 événements ; (B) ajouter « Animations et fêtes » aux thématiques cochées du bloc de la page ; (C) masquer la section quand elle est vide (évolution du plugin Agenda).
+- Fiches événement et lieu : leur titre est resté à 38,5 px et la photo de l'événement est toujours affichée. À aligner sur les articles (titre à 27 px) si Ju le souhaite.
 - Candidature spontanée : adresse du service des ressources humaines à obtenir de la mairie (adresse fictive `recrutement@example.org` dans le bloc de la page Villefontaine recrute) ; décider qui, à la mairie, peut lire les candidatures (aujourd'hui tous les comptes qui voient « Messages reçus », agents de communication compris).
 - Document du projet Claude à resynchroniser avec ce fichier après chaque lot.
 - Services publics : la mairie pense que les contenus sont faux. Lui faire valider ou corriger les 4 sous-pages (voir l'origine des contenus dans « Simplification demandée par la mairie ») ; à défaut, ne garder que le lien vers le site officiel de chaque organisme.
