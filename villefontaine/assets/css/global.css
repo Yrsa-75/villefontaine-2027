@@ -198,6 +198,12 @@ ul.is-style-coches li::before { content: ""; position: absolute; left: 0; top: .
 .vf-article__meta a { font-weight: 700; }
 .vf-article__image img { width: 100%; height: auto; max-height: 560px; object-fit: cover; border-radius: calc(var(--rayon) + 8px); margin-top: 28px; }
 .vf-article__corps { max-width: 760px; padding-top: 40px; }
+/* Article d'actualité (templates/single.html, classe vf-actualite). La photo de couverture sert à la tuile des listes
+   et de l'accueil : elle n'est pas répétée dans l'article. Titre réduit de 30 % (38,5 → 27 px) ; plancher à 22 px
+   pour qu'il reste plus grand que les titres de niveau 2 du texte (21 px sur téléphone). Sans photo entre l'en-tête
+   et le texte, l'espace au-dessus du texte est resserré. Les fiches événement et lieu ne sont pas concernées. */
+.vf-actualite .vf-article__tete h1 { font-size: clamp(22px, 2.24vw, 27px); }
+.vf-actualite .vf-article__corps { padding-top: 16px; }
 
 /* Listes d'articles (archives, recherche) */
 .vf-liste { padding-top: 40px; }
