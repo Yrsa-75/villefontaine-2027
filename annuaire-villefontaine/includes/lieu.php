@@ -22,6 +22,11 @@ function vf_annuaire_couleurs() {
 		'#7A4E9C' => 'Violet',
 		'#A3305F' => 'Framboise',
 		'#2F6B4F' => 'Vert sapin',
+		// Ajoutées le 10/12/2026 : le tableau des lieux de la mairie compte 10 catégories, il en fallait plus de 8.
+		'#C0282D' => 'Rouge',
+		'#1B6FB5' => 'Bleu azur',
+		'#6B4A2B' => 'Marron',
+		'#4A5560' => 'Ardoise',
 	);
 }
 

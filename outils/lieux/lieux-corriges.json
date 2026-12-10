@@ -1,0 +1,1174 @@
+{
+ "lieux": [
+  {
+   "ligne": 1,
+   "nom": "Crèche La Pinède",
+   "adresse": "3, esplanade de la Pinède Servenoble",
+   "latitude": 45.608375,
+   "longitude": 5.151921,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Petite enfance",
+   "sous_categorie": "Crèche"
+  },
+  {
+   "ligne": 2,
+   "nom": "Crèche Le Mas de la Raz",
+   "adresse": "30, rue Jean Moulin",
+   "latitude": 45.62,
+   "longitude": 5.136107,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Petite enfance",
+   "sous_categorie": "Crèche"
+  },
+  {
+   "ligne": 3,
+   "nom": "Crèche Les Fougères",
+   "adresse": "Place de l'Europe",
+   "latitude": 45.602386,
+   "longitude": 5.171777,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Petite enfance",
+   "sous_categorie": "Crèche"
+  },
+  {
+   "ligne": 4,
+   "nom": "Crèche Saint-Bonnet",
+   "adresse": "18 square des Charpennes",
+   "latitude": 45.609392,
+   "longitude": 5.158348,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Petite enfance",
+   "sous_categorie": "Crèche"
+  },
+  {
+   "ligne": 5,
+   "nom": "Crèche Servenoble",
+   "adresse": "1, rue Pasteur",
+   "latitude": 45.606242,
+   "longitude": 5.147758,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Petite enfance",
+   "sous_categorie": "Crèche"
+  },
+  {
+   "ligne": 6,
+   "nom": "Christophe Colomb : accueil de loisirs",
+   "adresse": "Chaussée des Cépées - quartier des Fougères",
+   "latitude": 45.600215,
+   "longitude": 5.182618,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Petite enfance",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 7,
+   "nom": "Colin Maillard : accueil de loisirs",
+   "adresse": "95 place de l'Echiquier",
+   "latitude": 45.606251,
+   "longitude": 5.147947,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Petite enfance",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 8,
+   "nom": "Relais Petite Enfance (RPE) Villefontaine secteur 2",
+   "adresse": "13, allée Mackenzie – Bât D",
+   "latitude": 45.599788,
+   "longitude": 5.182133,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Petite enfance",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 9,
+   "nom": "Relais Petite Enfance (RPE) Villefontaine secteur 1",
+   "adresse": "Centre Simone Signoret, Carré Léon Blum",
+   "latitude": 45.610756,
+   "longitude": 5.158471,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Petite enfance",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 10,
+   "nom": "Cinéma Le Fellini",
+   "adresse": "Rue Serge Mauroit",
+   "latitude": 45.611684,
+   "longitude": 5.154789,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Culture",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 11,
+   "nom": "Médiathèque (CAPI) - Centre Simone Signoret",
+   "adresse": "Centre Simone Signoret",
+   "latitude": 45.610814,
+   "longitude": 5.158296,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Culture",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 12,
+   "nom": "Salle Daniel Balavoine",
+   "adresse": "118 Avenue du Drieve",
+   "latitude": 45.616519,
+   "longitude": 5.145961,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Culture",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 13,
+   "nom": "Théâtre Le Vellein, Scènes de la CAPI",
+   "adresse": "149 Avenue du Drieve",
+   "latitude": 45.617136,
+   "longitude": 5.145733,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Culture",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 14,
+   "nom": "Déchèterie - Saint Quentin Fallavier",
+   "adresse": "Rue de la Pierre Millière",
+   "latitude": 45.63857,
+   "longitude": 5.117982,
+   "ville": "Saint-Quentin-Fallavier",
+   "code_postal": "38070",
+   "categorie": "Déchèteries",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 15,
+   "nom": "Déchèterie - Villefontaine",
+   "adresse": "Le Baron - Impasse du Baron",
+   "latitude": 45.620596,
+   "longitude": 5.155967,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Déchèteries",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 16,
+   "nom": "Cimetière de la Rizolière",
+   "adresse": "Cimetière de la Rizolière",
+   "latitude": 45.602423,
+   "longitude": 5.141154,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Services de la ville",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 17,
+   "nom": "Cimetière du village",
+   "adresse": "Village",
+   "latitude": 45.614061,
+   "longitude": 5.149576,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Services de la ville",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 18,
+   "nom": "École Galilée (Maternelle et Élémentaire)",
+   "adresse": "Impasse Paul Bert - quartier les Roches",
+   "latitude": 45.618877,
+   "longitude": 5.151158,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Groupes scolaires",
+   "sous_categorie": "Enseignement élémentaire"
+  },
+  {
+   "ligne": 19,
+   "nom": "École Jules Ferry (GS 12) (Maternelle et Élémentaire)",
+   "adresse": "Place de l'Europe - quartier des Fougères",
+   "latitude": 45.603036,
+   "longitude": 5.171831,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Groupes scolaires",
+   "sous_categorie": "Enseignement élémentaire"
+  },
+  {
+   "ligne": 20,
+   "nom": "École Le Ruisseau (GS 13) (Maternelle et Élémentaire)",
+   "adresse": "Rue des Eaux Vives - Centre-ville",
+   "latitude": 45.61219,
+   "longitude": 5.160853,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Groupes scolaires",
+   "sous_categorie": "Enseignement élémentaire"
+  },
+  {
+   "ligne": 21,
+   "nom": "École Louis Pasteur (GS 3) (Maternelle et Élémentaire)",
+   "adresse": "Impasse Pasteur - quartier de Servenoble",
+   "latitude": 45.606025,
+   "longitude": 5.147816,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Groupes scolaires",
+   "sous_categorie": "Enseignement élémentaire"
+  },
+  {
+   "ligne": 22,
+   "nom": "École Buisson Rond (GS 10) (Maternelle et Élémentaire)",
+   "adresse": "Rue Jean-Paul Sartre - Centre-ville",
+   "latitude": 45.608951,
+   "longitude": 5.159419,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Groupes scolaires",
+   "sous_categorie": "Enseignement élémentaire"
+  },
+  {
+   "ligne": 23,
+   "nom": "École Christophe Colomb (GS 18) (Élémentaire)",
+   "adresse": "105 Chaussée des Cépées - quartier des Fougères",
+   "latitude": 45.60048,
+   "longitude": 5.183267,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Groupes scolaires",
+   "sous_categorie": "Enseignement élémentaire"
+  },
+  {
+   "ligne": 24,
+   "nom": "École l'Etang (GS 4) (Maternelle et Élémentaire)",
+   "adresse": "39 avenue des Pins - quartier de Servenoble",
+   "latitude": 45.606301,
+   "longitude": 5.150909,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Groupes scolaires",
+   "sous_categorie": "Enseignement élémentaire"
+  },
+  {
+   "ligne": 25,
+   "nom": "École Les Armières (GS 6) (Maternelle et Élémentaire)",
+   "adresse": "Montée Jean Mermoz",
+   "latitude": 45.623718,
+   "longitude": 5.143281,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Groupes scolaires",
+   "sous_categorie": "Enseignement élémentaire"
+  },
+  {
+   "ligne": 26,
+   "nom": "École Mas de la Raz (GS 8) (Maternelle et Élémentaire)",
+   "adresse": "Rue Jean Moulin - cedex 725",
+   "latitude": 45.62057,
+   "longitude": 5.135154,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Groupes scolaires",
+   "sous_categorie": "Enseignement élémentaire"
+  },
+  {
+   "ligne": 27,
+   "nom": "École Les 4 Vents (GS 22) (Maternelle)",
+   "adresse": "800, Chaussée du Parc - quartier des Fougères",
+   "latitude": 45.602182,
+   "longitude": 5.184813,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Groupes scolaires",
+   "sous_categorie": "Enseignement élémentaire"
+  },
+  {
+   "ligne": 28,
+   "nom": "Collège Louis Aragon",
+   "adresse": "Impasse Paul Bert - Les Roches",
+   "latitude": 45.618703,
+   "longitude": 5.149423,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Enseignement et formation",
+   "sous_categorie": "Enseignement secondaire"
+  },
+  {
+   "ligne": 29,
+   "nom": "Collège René Cassin",
+   "adresse": "11, chaussée des Saules Les Fougères",
+   "latitude": 45.602125,
+   "longitude": 5.170374,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Enseignement et formation",
+   "sous_categorie": "Enseignement secondaire"
+  },
+  {
+   "ligne": 30,
+   "nom": "Collège Sonia Delaunay",
+   "adresse": "90, avenue des Pins - Servenoble",
+   "latitude": 45.604237,
+   "longitude": 5.148162,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Enseignement et formation",
+   "sous_categorie": "Enseignement secondaire"
+  },
+  {
+   "ligne": 31,
+   "nom": "Lycée Polyvalent Léonard de Vinci",
+   "adresse": "Boulevard de Villefontaine",
+   "latitude": 45.614413,
+   "longitude": 5.151826,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Enseignement et formation",
+   "sous_categorie": "Enseignement secondaire"
+  },
+  {
+   "ligne": 32,
+   "nom": "CCI NORD ISERE FORMATION - ISFO Nord-Isère - Parc technologique",
+   "adresse": "5, rue Condorcet",
+   "latitude": 45.627452,
+   "longitude": 5.165109,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Enseignement et formation",
+   "sous_categorie": "Enseignement supérieur"
+  },
+  {
+   "ligne": 33,
+   "nom": "Les Compagnons du Devoir et du Tour de France",
+   "adresse": "90 Boulevard de Villefontaine",
+   "latitude": 45.613103,
+   "longitude": 5.152841,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Enseignement et formation",
+   "sous_categorie": "Enseignement supérieur"
+  },
+  {
+   "ligne": 34,
+   "nom": "Les Grands Ateliers",
+   "adresse": "96 Boulevard de Villefontaine",
+   "latitude": 45.614413,
+   "longitude": 5.151826,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Enseignement et formation",
+   "sous_categorie": "Enseignement supérieur"
+  },
+  {
+   "ligne": 35,
+   "nom": "Lycée Léonard de Vinci - section BTS audiovisuel",
+   "adresse": "Boulevard de Villefontaine - BP 30",
+   "latitude": 45.608953,
+   "longitude": 5.155284,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Enseignement et formation",
+   "sous_categorie": "Enseignement supérieur"
+  },
+  {
+   "ligne": 36,
+   "nom": "Lycée Léonard de Vinci - section BTS design",
+   "adresse": "Boulevard de Villefontaine - BP 29",
+   "latitude": 45.608953,
+   "longitude": 5.155284,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Enseignement et formation",
+   "sous_categorie": "Enseignement supérieur"
+  },
+  {
+   "ligne": 37,
+   "nom": "Gymnase Alain Colas",
+   "adresse": "65, rue du Midi - les Roches",
+   "latitude": 45.618189,
+   "longitude": 5.15174,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Gymnase"
+  },
+  {
+   "ligne": 38,
+   "nom": "Gymnase Bernard Jeu",
+   "adresse": "1, avenue des Pins - Centre-ville",
+   "latitude": 45.606487,
+   "longitude": 5.155056,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Gymnase"
+  },
+  {
+   "ligne": 39,
+   "nom": "Gymnase Didier Pironi",
+   "adresse": "Chaussée des Escoffiers - les Fougères",
+   "latitude": 45.601201,
+   "longitude": 5.170213,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Gymnase"
+  },
+  {
+   "ligne": 40,
+   "nom": "Gymnase Jacques Anquetil",
+   "adresse": "90, avenue des Pins - Servenoble",
+   "latitude": 45.60403,
+   "longitude": 5.146859,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Gymnase"
+  },
+  {
+   "ligne": 41,
+   "nom": "Piscine (CAPI)",
+   "adresse": "1 Rue de Kahl Am Main - Centre-ville",
+   "latitude": 45.613683,
+   "longitude": 5.156606,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Piscine"
+  },
+  {
+   "ligne": 42,
+   "nom": "City stade Chabal Servenoble",
+   "adresse": "La pinède",
+   "latitude": 45.608661,
+   "longitude": 5.154256,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Stades"
+  },
+  {
+   "ligne": 43,
+   "nom": "City stade Les Fougères",
+   "adresse": "Place de l'Europe",
+   "latitude": 45.602663,
+   "longitude": 5.172138,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Stades"
+  },
+  {
+   "ligne": 44,
+   "nom": "City stade Les Roches",
+   "adresse": "Impasse Lachaud",
+   "latitude": 45.617572,
+   "longitude": 5.154622,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Stades"
+  },
+  {
+   "ligne": 45,
+   "nom": "City stade Les Roches - Les Armières",
+   "adresse": "",
+   "latitude": 45.623992,
+   "longitude": 5.142133,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Stades"
+  },
+  {
+   "ligne": 46,
+   "nom": "City stade Les Roches - Etourneaux",
+   "adresse": "",
+   "latitude": 45.621049,
+   "longitude": 5.150386,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Stades"
+  },
+  {
+   "ligne": 47,
+   "nom": "City stade Mas de la Raz",
+   "adresse": "",
+   "latitude": 45.620456,
+   "longitude": 5.138695,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Stades"
+  },
+  {
+   "ligne": 48,
+   "nom": "City stade St Bonnet",
+   "adresse": "1 rue Kahl Am Main",
+   "latitude": 45.613683,
+   "longitude": 5.156606,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Stades"
+  },
+  {
+   "ligne": 49,
+   "nom": "Stade Georges Carpentier",
+   "adresse": "Les Roches (accès libre)",
+   "latitude": 45.616048,
+   "longitude": 5.150174,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Stades"
+  },
+  {
+   "ligne": 50,
+   "nom": "Stade de la Prairie",
+   "adresse": "Route de Vaulx-Milieu",
+   "latitude": 45.605262,
+   "longitude": 5.163402,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Stades"
+  },
+  {
+   "ligne": 51,
+   "nom": "Stade Lionel Terray",
+   "adresse": "Servenoble (accès libre)",
+   "latitude": 45.60506,
+   "longitude": 5.146853,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Stades"
+  },
+  {
+   "ligne": 52,
+   "nom": "Espace sportif Perredière",
+   "adresse": "Quartier du Mas de la Raz (accès libre)",
+   "latitude": 45.621634,
+   "longitude": 5.140067,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Équipements sportifs",
+   "sous_categorie": "Parc et sports plein air"
+  },
+  {
+   "ligne": 53,
+   "nom": "Parc du Vellein",
+   "adresse": "",
+   "latitude": 45.617122,
+   "longitude": 5.145979,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Espaces naturels",
+   "sous_categorie": "Parc et sports plein air"
+  },
+  {
+   "ligne": 54,
+   "nom": "Bureau Info Jeunes",
+   "adresse": "90, avenue de La Verpillière",
+   "latitude": 45.617047,
+   "longitude": 5.152306,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Services de la ville",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 55,
+   "nom": "Domaine de la Terre",
+   "adresse": "41-42 rue François Cointereaux",
+   "latitude": 45.603987,
+   "longitude": 5.173077,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Patrimoine architectural",
+   "sous_categorie": "Domaine de la Terre"
+  },
+  {
+   "ligne": 56,
+   "nom": "Pavillon des 4 vents",
+   "adresse": "1 Allée des Vergers",
+   "latitude": 45.606877,
+   "longitude": 5.179987,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Patrimoine architectural",
+   "sous_categorie": "Pavillon des 4 vents"
+  },
+  {
+   "ligne": 57,
+   "nom": "Jardin collectif de Vaugelas",
+   "adresse": "Étang de Vaugelas",
+   "latitude": 45.603446,
+   "longitude": 5.154096,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Services de la ville",
+   "sous_categorie": "Jardin solidaire"
+  },
+  {
+   "ligne": 58,
+   "nom": "Le Phare (au service des Villards de + 60 ans)",
+   "adresse": "39 Rue Jean-Paul Sartre",
+   "latitude": 45.609178,
+   "longitude": 5.159911,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Services de la ville",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 59,
+   "nom": "Maison de la Justice et du Droit (MJD)",
+   "adresse": "14 place du 11 novembre 1918",
+   "latitude": 45.613029,
+   "longitude": 5.148078,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Services de la ville",
+   "sous_categorie": "Maison de la justice et du droit"
+  },
+  {
+   "ligne": 60,
+   "nom": "Maison pour tous Denise Tronchet",
+   "adresse": "3, rue Pasteur",
+   "latitude": 45.606386,
+   "longitude": 5.147722,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Services de la ville",
+   "sous_categorie": "Maison pour tous"
+  },
+  {
+   "ligne": 61,
+   "nom": "Maison pour tous Florence Arthaud",
+   "adresse": "601, chaussée des Escoffiers",
+   "latitude": 45.601853,
+   "longitude": 5.169094,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Services de la ville",
+   "sous_categorie": "Maison pour tous"
+  },
+  {
+   "ligne": 62,
+   "nom": "Maison pour tous Louise Michel",
+   "adresse": "Impasse Jacques Brel",
+   "latitude": 45.618919,
+   "longitude": 5.138329,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Services de la ville",
+   "sous_categorie": "Maison pour tous"
+  },
+  {
+   "ligne": 63,
+   "nom": "Maison pour tous Abdellatif Loukili",
+   "adresse": "Place Nelson Mandela",
+   "latitude": 45.618029,
+   "longitude": 5.150879,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Services de la ville",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 64,
+   "nom": "Police municipale et service des objets trouvés",
+   "adresse": "15, rue Serge Mauroit",
+   "latitude": 45.611734,
+   "longitude": 5.156011,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Services de la ville",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 65,
+   "nom": "CCAS - Centre communal d'action sociale",
+   "adresse": "56 Rue du Midi",
+   "latitude": 45.618855,
+   "longitude": 5.148021,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Services de la ville",
+   "sous_categorie": "CCAS"
+  },
+  {
+   "ligne": 66,
+   "nom": "Bibliothèque municipale des Roches",
+   "adresse": "Galerie des Roches",
+   "latitude": 45.618119,
+   "longitude": 5.150834,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Services de la ville",
+   "sous_categorie": "Bibliothèque"
+  },
+  {
+   "ligne": 67,
+   "nom": "Parking relais The Village",
+   "adresse": "RD 36, La Prairie",
+   "latitude": 45.624396,
+   "longitude": 5.161912,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Parkings",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 68,
+   "nom": "Parking relais Stade de la Prairie",
+   "adresse": "Stade de la prairie",
+   "latitude": 45.605285,
+   "longitude": 5.163849,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Parkings",
+   "sous_categorie": ""
+  },
+  {
+   "ligne": 69,
+   "nom": "Parking République",
+   "adresse": "",
+   "latitude": null,
+   "longitude": null,
+   "ville": "Villefontaine",
+   "code_postal": "38090",
+   "categorie": "Parkings",
+   "sous_categorie": ""
+  }
+ ],
+ "journal": [
+  {
+   "ligne": 3,
+   "champ": "nom",
+   "avant": "Crèche \" Les Fougères \"",
+   "apres": "Crèche Les Fougères"
+  },
+  {
+   "ligne": 3,
+   "champ": "adresse",
+   "avant": "Place de l'Europe, 38090 Villefontaine, France",
+   "apres": "Place de l'Europe"
+  },
+  {
+   "ligne": 4,
+   "champ": "nom",
+   "avant": "Crèche \"Saint-Bonnet\"",
+   "apres": "Crèche Saint-Bonnet"
+  },
+  {
+   "ligne": 4,
+   "champ": "adresse",
+   "avant": "18 Sq. des Charpennes, Villefontaine, France",
+   "apres": "18 square des Charpennes"
+  },
+  {
+   "ligne": 5,
+   "champ": "nom",
+   "avant": "Crèche \"Servenoble\"",
+   "apres": "Crèche Servenoble"
+  },
+  {
+   "ligne": 8,
+   "champ": "adresse",
+   "avant": "13, allée Mackenzie â€“ BÃ¢t D",
+   "apres": "13, allée Mackenzie – Bât D"
+  },
+  {
+   "ligne": 9,
+   "champ": "nom",
+   "avant": "Relais Petite Enfance (REP) Villefontaine Secteur 1",
+   "apres": "Relais Petite Enfance (RPE) Villefontaine secteur 1"
+  },
+  {
+   "ligne": 9,
+   "champ": "adresse",
+   "avant": "Centre Simone Signoret, Carré Léon Blum, Villefontaine, France",
+   "apres": "Centre Simone Signoret, Carré Léon Blum"
+  },
+  {
+   "ligne": 12,
+   "champ": "adresse",
+   "avant": "118 Avenue du Drieve, Villefontaine, France",
+   "apres": "118 Avenue du Drieve"
+  },
+  {
+   "ligne": 13,
+   "champ": "nom",
+   "avant": "Theatre Le Vellein, Scènes de la CAPI ",
+   "apres": "Théâtre Le Vellein, Scènes de la CAPI"
+  },
+  {
+   "ligne": 13,
+   "champ": "adresse",
+   "avant": "149 Avenue du Drieve, Villefontaine, France",
+   "apres": "149 Avenue du Drieve"
+  },
+  {
+   "ligne": 14,
+   "champ": "nom",
+   "avant": "Décheterie - Saint Quentin Fallavier",
+   "apres": "Déchèterie - Saint Quentin Fallavier"
+  },
+  {
+   "ligne": 14,
+   "champ": "catégorie",
+   "avant": "Décheterie",
+   "apres": "Déchèterie"
+  },
+  {
+   "ligne": 15,
+   "champ": "nom",
+   "avant": "Décheterie - Villefontaine",
+   "apres": "Déchèterie - Villefontaine"
+  },
+  {
+   "ligne": 15,
+   "champ": "catégorie",
+   "avant": "Décheterie",
+   "apres": "Déchèterie"
+  },
+  {
+   "ligne": 16,
+   "champ": "nom",
+   "avant": "Cimetière de la rizolière",
+   "apres": "Cimetière de la Rizolière"
+  },
+  {
+   "ligne": 18,
+   "champ": "nom",
+   "avant": "Ecole Galilée (Maternelle et Elémentaire)",
+   "apres": "École Galilée (Maternelle et Élémentaire)"
+  },
+  {
+   "ligne": 19,
+   "champ": "nom",
+   "avant": "Ecole Jules Ferry (GS 12) (Maternelle et Elémentaire)",
+   "apres": "École Jules Ferry (GS 12) (Maternelle et Élémentaire)"
+  },
+  {
+   "ligne": 19,
+   "champ": "adresse",
+   "avant": "Place de lâ€™Europe - quartier des Fougères",
+   "apres": "Place de l'Europe - quartier des Fougères"
+  },
+  {
+   "ligne": 20,
+   "champ": "nom",
+   "avant": "Ecole Le Ruisseau (GS 13) (Maternelle et Elémentaire)",
+   "apres": "École Le Ruisseau (GS 13) (Maternelle et Élémentaire)"
+  },
+  {
+   "ligne": 21,
+   "champ": "nom",
+   "avant": "Ecole Louis Pasteur (GS 3) (Maternelle et Elémentaire)",
+   "apres": "École Louis Pasteur (GS 3) (Maternelle et Élémentaire)"
+  },
+  {
+   "ligne": 22,
+   "champ": "nom",
+   "avant": "Ecole Buisson Rond (GS 10) (Maternelle et Elémentaire)",
+   "apres": "École Buisson Rond (GS 10) (Maternelle et Élémentaire)"
+  },
+  {
+   "ligne": 23,
+   "champ": "nom",
+   "avant": "Ecole Christophe Colomb (GS 18) (Elémentaire)",
+   "apres": "École Christophe Colomb (GS 18) (Élémentaire)"
+  },
+  {
+   "ligne": 24,
+   "champ": "nom",
+   "avant": "Ecole l'Etang (GS 4) (Maternelle et Elémentaire)",
+   "apres": "École l'Etang (GS 4) (Maternelle et Élémentaire)"
+  },
+  {
+   "ligne": 25,
+   "champ": "nom",
+   "avant": "Ecole Les Armières (GS 6) (Maternelle et Elémentaire)",
+   "apres": "École Les Armières (GS 6) (Maternelle et Élémentaire)"
+  },
+  {
+   "ligne": 26,
+   "champ": "nom",
+   "avant": "Ecole Maz de la Raz (GS 8) (Maternelle et Elémentaire)",
+   "apres": "École Mas de la Raz (GS 8) (Maternelle et Élémentaire)"
+  },
+  {
+   "ligne": 27,
+   "champ": "nom",
+   "avant": "Ecole Les 4 Vents (GS 22) (Maternelle)",
+   "apres": "École Les 4 Vents (GS 22) (Maternelle)"
+  },
+  {
+   "ligne": 37,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 38,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 39,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 40,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 41,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 42,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 43,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 44,
+   "champ": "nom",
+   "avant": "City stade Les Roches ",
+   "apres": "City stade Les Roches"
+  },
+  {
+   "ligne": 44,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 45,
+   "champ": "nom",
+   "avant": "City stade Les Roches  - Les Armières",
+   "apres": "City stade Les Roches - Les Armières"
+  },
+  {
+   "ligne": 45,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 46,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 47,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 48,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 49,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 50,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 51,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 52,
+   "champ": "catégorie",
+   "avant": "Equipements sportifs",
+   "apres": "Équipements sportifs"
+  },
+  {
+   "ligne": 55,
+   "champ": "adresse",
+   "avant": "41-42 Rue FranÃ§ois Cointrereau",
+   "apres": "41-42 Rue François Cointrereau"
+  },
+  {
+   "ligne": 57,
+   "champ": "adresse",
+   "avant": "Ã‰tang de Vaugelas, Villefontaine, France",
+   "apres": "Étang de Vaugelas"
+  },
+  {
+   "ligne": 58,
+   "champ": "nom",
+   "avant": "LE PHARE (au service des Villards de + 60 ans)",
+   "apres": "Le Phare (au service des Villards de + 60 ans)"
+  },
+  {
+   "ligne": 58,
+   "champ": "adresse",
+   "avant": "39 Rue Jean-Paul Sartre, Villefontaine, France",
+   "apres": "39 Rue Jean-Paul Sartre"
+  },
+  {
+   "ligne": 62,
+   "champ": "adresse",
+   "avant": "Impasse Jacques Brel, Villefontaine, France",
+   "apres": "Impasse Jacques Brel"
+  },
+  {
+   "ligne": 63,
+   "champ": "adresse",
+   "avant": "Place Nelson Mandela, Villefontaine, France",
+   "apres": "Place Nelson Mandela"
+  },
+  {
+   "ligne": 65,
+   "champ": "adresse",
+   "avant": "56 Rue du Midi, Villefontaine, France",
+   "apres": "56 Rue du Midi"
+  },
+  {
+   "ligne": 66,
+   "champ": "latitude",
+   "avant": "45.610974,",
+   "apres": 45.610974
+  },
+  {
+   "ligne": 67,
+   "champ": "catégorie",
+   "avant": "Parking ",
+   "apres": "Parking"
+  },
+  {
+   "ligne": 67,
+   "champ": "latitude",
+   "avant": "45.624396,",
+   "apres": 45.624396
+  },
+  {
+   "ligne": 68,
+   "champ": "nom",
+   "avant": "Parking relais stade de la prairie",
+   "apres": "Parking relais Stade de la Prairie"
+  },
+  {
+   "ligne": 68,
+   "champ": "catégorie",
+   "avant": "Parking ",
+   "apres": "Parking"
+  },
+  {
+   "ligne": 68,
+   "champ": "latitude",
+   "avant": "45.605285,",
+   "apres": 45.605285
+  },
+  {
+   "ligne": 69,
+   "champ": "nom",
+   "avant": "Parking République ",
+   "apres": "Parking République"
+  },
+  {
+   "ligne": 69,
+   "champ": "catégorie",
+   "avant": "Parking ",
+   "apres": "Parking"
+  },
+  {
+   "ligne": 14,
+   "champ": "ville",
+   "avant": "Villefontaine",
+   "apres": "Saint-Quentin-Fallavier",
+   "source": "position située à Saint-Quentin-Fallavier (base nationale des adresses)"
+  },
+  {
+   "ligne": 14,
+   "champ": "code_postal",
+   "avant": "38090",
+   "apres": "38070",
+   "source": "idem"
+  },
+  {
+   "ligne": 14,
+   "champ": "adresse",
+   "avant": "Rue de la Pierre Miliaire",
+   "apres": "Rue de la Pierre Millière",
+   "source": "orthographe de la base nationale des adresses"
+  },
+  {
+   "ligne": 44,
+   "champ": "adresse",
+   "avant": "Impasse Lachaux",
+   "apres": "Impasse Lachaud",
+   "source": "orthographe de la base nationale des adresses"
+  },
+  {
+   "ligne": 55,
+   "champ": "adresse",
+   "avant": "41-42 Rue François Cointrereau",
+   "apres": "41-42 rue François Cointereaux",
+   "source": "orthographe de la base nationale des adresses"
+  },
+  {
+   "ligne": 66,
+   "champ": "latitude",
+   "avant": 45.610974,
+   "apres": 45.618119,
+   "source": "page Médiathèque du site : place Nelson Mandela (le point du tableau était en centre-ville)"
+  },
+  {
+   "ligne": 66,
+   "champ": "longitude",
+   "avant": 5.156228,
+   "apres": 5.150834,
+   "source": "idem"
+  }
+ ]
+}

@@ -208,6 +208,12 @@ def pages_jumelage():
 # plusieurs services : ils ont chacun leur carte). Retirés de la page : la partie « Contacter la mairie » (ses
 # informations sont dans la première carte), le visuel de l'hôtel de ville rénové, la carte des services et la phrase
 # d'attente de l'organigramme.
+# Adresses complétées le 10/12/2026 (demande de Ju) à partir du tableau des lieux fourni par la mairie
+# (« POI 2027 Carte web ») : Info jeunes, CCAS, MJD et les trois maisons pour tous. La coordinatrice sociale reprend
+# l'adresse déjà publiée sur la page Police municipale et gendarmerie. Le Phare : l'adresse des accordéons du site
+# actuel (15 F impasse Ambroise Croizat) est remplacée par celle du tableau et de la page Le Phare
+# (39 rue Jean-Paul Sartre), à faire confirmer par la mairie. Sans adresse trouvée : État civil, Éducation,
+# Urbanisme, Vie sportive et culturelle, Économie.
 COURRIEL_MAIRIE = 'contact.habitants@mairie-villefontaine.fr'
 RDV = 'Ouvert au public sur rendez-vous.'
 SERVICES_MUNICIPAUX = [
@@ -220,21 +226,22 @@ SERVICES_MUNICIPAUX = [
     dict(titre='Urbanisme', texte=RDV, tel='04 74 96 70 20'),
     # Sur le site actuel, l'adresse affichée (info-jeunes@) et l'adresse du lien (bureau.information.jeunesse@) diffèrent :
     # c'est l'adresse affichée qui est reprise, à faire confirmer par la mairie.
-    dict(titre='Info jeunes Villefontaine', courriel='info-jeunes@mairie-villefontaine.fr',
+    dict(titre='Info jeunes Villefontaine', adresse='90 avenue de la Verpillière', courriel='info-jeunes@mairie-villefontaine.fr',
          horaires='Lundi : 13 h 30 à 17 h 30\nMercredi : 9 h à 12 h et 13 h 30 à 17 h 30\nVendredi : 13 h 30 à 17 h 30'),
-    dict(titre='Centre communal d’action sociale (CCAS)', tel='04 74 96 70 35',
+    dict(titre='Centre communal d’action sociale (CCAS)', adresse='56 rue du Midi', tel='04 74 96 70 35',
          horaires='Du mardi au vendredi : 9 h à 12 h 30 et 13 h 30 à 17 h\nFermé au public le lundi'),
     dict(titre='Centre technique municipal (CTM)', adresse='9 rue Benoît Frachon', tel='04 74 96 02 18',
          courriel='accueil.ctm@mairie-villefontaine.fr', horaires='Du lundi au vendredi : 8 h 30 à 12 h'),
-    dict(titre='Coordinatrice sociale en gendarmerie', texte='Pour toute problématique sociale en lien avec la gendarmerie.', tel='06 16 14 16 06',
+    dict(titre='Coordinatrice sociale en gendarmerie', texte='Pour toute problématique sociale en lien avec la gendarmerie.',
+         adresse='7 rue Montgolfier', tel='06 16 14 16 06',
          horaires='Lundi, mardi, jeudi et vendredi : 9 h à 12 h et 14 h à 17 h 30\nMercredi : 9 h à 12 h'),
     dict(titre='Vie sportive et culturelle', courriel='associationsportculture@mairie-villefontaine.fr'),
     dict(titre='Économie', texte='Commerces, marchés, entreprises.', courriel='deveco@mairie-villefontaine.fr'),
-    dict(titre='Le Phare', texte='Au service des Villards de plus de 60 ans.', adresse='15 F impasse Ambroise Croizat', tel='04 74 96 58 61'),
-    dict(titre='Maison de la justice et du droit (MJD)', tel='04 74 96 94 67', courriel='mjd@mairie-villefontaine.fr'),
-    dict(titre='Maison pour tous Denise Tronchet', texte='Servenoble et Saint-Bonnet.', courriel='mpt.tronchet@mairie-villefontaine.fr'),
-    dict(titre='Maison pour tous Abdellatif Loukili', texte='Les Roches.', courriel='mpt.loukili@mairie-villefontaine.fr'),
-    dict(titre='Maison pour tous Florence Arthaud', texte='Les Fougères.', courriel='mpt.arthaud@mairie-villefontaine.fr'),
+    dict(titre='Le Phare', texte='Au service des Villards de plus de 60 ans.', adresse='39 rue Jean-Paul Sartre', tel='04 74 96 58 61'),
+    dict(titre='Maison de la justice et du droit (MJD)', adresse='14 place du 11 Novembre 1918', tel='04 74 96 94 67', courriel='mjd@mairie-villefontaine.fr'),
+    dict(titre='Maison pour tous Denise Tronchet', texte='Servenoble et Saint-Bonnet.', adresse='3 rue Pasteur', courriel='mpt.tronchet@mairie-villefontaine.fr'),
+    dict(titre='Maison pour tous Abdellatif Loukili', texte='Les Roches.', adresse='Place Nelson Mandela', courriel='mpt.loukili@mairie-villefontaine.fr'),
+    dict(titre='Maison pour tous Florence Arthaud', texte='Les Fougères.', adresse='601 chaussée des Escoffiers', courriel='mpt.arthaud@mairie-villefontaine.fr'),
     dict(titre='Police municipale', texte='Urgences : composez le 17.', adresse='15 rue Serge Mauroit', tel='04 74 96 66 15',
          horaires='Accueil téléphonique et physique\nDu lundi au vendredi : 9 h à 12 h et 13 h à 16 h'),
 ]
