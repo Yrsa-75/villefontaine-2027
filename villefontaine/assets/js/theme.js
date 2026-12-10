@@ -28,9 +28,12 @@
   if ('IntersectionObserver' in window && !reduit) {
     var obs = new IntersectionObserver(function (entrees) {
       entrees.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('est-visible'); obs.unobserve(en.target); }
+        // Un bloc plus haut que l'écran (longue liste, grande carte) ne peut jamais montrer 8 % de sa surface :
+        // il apparaît dès qu'il entre dans l'écran. Les autres attendent d'être visibles à 8 %, comme avant.
+        var geant = en.boundingClientRect.height > window.innerHeight;
+        if (en.isIntersecting && (geant || en.intersectionRatio >= 0.08)) { en.target.classList.add('est-visible'); obs.unobserve(en.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: [0, 0.08] });
     aAnimer.forEach(function (el) { obs.observe(el); });
   } else {
     aAnimer.forEach(function (el) { el.classList.add('est-visible'); });

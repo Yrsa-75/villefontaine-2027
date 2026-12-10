@@ -45,6 +45,9 @@
 .liste-lieux { margin: 0 0 24px; }
 .liste-lieux summary { cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .liste-lieux ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+/* Plusieurs dizaines de lieux : la liste défile dans sa colonne au lieu d'allonger tout le bloc (sinon la carte
+   s'étire sur plusieurs écrans de haut). La marge intérieure laisse la place au contour de focus des boutons. */
+.liste-lieux ul { max-height: 420px; overflow-y: auto; padding: 3px 8px 3px 3px; scrollbar-color: rgba(255, 255, 255, .55) transparent; }
 .liste-lieux li[hidden] { display: none; }
 .liste-lieux button { width: 100%; display: flex; align-items: flex-start; gap: 10px; text-align: left; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); border-radius: 12px; padding: 10px 12px; color: inherit; font: inherit; cursor: pointer; }
 .liste-lieux button:hover { background: rgba(255, 255, 255, .16); }
