@@ -1,0 +1,19 @@
+<!doctype html><html class="js" lang="fr"><head><meta charset="utf-8"><title>Essai apparition</title>
+<style>
+body{margin:0;font-family:sans-serif}
+.js .apparition{opacity:0;transform:translateY(28px);transition:opacity .2s,transform .2s}
+.js .apparition.est-visible{opacity:1;transform:none}
+.bloc{margin:40px 20px;background:#cde}
+.rang{display:flex;gap:10px;overflow-x:auto}.rang>div{flex:0 0 60%;height:300px;background:#dcb}
+</style></head><body><main>
+<div id="haut" class="bloc apparition" style="height:200px">en haut de page</div>
+<div style="height:900px"></div>
+<div id="moyen" class="bloc apparition" style="height:500px">bloc normal</div>
+<div style="height:600px"></div>
+<div id="geant" class="bloc apparition" style="height:7600px">bloc plus haut que l'écran</div>
+<div style="height:500px"></div>
+<div class="rang"><div id="c1" class="apparition">carte 1</div><div id="c2" class="apparition">carte 2</div><div id="c3" class="apparition">carte 3 (hors écran à droite)</div></div>
+<div style="height:700px"></div>
+<div id="petit" class="bloc apparition" style="height:40px">petit bloc tout en bas</div>
+<div id="cache" class="apparition" style="display:none">masqué</div>
+</main><script src="theme.js"></script></body></html>
