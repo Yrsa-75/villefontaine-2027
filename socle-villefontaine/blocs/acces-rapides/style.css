@@ -11,6 +11,10 @@
 /* Sous le grand visuel d’accueil : les tuiles le chevauchent */
 .immersif + .clic-verre { margin-top: -112px; }
 .clic-verre ul { list-style: none; margin: 0; padding: 14px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; border-radius: 28px; background: rgba(255, 255, 255, .78); border: 1px solid var(--verre-bord); backdrop-filter: saturate(170%) blur(22px); -webkit-backdrop-filter: saturate(170%) blur(22px); box-shadow: 0 30px 60px rgba(7, 30, 36, .22), inset 0 1px 0 rgba(255, 255, 255, .8); }
+/* Grand écran : une seule rangée, autant de colonnes que de tuiles (1 à 8), pour qu'elle reste pleine quand on en retire une. */
+@media (min-width: 1181px) {
+  .clic-verre ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
 .clic-verre li { perspective: 700px; }
 .clic-verre a { position: relative; height: 100%; min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 18px 8px; border-radius: 20px; text-decoration: none; color: var(--encre); font-weight: 700; font-size: 13px; line-height: 1.25; text-align: center; background: rgba(255, 255, 255, .7); transform-style: preserve-3d; transition: transform .25s var(--ease), box-shadow .35s var(--ease), background .3s; }
 .clic-verre a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: linear-gradient(140deg, var(--lueur-vert), transparent 40%, transparent 60%, var(--lueur-bleu)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s; }
@@ -34,7 +38,15 @@
   .clic-verre ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+/* Tablette, 4 tuiles par rangée : les tuiles d'une dernière rangée incomplète se partagent toute la largeur. */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .clic-verre li:last-child:nth-child(4n+1) { grid-column: span 4; }
+  .clic-verre li:nth-last-child(2):nth-child(4n+1), .clic-verre li:last-child:nth-child(4n+2), .clic-verre li:last-child:nth-child(4n+3) { grid-column: span 2; }
+}
+
 @media (max-width: 760px) {
+  /* Téléphone, 2 tuiles par rangée : une dernière tuile seule prend toute la largeur. */
+  .clic-verre li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .clic { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .clic a { min-height: 130px; }
   .immersif + .clic-verre { margin-top: -96px; }

@@ -1092,7 +1092,12 @@ def r_logement(p):
 
 RETOUCHES['logement'] = r_logement
 # Ancienne adresse de la page Info ENEDIS : à renvoyer vers la page Logement et habitat (table écrite par l'étape « finaliser »).
-REDIRECTIONS_AJOUTEES = {'/info-enedis/': 'logement'}
+REDIRECTIONS_AJOUTEES = {
+    '/info-enedis/': 'logement',
+    # Actualités saisies par la mairie sur la préprod (17/12/2026) : leur adresse sur l'ancien site renvoie vers elles.
+    '/voeux-a-la-population/': '/actualites/voeux-a-la-population/',
+    '/chantiers-jeunes/': '/actualites/chantiers-jeunes/',
+}
 
 
 def retoucher(pages):
