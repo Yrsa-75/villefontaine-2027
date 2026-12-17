@@ -31,13 +31,13 @@ Ju annonce la bascule pour le 18/12 : la préprod devient le site en ligne. Deux
 - Redirections : 365 en place. Ajoutées : /info-enedis/ (en attente depuis le 03/12), les anciennes adresses des 2 actualités et des 5 événements créés, /voeux-a-la-population/ et /chantiers-jeunes/.
 - Aucun autre contenu n'a été touché (dates de modification contrôlées avant et après).
 
-### Décisions de Ju du 17/12 qui restent à appliquer
-Elles n'ont pas pu être appliquées le 17/12 : l'extension Chrome, puis l'ordinateur de Ju, se sont déconnectés avant. **À faire avant la bascule**, dans Articles > Modification rapide, ou par Claude dès que Chrome est reconnecté :
-1. « Cérémonie des vœux à la population » (n° 169) : identifiant d'adresse `voeux-a-la-population`, date 27/11/2026 à 09:16, et texte du site en ligne (l'article n'a aucun texte). Titre, visuel et « À la une » de Marie inchangés.
-2. « Chantiers jeunes : vacances d'hiver février 2027 » (n° 851) : identifiant `chantiers-jeunes`, date 02/12/2026 à 11:54. Texte et visuel inchangés. Elle reviendra en 3e position sur l'accueil (elle est datée du 8 septembre, donc hors des 6 actualités affichées).
-3. « Mouvement de grève » (n° 167) et « Echangez astuces de jardinage et boutures ! » (n° 170), dépubliées sur le site en ligne : à passer en brouillon.
+### Décisions de Ju du 17/12, appliquées le soir même
+Appliquées par Claude le 17/12 vers 21 h 15, une fois Chrome reconnecté (l'extension, puis l'ordinateur de Ju, s'étaient déconnectés dans l'après-midi). Les quatre articles ont été relus juste avant : personne n'y avait touché entre-temps.
+1. « Cérémonie des vœux à la population » (n° 169) : identifiant d'adresse `voeux-a-la-population`, date 27/11/2026 à 09:16, et les trois phrases du site en ligne ajoutées (l'article était vide). Titre, visuel et « À la une » de Marie inchangés. L'article ne dit ni la date ni le lieu de la cérémonie (sur le site en ligne, c'est le visuel placé dans le texte qui les donne) : ils sont sur la fiche de l'agenda. Une ligne à ajouter, si la mairie le souhaite.
+2. « Chantiers jeunes : vacances d'hiver février 2027 » (n° 851) : identifiant `chantiers-jeunes`, date 02/12/2026 à 11:54. Texte et visuel inchangés.
+3. « Mouvement de grève » (n° 167) et « Echangez astuces de jardinage et boutures ! » (n° 170), dépubliées sur le site en ligne : passées en brouillon (récupérables dans Articles > Brouillons).
 
-Tant que les points 1 et 2 ne sont pas faits, /voeux-a-la-population/ et /chantiers-jeunes/ renvoient vers une adresse qui n'existe pas encore.
+Vérifié ensuite, en visiteur non connecté : l'accueil affiche Vœux (à la une), Nouvelle boutique, Chantiers jeunes, Chats errants, Travaux passerelle, Vigilance sécheresse, toutes avec leur visuel ; /voeux-a-la-population/ et /chantiers-jeunes/ renvoient vers les deux articles, ainsi que leurs anciennes adresses sur la préprod ; les deux brouillons ne sont plus visibles. La préprod compte 10 actualités publiées, comme le site en ligne.
 
 ### Pages modifiées sur le site en ligne depuis l'export du 13/11 (constat, rien n'a été modifié sur la préprod)
 - Le Phare (09/12) : nouveau programme « janvier à mars 2027 » (PDF), absent de la préprod. Page retouchée à la main par Ju.
