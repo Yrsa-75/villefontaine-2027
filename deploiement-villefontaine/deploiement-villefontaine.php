@@ -3,7 +3,7 @@
  * Plugin Name:       Déploiement Villefontaine
  * Plugin URI:        https://github.com/Yrsa-75/villefontaine-2027
  * Description:       Installe et met à jour le thème et les plugins Villefontaine depuis le dépôt GitHub du projet, et récupère les images du site actuel. Réservé aux administrateurs.
- * Version:           1.3.5
+ * Version:           1.3.6
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            YRSA
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VF_DEPLOI_VERSION', '1.3.5' );
+define( 'VF_DEPLOI_VERSION', '1.3.6' );
 
 /**
  * Dépôt GitHub (public) qui contient les fichiers .zip prêts à installer dans dist/.
@@ -570,6 +570,10 @@ function vf_deploi_page() {
 		<p>Les fichiers sont pris dans le dépôt <a href="<?php echo esc_url( 'https://github.com/' . VF_DEPLOI_DEPOT ); ?>" target="_blank" rel="noopener"><?php echo esc_html( VF_DEPLOI_DEPOT ); ?></a> (dossier <code>dist</code>). Chaque mise à jour remplace l’élément par la dernière version publiée.</p>
 		<p><strong>Rappel :</strong> testez toujours sur la préproduction avant la production.</p>
 		<div id="vf-deploi" aria-live="polite"><p>Chargement de l’état…</p></div>
+		<h2>Redirections des anciennes adresses</h2>
+		<p>Ajoute à la table des redirections celles du dépôt qui manquent (anciennes adresses de villefontaine.fr vers les nouvelles pages). Rien n’est retiré ni remplacé, et le menu n’est pas modifié.</p>
+		<p><button type="button" class="button" id="vf-deploi-redirections">Compléter les redirections</button></p>
+		<p id="vf-deploi-redirections-bilan" role="status"></p>
 	</div>
 	<script>
 	(function () {
@@ -610,6 +614,15 @@ function vf_deploi_page() {
 				zone.appendChild(t);
 			});
 		}
+		var boutonRedir = document.getElementById('vf-deploi-redirections'), bilanRedir = document.getElementById('vf-deploi-redirections-bilan');
+		boutonRedir.addEventListener('click', function () {
+			boutonRedir.disabled = true; bilanRedir.textContent = 'En cours…';
+			appel('migration', { etape: 'redirections' }).then(function (r) {
+				boutonRedir.disabled = false;
+				if (!r || r.erreur || !r.ajoutees) { bilanRedir.textContent = (r && (r.erreur || r.message)) || 'Échec.'; return; }
+				bilanRedir.textContent = r.total + ' redirections en place. ' + (r.ajoutees.length ? r.ajoutees.length + ' ajoutée(s) : ' + r.ajoutees.join(', ') + '.' : 'Aucune à ajouter.') + (r.differentes && r.differentes.length ? ' À vérifier (déjà présentes avec une autre destination, laissées telles quelles) : ' + r.differentes.join(', ') + '.' : '');
+			}).catch(function () { boutonRedir.disabled = false; bilanRedir.textContent = 'Échec de la demande.'; });
+		});
 		function alertZone(m) { var n = document.createElement('div'); n.className = 'notice notice-info'; n.appendChild(texte(m)); zone.parentNode.insertBefore(n, zone); }
 		afficher();
 	})();
