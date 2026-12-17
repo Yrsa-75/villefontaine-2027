@@ -37,7 +37,8 @@
 .panneau mark { background: rgba(167, 193, 60, .35); color: inherit; border-radius: 3px; }
 .panneau__boite { width: min(600px, calc(100% - 24px)); }
 .panneau__question { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--vert-700); margin: 4px 4px 10px; }
-.panneau .panneau__en-ligne { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+/* Autant de colonnes que de boutons (1 à 4) : la rangée reste pleine quand on en retire un. */
+.panneau .panneau__en-ligne { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 18px; }
 .panneau .panneau__en-ligne a { flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding: 10px 6px; font-size: 12px; line-height: 1.2; }
 .panneau .panneau__en-ligne span.icone { width: 34px; height: 34px; }
 .profils { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
@@ -71,7 +72,9 @@
   .panneau__boite { top: 0; right: 0; bottom: 0; width: 100%; border-radius: 0; }
   .panneau__en-ligne { grid-template-columns: 1fr; }
   .panneau__liste { padding-left: 12px; }
-  .panneau .panneau__en-ligne { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panneau .panneau__en-ligne { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; }
+  /* Nombre impair de boutons : le dernier prend toute la largeur. */
+  .panneau .panneau__en-ligne a:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .panneau__boite { width: 100%; }
   .panneau .recherche { flex-direction: row; }
   .panneau .recherche input { min-height: 46px; }

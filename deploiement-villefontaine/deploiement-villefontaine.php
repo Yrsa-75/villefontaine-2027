@@ -3,7 +3,7 @@
  * Plugin Name:       Déploiement Villefontaine
  * Plugin URI:        https://github.com/Yrsa-75/villefontaine-2027
  * Description:       Installe et met à jour le thème et les plugins Villefontaine depuis le dépôt GitHub du projet, et récupère les images du site actuel. Réservé aux administrateurs.
- * Version:           1.3.4
+ * Version:           1.3.5
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            YRSA
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VF_DEPLOI_VERSION', '1.3.4' );
+define( 'VF_DEPLOI_VERSION', '1.3.5' );
 
 /**
  * Dépôt GitHub (public) qui contient les fichiers .zip prêts à installer dans dist/.
@@ -469,10 +469,14 @@ add_action(
 				'methods'             => 'POST',
 				'permission_callback' => $droits,
 				'args'                => array(
-					'etape' => array( 'required' => true, 'type' => 'string', 'enum' => array( 'pages', 'finaliser', 'actualites', 'evenements' ) ),
+					'etape' => array( 'required' => true, 'type' => 'string', 'enum' => array( 'pages', 'finaliser', 'actualites', 'evenements', 'redirections' ) ),
 					'debut' => array( 'type' => 'integer', 'default' => 0, 'minimum' => 0 ),
 					// Étape « pages » uniquement : clé d'une seule page du lot à créer ou mettre à jour (les autres restent intactes).
 					'cle'   => array( 'type' => 'string', 'default' => '' ),
+					// Étapes « actualites » et « evenements » : clés de migration à créer ou mettre à jour (les autres contenus restent intacts).
+					'cles'  => array( 'type' => 'array', 'default' => array(), 'items' => array( 'type' => 'string' ) ),
+					// Sans « cles », le lot entier n'est traité que si « tout » vaut true : il remplace le contenu de tout ce qui existe déjà.
+					'tout'  => array( 'type' => 'boolean', 'default' => false ),
 				),
 				'callback'            => function ( WP_REST_Request $r ) {
 					switch ( $r['etape'] ) {
@@ -480,7 +484,14 @@ add_action(
 							return rest_ensure_response( vf_deploi_migrer_pages( (int) $r['debut'], sanitize_key( (string) $r['cle'] ) ) );
 						case 'actualites':
 						case 'evenements':
-							return rest_ensure_response( vf_deploi_migrer_contenus( $r['etape'], (int) $r['debut'] ) );
+							$cles = array_values( array_filter( array_map( 'sanitize_key', (array) $r['cles'] ) ) );
+							if ( ! $cles && ! $r['tout'] ) {
+								return rest_ensure_response( array( 'erreur' => 'Indiquez les clés à traiter (cles), ou confirmez le lot entier (tout) : il remplace le contenu des actualités et des événements déjà présents, y compris ceux modifiés à la main.' ) );
+							}
+							return rest_ensure_response( vf_deploi_migrer_contenus( $r['etape'], (int) $r['debut'], $cles ) );
+						case 'redirections':
+							// Ajoute les redirections du lot qui manquent, sans toucher au menu ni aux redirections existantes.
+							return rest_ensure_response( vf_deploi_completer_redirections() );
 						default:
 							return rest_ensure_response( vf_deploi_finaliser_migration() );
 					}

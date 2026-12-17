@@ -171,6 +171,58 @@ function vf_deploi_migrer_pages( $debut, $seule = '' ) {
 }
 
 /**
+ * Table des redirections décrite par le lot : ancien chemin => ID de page (ou adresse).
+ *
+ * @param array $lot Lot de migration.
+ * @return array
+ */
+function vf_deploi_table_redirections( array $lot ) {
+	$table = array();
+	foreach ( (array) ( $lot['redirections'] ?? array() ) as $ancien => $cible ) {
+		$id = vf_deploi_page_par_cle( sanitize_key( $cible ) );
+		$ch = function_exists( 'vf_socle_chemin_normalise' ) ? vf_socle_chemin_normalise( $ancien ) : $ancien;
+		if ( $id ) {
+			$table[ $ch ] = $id;
+		} elseif ( 0 === strpos( (string) $cible, 'http' ) || 0 === strpos( (string) $cible, '/' ) ) {
+			$table[ $ch ] = esc_url_raw( $cible );
+		}
+	}
+	return $table;
+}
+
+/**
+ * Complète la table des redirections avec celles du lot qui manquent, sans rien retirer ni remplacer
+ * (les redirections des actualités et des événements, ajoutées à leur import, sont conservées) et sans toucher au menu.
+ *
+ * @return array
+ */
+function vf_deploi_completer_redirections() {
+	$lot = vf_deploi_lot_migration();
+	if ( is_wp_error( $lot ) ) {
+		return array( 'erreur' => $lot->get_error_message() );
+	}
+	$table      = (array) get_option( 'vf_redirections', array() );
+	$ajoutees   = array();
+	$differentes = array();
+	foreach ( vf_deploi_table_redirections( $lot ) as $chemin => $cible ) {
+		if ( ! isset( $table[ $chemin ] ) ) {
+			$table[ $chemin ] = $cible;
+			$ajoutees[]       = $chemin;
+		} elseif ( (string) $table[ $chemin ] !== (string) $cible ) {
+			$differentes[] = $chemin; // Laissée telle quelle : à vérifier à la main.
+		}
+	}
+	if ( $ajoutees ) {
+		update_option( 'vf_redirections', $table, false );
+	}
+	return array(
+		'total'       => count( $table ),
+		'ajoutees'    => $ajoutees,
+		'differentes' => $differentes,
+	);
+}
+
+/**
  * Finalisation : menu principal raccordé aux pages, menu « Vos démarches » mis à jour, redirections, nettoyage.
  *
  * @return array
@@ -183,16 +235,7 @@ function vf_deploi_finaliser_migration() {
 	$bilan = array();
 
 	// 1. Redirections : ancien chemin => ID de page (ou adresse).
-	$table = array();
-	foreach ( (array) ( $lot['redirections'] ?? array() ) as $ancien => $cible ) {
-		$id = vf_deploi_page_par_cle( sanitize_key( $cible ) );
-		$ch = function_exists( 'vf_socle_chemin_normalise' ) ? vf_socle_chemin_normalise( $ancien ) : $ancien;
-		if ( $id ) {
-			$table[ $ch ] = $id;
-		} elseif ( 0 === strpos( (string) $cible, 'http' ) || 0 === strpos( (string) $cible, '/' ) ) {
-			$table[ $ch ] = esc_url_raw( $cible );
-		}
-	}
+	$table = vf_deploi_table_redirections( $lot );
 	update_option( 'vf_redirections', $table, false );
 	$bilan[] = count( $table ) . ' redirections enregistrées.';
 
@@ -337,9 +380,10 @@ function vf_deploi_terme( $nom, $taxonomie ) {
  *
  * @param string $etape « actualites » ou « evenements ».
  * @param int    $debut Position de départ.
+ * @param array  $cles  Clés de migration à traiter ; vide = tout le lot.
  * @return array
  */
-function vf_deploi_migrer_contenus( $etape, $debut ) {
+function vf_deploi_migrer_contenus( $etape, $debut, array $cles = array() ) {
 	$lot = vf_deploi_lot_contenus();
 	if ( is_wp_error( $lot ) ) {
 		return array( 'erreur' => $lot->get_error_message() );
@@ -347,6 +391,17 @@ function vf_deploi_migrer_contenus( $etape, $debut ) {
 	$evt   = 'evenements' === $etape;
 	$type  = $evt ? 'vf_evenement' : 'post';
 	$liste = (array) ( $lot[ $etape ] ?? array() );
+	if ( $cles ) {
+		// Mise à jour ciblée : seuls les contenus demandés sont créés ou remplacés.
+		$liste = array_values(
+			array_filter(
+				$liste,
+				static function ( $c ) use ( $cles ) {
+					return in_array( sanitize_key( $c['cle'] ?? '' ), $cles, true );
+				}
+			)
+		);
+	}
 	if ( $evt && ! post_type_exists( 'vf_evenement' ) ) {
 		return array( 'erreur' => 'Le plugin Agenda doit être actif.' );
 	}
@@ -397,6 +452,10 @@ function vf_deploi_migrer_contenus( $etape, $debut ) {
 				update_post_meta( $res, $k, sanitize_text_field( (string) $v ) );
 			}
 			update_post_meta( $res, 'vf_lien', esc_url_raw( (string) $c['lien'] ) );
+			if ( isset( $c['adresse'] ) ) {
+				// Les événements repris en novembre 2026 n'ont pas d'adresse dans le lot : on ne touche alors pas au champ.
+				update_post_meta( $res, 'vf_adresse', sanitize_text_field( (string) $c['adresse'] ) );
+			}
 			$themes = array_filter( array_map( static function ( $n ) { return vf_deploi_terme( $n, 'vf_theme_evenement' ); }, (array) $c['themes'] ) );
 			wp_set_object_terms( $res, array_map( 'intval', $themes ), 'vf_theme_evenement' );
 			if ( function_exists( 'vf_agenda_calcule_fin' ) ) {
