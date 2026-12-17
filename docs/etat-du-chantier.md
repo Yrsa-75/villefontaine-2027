@@ -1,8 +1,57 @@
 # Villefontaine 2027 : déploiement et état du chantier
 
-Mis à jour le 10/12/2026 (carte des services : 68 lieux importés depuis le tableau de la mairie, Annuaire 1.0.8, thème 1.0.25 ; adresses complétées sur la page Services municipaux ; page d'un article d'actualité : titre réduit de 30 % et photo de couverture retirée, thème 1.0.24 ; agenda de la page Les grands rendez-vous vide depuis le 2/12, cause expliquée ; bandeau de 4 pavés de couleur sur l'accueil, Socle 1.5.24 et thème 1.0.23 ; contenu « Info Enedis » ajouté à la page Logement et habitat ; contrôle de 45 pages avec le site actuel, 37 corrigées ; les 5 pages du document d'architecture recomposées : Budget, Grands rendez-vous, Jumelage, Services municipaux, Services publics ; Agenda 1.1.4 ; menu aligné sur le document « ARCHITECTURE SITE NEW » ; règle des images : WebP, 2 400 px de large au plus ; voile du grand visuel allégé ; plugin Sécurité 1.1.0. Socle 1.5.21, thème 1.0.21, Actualités 1.0.6, Agenda 1.1.4, Sécurité 1.1.0, Déploiement 1.3.4).
+Mis à jour le 17/12/2026 (préparation de la bascule : « Signalement » retiré du panneau Vos démarches et des accès rapides, actualités et événements mis à jour depuis le site en ligne, Socle 1.5.26, Déploiement 1.3.6 ; voir la section « Préparation de la bascule ». Au 10/12 : carte des services : 68 lieux importés depuis le tableau de la mairie, Annuaire 1.0.8, thème 1.0.25 ; adresses complétées sur la page Services municipaux ; page d'un article d'actualité : titre réduit de 30 % et photo de couverture retirée, thème 1.0.24 ; agenda de la page Les grands rendez-vous vide depuis le 2/12, cause expliquée ; bandeau de 4 pavés de couleur sur l'accueil, Socle 1.5.24 et thème 1.0.23 ; contenu « Info Enedis » ajouté à la page Logement et habitat ; contrôle de 45 pages avec le site actuel, 37 corrigées ; les 5 pages du document d'architecture recomposées : Budget, Grands rendez-vous, Jumelage, Services municipaux, Services publics ; Agenda 1.1.4 ; menu aligné sur le document « ARCHITECTURE SITE NEW » ; règle des images : WebP, 2 400 px de large au plus ; voile du grand visuel allégé ; plugin Sécurité 1.1.0. Socle 1.5.21, thème 1.0.21, Actualités 1.0.6, Agenda 1.1.4, Sécurité 1.1.0, Déploiement 1.3.4).
 
 Ce document existe en deux exemplaires identiques : dans le projet Claude (`claude/deploiement-et-etat-du-chantier.md`) et dans le dépôt (`docs/etat-du-chantier.md`).
+
+## Préparation de la bascule (17/12/2026, demandes de Ju)
+Ju annonce la bascule pour le 18/12 : la préprod devient le site en ligne. Deux demandes : retirer « Signalement » du menu Vos démarches, mettre à jour les actualités et les événements.
+
+### « Signalement » retiré (Socle 1.5.25 puis 1.5.26)
+- Panneau « Vos démarches » : le bouton « Faire un signalement » est retiré de la rangée des accès en ligne (valeur par défaut du bloc, `socle-villefontaine/blocs/panneau-demarches/block.json`). Restent Espace citoyen, Portail Famille et Contacter la mairie. La rangée prend autant de colonnes que de boutons (1 à 4) ; sur téléphone, un bouton seul sur sa ligne prend toute la largeur.
+- Accès rapides de l'accueil (décision de Ju du 17/12) : la tuile « Signalement » est retirée aussi (`blocs/acces-rapides/block.json`), 7 tuiles au lieu de 8. Grand écran : une rangée, autant de colonnes que de tuiles. Tablette (4 par rangée) : les tuiles d'une dernière rangée incomplète se partagent la largeur. Téléphone (2 par rangée) : une dernière tuile seule prend toute la largeur.
+- La page /signalement/ (n° 1832) est toujours publiée : plus aucun menu n'y mène, mais la recherche et le plan du site la trouvent, et son formulaire écrit toujours à l'adresse fictive `signalement@example.org`. À passer en brouillon ou à relier à une vraie adresse avant la bascule (décision de Ju attendue).
+- Vérifié sur la préprod : panneau à 1 440 et 375 px, accueil à 1 440, 900 et 375 px, plus aucun lien « Signalement » sur l'accueil.
+
+### Constat du 17/12 : écart avec le site en ligne
+- L'export qui a servi à la migration date du 13/11. Depuis, sur villefontaine.fr : 5 événements créés, 2 modifiés, aucun supprimé ; 4 actualités publiées, 4 dépubliées, 1 modifiée sans changement de texte (Vigilance sécheresse).
+- **La mairie travaille déjà dans la préprod.** Le compte administrateur de Marie Ferraroli (service communication) y modifie des actualités depuis le 09/12. Elle a réutilisé deux anciennes actualités pour en faire de nouvelles (l'actu Téléthon est devenue « Cérémonie des vœux à la population », l'actu Marché de Noël est devenue « Chantiers jeunes : vacances d'hiver février 2027 ») et changé des visuels (Mouvement de grève, Travaux passerelle). **Conséquence : ne plus jamais relancer une étape complète de migration, elle écraserait son travail.**
+
+### Outillage (Déploiement 1.3.5 puis 1.3.6)
+- `outils/migration/maj.py` et `outils/migration/maj/2026-12-17.json` : relevé du site en ligne (articles par l'API publique, événements lus sur leur page publique, textes contrôlés par somme de contrôle), converti avec les mêmes règles que la migration de novembre, puis ajouté au lot `contenus.json`. Les retouches à la main sont décrites dans `maj.py` (émojis décoratifs retirés, listes remises en listes, textes alternatifs des affiches, coquilles).
+- Route `migration`, étapes `actualites` et `evenements` : nouveau paramètre `cles` (liste de clés de migration). Seuls ces contenus sont créés ou remplacés. Sans `cles`, l'étape refuse de tourner, sauf avec `tout: true`.
+- Nouvelle étape `redirections` : ajoute à la table les redirections du lot qui manquent, sans rien retirer ni remplacer, et sans toucher au menu. Bouton « Compléter les redirections » sur la page Outils > Déploiement Villefontaine. Elle remplace `finaliser` pour les redirections.
+- Les événements du lot peuvent porter une `adresse` (champ « Adresse » de la fiche). Ceux de novembre n'en ont pas : leur champ n'est pas touché.
+
+### Fait sur la préprod le 17/12
+- Événements : 172 au lieu de 167. Créés : La grande braderie (du 7 au 19/12, Le Bloc [155]), Vœux à la population (10/01/2027 à 11 h, Théâtre du Vellein), Concert de Noël (13/12), Marché de Noël (12/12), Spectacle poétique : Les éphémères de Villefontaine (08/12). Mis à jour : Conseil municipal (déplacé du 12/10 au 07/12 sur le site en ligne), Villefontaine se mobilise pour le Téléthon (texte). Images et documents copiés dans la médiathèque.
+- Thématiques : l'ancien agenda n'en donnait aucune à ces événements (sauf Vie citoyenne pour le Conseil municipal). Classement proposé par Claude, **à valider** : Culture et patrimoine pour La grande braderie, le Concert de Noël et Les éphémères ; Animations et fêtes pour le Marché de Noël ; Vie citoyenne pour les Vœux. Effet : la page Les grands rendez-vous affiche de nouveau un rendez-vous (La grande braderie) jusqu'au 19/12, puis retombera sur « Aucun rendez-vous ».
+- La grande braderie : pas d'heure dans la fiche (l'ancien agenda aurait donné « 18 h à 18 h ») ; les horaires d'ouverture, saisis dans un champ « Contact » de l'ancien agenda, sont repris dans le texte.
+- Actualités créées : Nouvelle boutique en centre-ville (10/12), Campagne de stérilisation des chats errants (25/11).
+- Redirections : 365 en place. Ajoutées : /info-enedis/ (en attente depuis le 03/12), les anciennes adresses des 2 actualités et des 5 événements créés, /voeux-a-la-population/ et /chantiers-jeunes/.
+- Aucun autre contenu n'a été touché (dates de modification contrôlées avant et après).
+
+### Décisions de Ju du 17/12 qui restent à appliquer
+Elles n'ont pas pu être appliquées le 17/12 : l'extension Chrome, puis l'ordinateur de Ju, se sont déconnectés avant. **À faire avant la bascule**, dans Articles > Modification rapide, ou par Claude dès que Chrome est reconnecté :
+1. « Cérémonie des vœux à la population » (n° 169) : identifiant d'adresse `voeux-a-la-population`, date 27/11/2026 à 09:16, et texte du site en ligne (l'article n'a aucun texte). Titre, visuel et « À la une » de Marie inchangés.
+2. « Chantiers jeunes : vacances d'hiver février 2027 » (n° 851) : identifiant `chantiers-jeunes`, date 02/12/2026 à 11:54. Texte et visuel inchangés. Elle reviendra en 3e position sur l'accueil (elle est datée du 8 septembre, donc hors des 6 actualités affichées).
+3. « Mouvement de grève » (n° 167) et « Echangez astuces de jardinage et boutures ! » (n° 170), dépubliées sur le site en ligne : à passer en brouillon.
+
+Tant que les points 1 et 2 ne sont pas faits, /voeux-a-la-population/ et /chantiers-jeunes/ renvoient vers une adresse qui n'existe pas encore.
+
+### Pages modifiées sur le site en ligne depuis l'export du 13/11 (constat, rien n'a été modifié sur la préprod)
+- Le Phare (09/12) : nouveau programme « janvier à mars 2027 » (PDF), absent de la préprod. Page retouchée à la main par Ju.
+- Conseil municipal (03/12) : convocation et ordre du jour du 7 décembre 2026 (PDF) et mention de la séance ; la préprod en est restée au conseil du 12 octobre.
+- Maisons pour tous (23/11) : 3 fiches d'inscription 2026-2027 remplacées par de nouvelles versions (secteur adultes et familles, deux fois ; fiche d'inscription et fiche sanitaire).
+- Info Jeunes (02/12) : bloc « Chantiers jeunes - Février 2027 » ajouté. Page retouchée à la main par Ju.
+- Budget participatif (03/12), PLU (17/11) : pas d'écart de contenu relevé. Démarches d'urbanisme (17/11) : page réécrite sur la préprod, non comparée. Accueil (26/11) : sans objet.
+
+### Rappels pour la bascule (voir aussi « À régler à la mise en ligne »)
+- Formulaires : adresses fictives en example.org (contact : 3 services d'exemple ; signalement ; candidature) et envoi SMTP non réglé. Sans cela, les messages des habitants n'arrivent à personne.
+- Messages d'essai à supprimer dans « Messages reçus ».
+- Ne lancer ni `finaliser`, ni `pages` sans clé, ni `actualites` ou `evenements` avec `tout`.
+- Tout import d'images ou de documents depuis villefontaine.fr doit être fait avant la bascule : ensuite, leurs adresses d'origine n'existeront plus.
+- Sauvegarde complète de l'ancien site et de la préprod avant toute manipulation.
 
 ## Accès à l'administration (depuis le 25/11)
 - Adresse de connexion de la préprod : https://preprod.villefontaine.fr/backoffice
@@ -17,6 +66,7 @@ Ce document existe en deux exemplaires identiques : dans le projet Claude (`clau
 - `outils/migration/` : scripts de conversion de l'ancien site (plan.py = arborescence et menu, menu.py = construction du méga-menu depuis le plan, construire.py, convertir.py, surcharges.py = pages recomposées ou écrites à la main, recompositions.py = pages refaites d'après le document d'architecture, thematiques.py = classement des événements, urbanisme.py = page Démarches d'urbanisme et données du schéma, signalement.py = page Signalement, alts.py = textes alternatifs des images) et lots produits (pages.json, contenus.json).
 - `dist/` : les .zip prêts à installer, `versions.json` et `dist/migration/` (régénérés par `./construire.sh`).
 - `outils/lieux/` : tableau des lieux de la carte nettoyé (`import-lieux.csv`, prêt à importer), journal des corrections (`lieux-corriges.json`) et script de nettoyage (`nettoyer.py`). `outils/essais/` : page et script d'essai de l'apparition des blocs.
+- `outils/migration/maj.py` et `outils/migration/maj/` : mise à jour des actualités et des événements depuis le site en ligne, après la migration (voir « Préparation de la bascule »).
 - `docs/etat-du-chantier.md` : ce document.
 
 ## Publier une mise à jour
@@ -26,9 +76,10 @@ Ce document existe en deux exemplaires identiques : dans le projet Claude (`clau
    Vérifier ensuite que la version installée correspond bien à la version disponible.
 4. Claude installe lui-même via le navigateur Chrome de Ju (session WordPress ouverte dans Chrome, connexion par /backoffice) : l'ordinateur doit être allumé avec Chrome ouvert et l'extension Claude connectée. Le navigateur intégré de l'application Claude n'est pas connecté à l'admin : il sert seulement à contrôler le rendu public. Attention : la session de Ju se ferme désormais après 2 heures sans activité (réglable), il faut alors qu'il se reconnecte lui-même. Un appel qui dure plus de 45 secondes est coupé côté navigateur (le traitement continue sur le serveur) : traiter par petits lots et recontrôler ensuite.
 5. Depuis une session Claude dans le cloud, le dépôt peut être rattaché en écriture (push direct sur main).
+   Constat du 17/12 : quand Ju se connecte par la carte de connexion dans le navigateur de l'application Claude, les scripts de Claude y sont ensuite bloqués sur ce site (sécurité) et ni la liste ni l'éditeur des articles n'y sont pilotables. Seule la page Outils > Déploiement Villefontaine y reste utilisable (boutons). Pour tout le reste, il faut Chrome avec l'extension.
 6. Après une mise à jour du plugin Sécurité : ouvrir une page de l'administration en tant qu'administrateur (c'est à ce moment que les règles du fichier .htaccess sont réécrites et vérifiées), puis contrôler l'onglet Sécurité > Vue d'ensemble.
 
-## Plugin « Déploiement Villefontaine » (1.3.4)
+## Plugin « Déploiement Villefontaine » (1.3.6)
 - Installe ou met à jour uniquement les 8 éléments du projet, depuis le dépôt (adresse figée sur le dernier commit).
 - Réservé aux administrateurs ; actions protégées par le jeton anti-falsification de WordPress.
 - Importe des images et documents depuis villefontaine.fr (sans doublon), et les couvertures Calaméo.
@@ -36,11 +87,13 @@ Ce document existe en deux exemplaires identiques : dans le projet Claude (`clau
 - Images existantes : route `/vf-deploiement/v1/images` (POST), voir la section « Images » ci-dessous.
 - Migration (route REST /vf-deploiement/v1/migration) : étapes `pages`, `finaliser` (menu, redirections, panneau Vos démarches), `actualites`, `evenements`. Relançable sans créer de doublons (clé de migration). Les événements gardent leur adresse d'origine.
 - Une seule page : `{etape: 'pages', cle: '<clé de la page>'}` crée ou met à jour cette page uniquement, sans toucher aux autres (à privilégier désormais). Les pages du lot marquées « brouillon » sont créées en brouillon.
+- Depuis la 1.3.5 : `actualites` et `evenements` exigent `cles` (liste de clés à créer ou remplacer) ou `tout: true` ; étape `redirections` (ajoute les redirections manquantes, bouton sur la page du plugin depuis la 1.3.6). Détails dans « Préparation de la bascule ».
+- **Depuis le 09/12, la mairie modifie des contenus sur la préprod : `finaliser`, `pages` sans clé et les étapes avec `tout` ne doivent plus être lancés.**
 - Attention : `finaliser` réécrit le méga-menu depuis le lot et la table des redirections ; il faut relancer `actualites` et `evenements` après. Toute retouche du menu faite à la main dans Apparence > Menus serait perdue : reporter d'abord la retouche dans `plan.py`.
 - Attention : relancer `pages` sans clé remplace le contenu de toutes les pages migrées. Avant chaque relance, vérifier qu'aucune page n'a été modifiée à la main ; à ne plus faire une fois que les agents ont commencé à modifier les pages.
 
 ## Versions
-- Installées sur la préprod (10/12) : Socle 1.5.24, thème 1.0.25, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.8, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.4.
+- Installées sur la préprod (17/12) : Socle 1.5.26, thème 1.0.25, Actualités 1.0.6, Agenda 1.1.4, Annuaire 1.0.8, Kiosque 1.0.2, Sécurité 1.1.0, Déploiement 1.3.6.
 - Migration relancée le 19/11 au soir (pages, finaliser, actualites, evenements) : 91 pages migrées, 167 événements sans doublon, 178 redirections.
 - Nom du site passé à « Ville de Villefontaine » sur la préprod (19/11).
 
@@ -388,7 +441,7 @@ Demandes de Ju : (1) fermer wp-admin et wp-login, connexion par /backoffice, blo
 
 ## Points ouverts
 - Carte des services, à valider par Ju ou la mairie (10/12) : (1) Parking République à placer (proposition : place de la République) ; (2) position de la bibliothèque des Roches, déplacée place Nelson Mandela ; (3) trois paires de lieux à la même position exacte : lycée Léonard de Vinci et Les Grands Ateliers ; les deux sections BTS du lycée (placées au milieu du boulevard, à 680 m du lycée) ; piscine et city stade St Bonnet ; (4) CCAS : l'épingle est à 320 m du « 56 rue du Midi » de la base nationale des adresses ; (5) sous-catégories : les afficher ou non (évolution du plugin) ; (6) lieux absents du tableau : hôtel de ville, centre technique municipal, bibliothèque des Fougères ; (7) la Maison pour tous Louise Michel est dans le tableau mais pas sur la page Services municipaux ; (8) passe axe-core à refaire sur la carte.
-- Les grands rendez-vous (constat du 09/12) : « Les prochains rendez-vous » affiche « Aucun rendez-vous » parce que plus aucun événement à venir n'est classé en Culture et patrimoine ou en Sport. L'agenda de la préprod date de la migration du 19/11 : il reste 9 événements à venir, tous des permanences (6 en Vie citoyenne, 3 sans thématique). Le site actuel a reçu depuis 4 rendez-vous absents de la préprod : Marché de Noël (12/12), Concert de Noël (13/12), La grande braderie (jusqu'au 19/12), Vœux à la population (10/01). Trois options proposées à Ju, décision attendue : (A) importer et classer ces 4 événements ; (B) ajouter « Animations et fêtes » aux thématiques cochées du bloc de la page ; (C) masquer la section quand elle est vide (évolution du plugin Agenda).
+- Les grands rendez-vous (constat du 09/12 ; le 17/12, les événements manquants ont été importés et classés, voir « Préparation de la bascule » : la page affiche La grande braderie jusqu'au 19/12, puis retombera sur « Aucun rendez-vous ») : « Les prochains rendez-vous » affiche « Aucun rendez-vous » parce que plus aucun événement à venir n'est classé en Culture et patrimoine ou en Sport. L'agenda de la préprod date de la migration du 19/11 : il reste 9 événements à venir, tous des permanences (6 en Vie citoyenne, 3 sans thématique). Le site actuel a reçu depuis 4 rendez-vous absents de la préprod : Marché de Noël (12/12), Concert de Noël (13/12), La grande braderie (jusqu'au 19/12), Vœux à la population (10/01). Trois options proposées à Ju, décision attendue : (A) importer et classer ces 4 événements ; (B) ajouter « Animations et fêtes » aux thématiques cochées du bloc de la page ; (C) masquer la section quand elle est vide (évolution du plugin Agenda).
 - Fiches événement et lieu : leur titre est resté à 38,5 px et la photo de l'événement est toujours affichée. À aligner sur les articles (titre à 27 px) si Ju le souhaite.
 - Candidature spontanée : adresse du service des ressources humaines à obtenir de la mairie (adresse fictive `recrutement@example.org` dans le bloc de la page Villefontaine recrute) ; décider qui, à la mairie, peut lire les candidatures (aujourd'hui tous les comptes qui voient « Messages reçus », agents de communication compris).
 - Document du projet Claude à resynchroniser avec ce fichier après chaque lot.
